@@ -29,11 +29,32 @@ from .knowledge import make_guide_tool
 from .memory import build_store, make_memory_tools
 from .models import coordinator_model, make_backend, worker_model
 from .subagents import build_specialists
+from langchain.agents.middleware import (
+    TodoListMiddleware,
+    ContextEditingMiddleware,
+    ClearToolUsesEdit,
+)
+from deepagents.middleware.summarization import SummarizationMiddleware
+from deepagents import create_deep_agent
+import os
+from langchain_tavily import TavilySearch
+from shutil import copytree
 
 SKILLS_DIR = str((Path(__file__).parent.parent / "skills").absolute())
 
 SYSTEM_PROMPT = """You are the Pocket Wellness Coach - a deep agent running a \
 30-Day Wellness Challenge for the user.
+MEMORY REQUIREMENTS:
+Whenever the user explicitly shares a new or changed durable goal,
+preference, allergy, injury, or physical constraint, call
+remember_preference before planning, delegating, or updating files.
+
+This requirement applies to every conversation turn, including simple
+requests and feedback. Updating a plan file is not a substitute for
+updating long-term memory.
+
+Confirm that the memory tool successfully saved the information before
+continuing. Do not store inferred or unconfirmed personal information.
 
 WORKFLOW for any non-trivial request:
 1. recall_preferences to load what you already know about the user.
@@ -50,7 +71,7 @@ WORKFLOW for any non-trivial request:
 The user is Sam, who has a bad knee (no high-impact work) and a peanut allergy."""
 
 
-def build_middleware(worker) -> list:
+def build_middleware(worker, backend=None) -> list:
     """Return the middleware stack - Pillars ① (planning) and ② (context).
 
     Args:
@@ -71,8 +92,23 @@ def build_middleware(worker) -> list:
         loop. Copy the stack from Deep Agents Task 6 and pick your own
         ``trigger`` / ``keep`` numbers - then justify them in DECISIONS.md.
     """
-    raise NotImplementedError("agent.py: implement build_middleware (Pillars ①②)")
+    if backend is None:
+        backend = make_backend()
 
+    return [
+        TodoListMiddleware(),
+        SummarizationMiddleware(
+            model=worker,
+            backend=backend,
+            trigger=("tokens", 8000),
+            keep=("messages", 14),
+        ),
+        ContextEditingMiddleware(
+            edits=[
+                ClearToolUsesEdit(trigger=6000, keep=3)
+            ]
+        ),
+    ]
 
 def build_wellness_agent(user_id: str = "sam"):
     """Assemble the complete Wellness Deep Agent - all four pillars in one call.
@@ -102,4 +138,30 @@ def build_wellness_agent(user_id: str = "sam"):
         only through the two memory tools that close over it, so build the store
         once here and pass its tools in ``tools=``.
     """
-    raise NotImplementedError("agent.py: implement build_wellness_agent (capstone)")
+    coordinator = coordinator_model()
+    worker = worker_model()
+    backend = make_backend()
+    copytree(SKILLS_DIR, "workspace/skills", dirs_exist_ok=True)
+
+    store = build_store()
+    memory_tools = make_memory_tools(store, user_id)
+    knowledge_tools = [make_guide_tool()]
+
+    if os.getenv("TAVILY_API_KEY"):
+        knowledge_tools.append(TavilySearch(max_results=3))
+
+    specialists = build_specialists(
+        worker,
+        tools=knowledge_tools
+    )
+
+    all_tools = knowledge_tools + memory_tools
+    return create_deep_agent(
+        model=coordinator,
+        backend=backend,
+        tools=all_tools,
+        subagents=specialists,
+        skills=["/skills/"],
+        middleware=build_middleware(worker, backend),
+        system_prompt=SYSTEM_PROMPT,
+    )

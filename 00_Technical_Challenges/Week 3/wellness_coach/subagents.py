@@ -46,4 +46,23 @@ def build_specialists(worker: ChatOpenAI, tools: list | None = None) -> list[dic
         from Deep Agents Task 12's ``specialist(name, desc, expertise)`` helper,
         then write prompts in your own words.
     """
-    raise NotImplementedError("subagents.py: implement build_specialists (Pillar ③)")
+    exercise = {
+        "name": "exercise",
+        "description": "Delegate workout planning, mobility exercises, and low-impact fitness recommendations to this specialist.",
+        "system_prompt": "You are an exercise and mobility specialist. Recommend low-impact activities that accommodate Sam's bad knee. Avoid high-impact exercises and peanuts in any nutritional suggestions. Do not diagnose injuries or recommend exercising through pain. Refer medical concerns to a qualified healthcare professional.","model": worker,
+        "tools": tools or [],
+    }
+    nutrition = {
+        "name": "nutrition",
+        "description": "Delegate meal planning, dietary recommendations, healthy snack suggestions, and allergy-aware nutrition guidance to this specialist.",
+        "system_prompt": "You are a nutrition and meal planning specialist. Provide balanced, evidence-based dietary recommendations that support Sam's wellness goals and mobility limitations. Strictly avoid peanuts and consider cross-contamination risks. Recommend practical, sustainable eating habits. Do not diagnose medical conditions or prescribe therapeutic diets. Refer medical nutrition concerns to a qualified healthcare professional.","model": worker,
+        "tools": tools or [],
+    }
+    recovery = {
+        "name": "recovery",
+        "description": "Delegate sleep optimization, stress management, mindfulness, and physical recovery recommendations to this specialist.",
+        "system_prompt": "You are a sleep, mindfulness, and recovery specialist. Recommend sustainable sleep habits, stress management techniques, and gentle recovery activities that accommodate Sam's bad knee. Avoid high-impact activities and peanuts in any dietary suggestions. Provide evidence-based wellness guidance without diagnosing or treating medical conditions.",
+        "model": worker,
+        "tools": tools or [],
+    }
+    return [exercise, nutrition, recovery]
