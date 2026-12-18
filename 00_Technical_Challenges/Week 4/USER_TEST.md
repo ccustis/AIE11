@@ -1,5 +1,3 @@
-
-
 # External User Test
 
 ## Pocket Wellness Coach — Technical Challenge 4
@@ -12,7 +10,13 @@
 
 reranking, and a final retrieval cutoff of three passages.
 
-## User Question
+## My three key takeaways are that high recall does not necessarily mean high-quality context, architectural complexity must be justified through measurement, and more context is not necessarily better context.
+
+Although additional evaluation is needed to establish generalizability, this challenge demonstrated how systematic evaluation can inform better AI engineering decisions.My three key takeaways are that high recall does not necessarily mean high-quality context, architectural complexity must be justified through measurement, and more context is not necessarily better context.
+
+Although additional evaluation is needed to establish generalizability, this challenge demonstrated how systematic evaluation can inform better AI engineering decisions.My three key takeaways are that high recall does not necessarily mean high-quality context, architectural complexity must be justified through measurement, and more context is not necessarily better context.
+
+Although additional evaluation is needed to establish generalizability, this challenge demonstrated how systematic evaluation can inform better AI engineering decisions.User Question
 
 Can weight gain cause blotchy spots on skin?
 
@@ -37,18 +41,12 @@ answer generation.
 The coach:
 
 - Acknowledged the limitations of its knowledge base.
-
 - Avoided inventing a causal relationship.
-
 - Avoided providing an unsupported medical diagnosis.
-
 - Recommended appropriate professional guidance.
-
 - Communicated its limitations clearly and concisely.
 
 ## User Feedback
-
-
 
 ## User Feedback
 
@@ -70,8 +68,6 @@ to user trust, even when the application cannot directly answer
 
 a question.
 
-
-
 ## Lessons Learned
 
 An effective retrieval-augmented application must know when
@@ -83,11 +79,8 @@ retrieving relevant information.
 ## Potential Improvements
 
 - Add an explicit retrieval relevance threshold.
-
 - Evaluate out-of-domain questions systematically.
-
 - Measure appropriate abstention and unsupported-answer rates.
-
 - Provide clearer information about the coach's scope at the
 
   beginning of the interaction.

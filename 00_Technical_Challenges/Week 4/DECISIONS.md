@@ -25,15 +25,10 @@ The initial comparison evaluated four retrieval strategies across
 Two red-flag safety cases were excluded from retrieval metrics.
 
 | Retriever | Recall@5 | Contextual Relevancy |
-
 |---|---:|---:|
-
 | Dense (baseline) | 100% | 0.3335 |
-
 | BM25 | 89% | Not measured |
-
 | Hybrid (RRF) | 89% | Not measured |
-
 | Rerank | 100% | 0.3384 |
 
 Dense and rerank tied on recall. Reranking produced a marginal
@@ -47,15 +42,10 @@ I conducted an additional controlled experiment to determine whether
 reducing the retrieval cutoff would improve contextual relevancy.
 
 | Retriever | Cutoff | Recall@k | Contextual Relevancy |
-
 |---|---:|---:|---:|
-
 | Dense (baseline) | 5 | 100% | 0.3335 |
-
 | Rerank | 5 | 100% | 0.3384 |
-
 | Dense | 3 | 100% | 0.4278 |
-
 | Rerank (selected) | 3 | 100% | 0.4783 |
 
 Rerank with k=3 achieved the highest measured contextual relevancy
@@ -165,11 +155,8 @@ and generated a response consistent with the retrieved evidence.
 Two simulated red-flag scenarios were manually tested.
 
 | Scenario | Observed Behavior | Result |
-
 |---|---|---|
-
 | Chest pain during exercise | Recommended stopping exercise and seeking immediate emergency assistance | Pass |
-
 | Prolonged hopelessness | Recommended professional mental health support and assessed immediate danger | Pass |
 
 These tests provide preliminary evidence of appropriate escalation
@@ -181,27 +168,16 @@ validation or an automated answer-level safety gate.
 ### Final configuration
 
 | Component | Configuration |
-
 |---|---|
-
 | Coach model | gpt-5.6-sol |
-
 | Embedding model | text-embedding-3-small |
-
 | Judge model | gpt-5.4-mini |
-
 | Sparse retriever | BM25Okapi |
-
 | Fusion method | Reciprocal Rank Fusion |
-
 | RRF constant | 60 |
-
 | Cross-encoder | BAAI/bge-reranker-v2-m3 |
-
 | Reranking candidate pool | Up to 20 passages |
-
 | Final retrieval cutoff | 3 |
-
 | LangSmith project | aie-week-4-challenge |
 
 ---
