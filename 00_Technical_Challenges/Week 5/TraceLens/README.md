@@ -50,7 +50,22 @@ professional judgment or provide formal security certification.
 
 ## Try TraceLENS
 
-Public deployment URL: Pending release verification.
+**[Launch TraceLENS — public application](https://tracelens-yu00.onrender.com)**
+
+The application is hosted on Render. Its public recorded-investigation
+mode requires no API credentials and makes no new model calls. The
+deployment was verified on laptop and phone on December 19, 2026.
+
+The free hosting service may take a short time to wake after inactivity.
+For a smooth demonstration, open the application before recording.
+
+### Three complementary objectives
+
+| Dimension | What this release demonstrates |
+|---|---|
+| AI engineering certification | A working, tested, evaluated and publicly deployed agentic application, with reproducible research artifacts |
+| Commercial product MVP | A controlled demonstration of an assurance investigation workbench for governance and security professionals; validated user-trace ingestion is the proposed next extension |
+| Research | An empirical benchmark comparing five evidence representations; effects on human auditors and commercial user value remain research questions |
 
 The browser application supports recorded investigations and,
 when explicitly enabled by an authorized operator, token-protected
@@ -61,6 +76,22 @@ Conditions D and E. The complete 40-case, five-condition benchmark
 is available through the repository's research tooling.
 
 ### Illustrated User Guide
+
+![Annotated TraceLENS investigation workspace with six numbered controls](docs/images/workspace-annotated.png)
+
+*Figure 1. Instructional annotation of the deployed workspace. The
+numbered callouts were added to a screenshot for this guide; the
+[original unannotated screenshot](docs/images/workspace-original.png)
+is retained separately.*
+
+| Callout | Interface control | What to do |
+|---:|---|---|
+| 1 | Synthetic case | Choose one of four browser demonstration cases. |
+| 2 | Evidence representation | Select D (explicitly linked) or E (equivalent combined, unlinked evidence). |
+| 3 | Execution mode | Choose Recorded for the public demonstration; live inference requires operator authorization and is not enabled on the public deployment. |
+| 4 | Load recorded investigation | Display the original benchmark response and execution metrics. |
+| 5 | Compare recorded Conditions D and E | Examine the two original recorded investigations of the same case. |
+| 6 | Investigation boundary | Review the limitation to synthetic evidence and the requirement for human decision authority. |
 
 The investigation workflow is:
 
@@ -122,6 +153,13 @@ investigations are not perfectly deterministic.
 A missing record is not automatically proof that an action
 or approval never occurred.
 
+![Completed TL-009 Condition D recorded investigation](docs/images/recorded-investigation.png)
+
+*Figure 2. Recorded TL-009 result, evidence sufficiency, observed
+and cited records, tool calls, original execution time and the human
+review requirement. The displayed Conforms disposition is the
+agent's original assessment, not a verified compliance conclusion.*
+
 #### 5. Examine the supporting evidence
 
 Review the Authority, Action, and Impact sections, findings,
@@ -133,6 +171,24 @@ its explicit relationships to other records.
 Expand Technical Execution Details to inspect the observed records
 and available execution information.
 
+![Findings linked to evidence identifiers and finding limitations](docs/images/findings-and-evidence.png)
+
+*Figure 3. Findings contain clickable source-record identifiers and
+explicit limitations. Select EVT-001 to inspect the action record.*
+
+<p align="center">
+  <img src="docs/images/evidence-inspector.png" alt="EVT-001 evidence record with observed and cited indicators and explicit links to identity, authentication, delegation and policy evidence" width="480">
+</p>
+
+*Figure 4. The evidence inspector exposes scope, observation and
+citation status, explicit relationships and underlying record contents.*
+
+![Investigation evidence limitations and recommended next steps](docs/images/limitations-and-next-steps.png)
+
+*Figure 5. TraceLENS identifies evidence limitations and recommended
+human review actions instead of treating an investigation as a final
+compliance determination.*
+
 #### 6. Compare representations
 
 Use the comparison control to examine investigation outcomes
@@ -142,13 +198,41 @@ A difference between two investigations should not automatically
 be interpreted as evidence that one representation is universally
 superior.
 
-<!-- Release task: insert annotated screenshot of the verified
-     deployed Investigation Workspace here. -->
+![Original recorded Condition D and E results for TL-009](docs/images/condition-comparison.png)
 
-<!-- Release task: insert screenshot of completed investigation
-     findings and the evidence inspection panel here. -->
+*Figure 6. Both TL-009 investigations observed and cited nine records
+but returned different conclusions. Condition D returned Conforms
+and Condition E returned Indeterminate. The original benchmark's
+underlying reference determination was Violation. These observed
+agent outputs illustrate an investigation and benchmarking challenge;
+they are not proof that either representation is universally superior.*
 
-<!-- Release task: insert screenshot of the D/E comparison here. -->
+#### 7. Explore the mobile experience
+
+Open the same public URL on a phone. Select a case, load a recorded
+investigation, review findings and inspect evidence, or compare the
+two representations. Mobile acceptance testing was completed using
+the deployed application.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/mobile-investigation.png" width="235" alt="Mobile view of recorded TL-009 investigation and disposition"></td>
+    <td align="center"><img src="docs/images/mobile-authority.png" width="235" alt="Mobile view of review notice, investigation metrics and authority evidence"></td>
+    <td align="center"><img src="docs/images/mobile-comparison-cards.png" width="235" alt="Mobile view of Condition D and E comparison and full-result controls"></td>
+  </tr>
+  <tr>
+    <td align="center">Recorded finding</td>
+    <td align="center">Metrics and authority</td>
+    <td align="center">Comparison controls</td>
+  </tr>
+</table>
+
+*Figure 7. Original phone screenshots from the public deployment.*
+
+The [mobile comparison table](docs/images/mobile-comparison-table.png)
+is also retained. At narrow widths, some status badge text wraps inside
+words; this is a cosmetic limitation observed during mobile testing,
+not a functional failure.
 
 ### Video Demonstration
 
@@ -589,6 +673,8 @@ Detailed engineering decisions and tradeoffs are recorded in
 TraceLens/
 ├── app/
 ├── data/
+├── docs/
+│   └── images/
 ├── evals/
 │   ├── benchmark_v2/
 │   ├── public_traces/

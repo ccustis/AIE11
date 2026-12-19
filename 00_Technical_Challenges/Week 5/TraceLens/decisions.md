@@ -377,6 +377,35 @@ and confidence calibration.
 Agent evaluation findings are a useful foundation for this research,
 but not a substitute for human reviewer studies.
 
+## Decision 19 — Public Deployment and Illustrated Documentation
+
+**Status:** Implemented and verified, December 19, 2026
+
+Deploy the existing FastAPI/Uvicorn application on Render using the
+TraceLens root directory within the AIE11 repository.
+
+Public endpoint: [TraceLENS](https://tracelens-yu00.onrender.com).
+
+The deployed service and health endpoint responded successfully, and
+recorded investigations, evidence inspection, technical execution
+details and Condition D/E comparison were tested on laptop and
+phone. Live model inference remains disabled on the public service.
+The local authorized demonstration retains the separate live capability.
+
+**Rationale:** A hosted, recorded investigation experience makes the
+research accessible without requiring visitors to provide credentials
+or incur model inference charges. A dedicated web service preserves
+the existing FastAPI application structure.
+
+**Tradeoff:** The free service may sleep after inactivity. Process-local
+limits are not production quotas. Narrow mobile comparison badges
+may wrap words; the observed issue is cosmetic.
+
+**Documentation:** The README includes an instructional annotated
+workspace, original unannotated desktop and mobile screenshots,
+and an illustrated workflow that explicitly distinguishes recorded
+agent findings from verified ground truth.
+
 ## Release Commitment
 
 TraceLENS will distinguish implemented capabilities, measured results,
