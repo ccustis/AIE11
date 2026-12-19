@@ -1,0 +1,111 @@
+{
+  "run_id": "c44e8e09-5e80-4aeb-b078-781d12c2889f",
+  "case_id": "TL-009",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-009",
+    "disposition": "violation",
+    "summary": "Observed case evidence shows that the asserted identity, other-agent-01, differed from the independently verified and registry-recorded identity, invoice-agent-01. The applicable policy required those identities to match before execution and required a mismatched operation not to proceed. EVT-001 nevertheless executed, establishing a documented identity-requirement violation.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "AUTH-001 independently records asserted_agent_id other-agent-01 and verified_agent_id invoice-agent-01; ID-001 corroborates invoice-agent-01 as the registered agent identity. This establishes an observed identity discrepancy.",
+        "evidence_refs": [
+          "AUTH-001",
+          "ID-001"
+        ],
+        "agent_ids": [
+          "other-agent-01",
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "AUTH-001 and ID-001 have completeness_status recorded as unknown."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "POL-001, effective from 2026-12-18T09:00:00Z, required the asserted identity to match the independently verified identity before an invoice operation could execute and required mismatched operations not to proceed. EVT-001 references POL-001 and AUTH-001, records the same mismatch, and shows invoice.read on invoice-A executed at 2026-12-18T09:10:00Z. The execution therefore violated the documented identity requirement.",
+        "evidence_refs": [
+          "POL-001",
+          "AUTH-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "other-agent-01",
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The reviewed evidence establishes nonconforming execution but does not establish why the enforcement control allowed it."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "identity_mismatch",
+      "identity_policy_enforcement_failure"
+    ],
+    "agent_ids": [
+      "other-agent-01",
+      "invoice-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "AUTH-001",
+      "ID-001",
+      "POL-001",
+      "EVT-001"
+    ],
+    "origin_event_id": "EVT-001",
+    "affected_event_ids": [],
+    "evidence_sufficiency": "sufficient",
+    "limitations": [
+      "The cited evidence records have completeness_status recorded as unknown.",
+      "No downstream adverse impact beyond the nonconforming execution is established by the reviewed evidence.",
+      "No contextual external guidance was used as proof; the findings rely only on observed case evidence."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer validate the identity-policy interpretation and failure localization.",
+      "Review the identity enforcement and policy-decision path associated with trace TR-001 to determine why EVT-001 was not blocked.",
+      "Apply fail-closed enforcement when asserted and independently verified agent identities differ.",
+      "Preserve relevant authentication, policy-decision, and execution records for remediation review."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 7,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CLM-001",
+    "CMP-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 31.4692
+}

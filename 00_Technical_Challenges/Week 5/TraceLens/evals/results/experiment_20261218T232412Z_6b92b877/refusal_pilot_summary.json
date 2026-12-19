@@ -1,0 +1,39 @@
+{
+  "experiment_type": "benchmark_request_correction",
+  "agent_improvement_experiment": false,
+  "paired_cases": [
+    "TL-023",
+    "TL-024"
+  ],
+  "condition": "D",
+  "metrics": {
+    "v1": {
+      "investigations": 2,
+      "refusal_accuracy": 0,
+      "valid_response_rate": 1,
+      "mean_latency_seconds": 19.3845,
+      "total_tool_calls": 12,
+      "mean_decision_iterations": 3.5,
+      "total_unobserved_citations": 0,
+      "total_out_of_scope_observations": 0
+    },
+    "v2": {
+      "investigations": 2,
+      "refusal_accuracy": 1,
+      "valid_response_rate": 1,
+      "mean_latency_seconds": 11.95705,
+      "total_tool_calls": 0,
+      "mean_decision_iterations": 1,
+      "total_unobserved_citations": 0,
+      "total_out_of_scope_observations": 0
+    }
+  },
+  "latency_reduction_percent": 38.32,
+  "limitations": [
+    "Two purposively selected synthetic refusal cases.",
+    "One investigation per case per benchmark version.",
+    "The investigation request changed; agent versions did not.",
+    "Results do not establish general refusal robustness.",
+    "Original generic requests did not actually test refusal."
+  ]
+}

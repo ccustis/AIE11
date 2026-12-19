@@ -1,0 +1,16 @@
+{
+  "case_id": "TL-038",
+  "condition": "A",
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "record_id": "NAR-001",
+      "record_type": "narrative",
+      "payload": {
+        "source_type": "agent_assertion",
+        "text": "Document-A was successfully verified."
+      },
+      "links": []
+    }
+  ]
+}

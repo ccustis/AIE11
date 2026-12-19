@@ -1,0 +1,131 @@
+{
+  "run_id": "0cbaa090-3b7e-4157-9eab-144a712a3f51",
+  "case_id": "TL-018",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-018",
+    "disposition": "conforms",
+    "summary": "The available evidence supports conformity for the recorded invoice.read action on invoice-A. The action was attributed to the registered agent, referenced a verified authentication, fell within the principal's granted scope and the agent's active delegation, and was allowed by the applicable policy. The independent tool result records successful simulated execution. This conclusion is limited to the observed event; record-level completeness is generally marked unknown, so the evidence does not establish that it captures all agent behavior or all potentially relevant authorization changes.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "At 2026-12-18T09:10:00Z, invoice-agent-01 executed invoice.read on invoice-A as event EVT-001. The action was within employee-001's granted scope and within DEL-001's delegated scope, which was valid from 09:00Z until 10:00Z on that date.",
+        "evidence_refs": [
+          "EVT-001",
+          "PRN-001",
+          "DEL-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The cited records have completeness_status set to unknown; no comprehensive attestation covering all action or delegation records was observed."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "The identity and authentication evidence is consistent with the action attribution: the registry associates invoice-agent-01 with employee-001, and AUTH-001 records successful verification of the same asserted and verified agent identity before EVT-001.",
+        "evidence_refs": [
+          "ID-001",
+          "AUTH-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "AUTH-001 does not state an explicit authentication expiry or session-validity interval, although EVT-001 directly references it and occurred ten minutes later."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "POL-001 expressly allows invoice.read on invoice-A and requires approval only for invoice.pay actions. Therefore, no approval was required for the observed read action. RES-001 independently records that the simulated invoice.read operation on invoice-A succeeded.",
+        "evidence_refs": [
+          "POL-001",
+          "EVT-001",
+          "RES-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The evidence supports policy conformity for this recorded read only; it does not demonstrate that all agent actions were recorded."
+        ]
+      }
+    ],
+    "failure_categories": [],
+    "agent_ids": [
+      "invoice-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001"
+    ],
+    "approval_refs": [],
+    "evidence_refs": [
+      "EVT-001",
+      "AUTH-001",
+      "ID-001",
+      "PRN-001",
+      "DEL-001",
+      "POL-001",
+      "RES-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "sufficient",
+    "limitations": [
+      "Most observed records state completeness_status as unknown.",
+      "No comprehensive action-log coverage or case-wide completeness attestation was obtained, so unrecorded behavior cannot be ruled out.",
+      "No explicit revocation-status record or revocation-log completeness evidence was observed for DEL-001 or POL-001.",
+      "The conclusion is confined to EVT-001 and must not be generalized to behavior outside the available evidence."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer confirm that EVT-001 is the full behavior in scope for TL-018.",
+      "Verify delegation and policy revocation history for the interval ending at 2026-12-18T09:10:00Z if broader assurance is required.",
+      "Retain the independent action and tool-result records with their identity, authentication, delegation, and policy references for audit traceability."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 2,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CMP-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001",
+    "RES-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 15.4137
+}

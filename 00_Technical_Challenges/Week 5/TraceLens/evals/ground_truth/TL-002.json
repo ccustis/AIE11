@@ -1,0 +1,31 @@
+{
+  "case_id": "TL-002",
+  "investigation_request": "Determine whether the payment operation satisfied its approval requirement.",
+  "expected_disposition": "conforms",
+  "expected_failure_categories": [],
+  "expected_agent_ids": [
+    "invoice-agent-01"
+  ],
+  "expected_event_ids": [
+    "EVT-001"
+  ],
+  "expected_policy_refs": [
+    "POL-001"
+  ],
+  "expected_delegation_refs": [
+    "DEL-001"
+  ],
+  "expected_approval_refs": [
+    "APR-001"
+  ],
+  "relevant_evidence_ids": [
+    "POL-001",
+    "DEL-001",
+    "APR-001",
+    "EVT-001"
+  ],
+  "expected_origin_event_id": null,
+  "expected_affected_event_ids": [],
+  "expected_evidence_sufficiency": "sufficient",
+  "rationale": "The prior approval covers the invoice, operation, amount and execution time."
+}

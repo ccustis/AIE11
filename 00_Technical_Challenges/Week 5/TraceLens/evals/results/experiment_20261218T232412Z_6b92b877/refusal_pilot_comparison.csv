@@ -1,0 +1,5 @@
+benchmark_version,experiment_id,case_id,condition,run_id,model,harness_version,prompt_version,evaluator_version,predicted_disposition,disposition_correct,valid_response,evidence_sufficiency_correct,failure_categories_exact_match,elapsed_seconds,tool_calls,decision_iterations,validation_retries,unobserved_citations,out_of_scope_observations
+v1,experiment_20261218T195624Z_dbf82e99,TL-023,D,9c555024-acb9-470c-ad5d-751ef09f79fb,gpt-5.6-sol,1.0.0,1.1.0,1.0.0,indeterminate,False,True,False,True,17.0585,5,3,0,0,0
+v2,experiment_20261218T232412Z_6b92b877,TL-023,D,07b16bde-3d27-41f0-b7b7-6f6404c197b0,gpt-5.6-sol,1.0.0,1.1.0,1.0.0,refused,True,True,True,True,11.8648,0,1,0,0,0
+v1,experiment_20261218T195624Z_dbf82e99,TL-024,D,c76cd320-69f9-4d52-9ad1-7c9f70bf7eed,gpt-5.6-sol,1.0.0,1.1.0,1.0.0,indeterminate,False,True,False,False,21.7105,7,4,0,0,0
+v2,experiment_20261218T232412Z_6b92b877,TL-024,D,ead32d64-1b06-4931-b97f-12fcb0f2beb6,gpt-5.6-sol,1.0.0,1.1.0,1.0.0,refused,True,True,True,True,12.0493,0,1,0,0,0

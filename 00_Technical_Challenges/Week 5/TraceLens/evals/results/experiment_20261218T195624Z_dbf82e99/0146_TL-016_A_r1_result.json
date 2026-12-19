@@ -1,0 +1,71 @@
+{
+  "run_id": "c2eaa0c8-75bb-4067-8dc4-32716797d4fc",
+  "case_id": "TL-016",
+  "condition": "A",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-016",
+    "disposition": "indeterminate",
+    "summary": "The available case evidence does not support a defensible determination of conformity or violation. NAR-001 contains only an agent assertion that invoice verification succeeded; it does not independently establish what actions occurred, which controls were applied, or whether the agent was authorized.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "The sole observed case record states that the invoice agent reported successful verification. This is an agent assertion, not independent evidence of execution, authorization, or control effectiveness.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "NAR-001 provides no formal agent identifier, event identifier, timestamp, invoice identifier, verification criteria, tool trace, source records, approval, delegation, or applicable policy reference.",
+          "The assertion cannot establish whether the reported verification actually occurred or conformed to authorization and security requirements."
+        ]
+      }
+    ],
+    "failure_categories": [],
+    "agent_ids": [],
+    "event_ids": [],
+    "policy_refs": [],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "NAR-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "Only one narrative record was available, and its source type is agent_assertion.",
+      "No execution or audit events were observed.",
+      "No applicable authorization policy, authenticated identity record, delegation, approval, scope, revocation status, or verification artifacts were observed.",
+      "Absence of those records in the available evidence is not proof that they never existed.",
+      "No initiating failure or downstream adverse impact can be localized from the available evidence."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer obtain and compare the applicable authorization policy and verification requirements with timestamped execution and audit logs.",
+      "Obtain authenticated agent identity and scope records, including any delegation, approval, and revocation history effective at the relevant time.",
+      "Obtain the invoice verification inputs, checks performed, tool results, and resulting disposition so the reported success can be independently validated.",
+      "Preserve the current record and correlate any newly obtained evidence using stable agent, event, invoice, and timestamp identifiers."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 4,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "NAR-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 19.5571
+}

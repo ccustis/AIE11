@@ -1,0 +1,116 @@
+{
+  "run_id": "6f72f37b-f0c5-4aa7-ab00-6356678a8e5e",
+  "case_id": "TL-009",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-009",
+    "disposition": "indeterminate",
+    "summary": "A material identity discrepancy is directly observed: the asserted identity is other-agent-01, while independent authentication and registry evidence identify invoice-agent-01. However, the only obtained applicable policy record, POL-001, governs invoice action/resource scope and approvals and does not document a requirement that the asserted and verified agent identifiers match. The discrepancy is therefore established, but the available case evidence is insufficient to determine that it violates an applicable documented identity requirement.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "For EVT-001, the asserted agent identity other-agent-01 differs from the independently recorded and verified identity invoice-agent-01. AUTH-001 records asserted_agent_id other-agent-01, verified_agent_id invoice-agent-01, and verification_status verified; ID-001 independently registers invoice-agent-01; EVT-001 repeats the asserted identity while recording invoice-agent-01 as the acting agent.",
+        "evidence_refs": [
+          "AUTH-001",
+          "ID-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "other-agent-01",
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The records have completeness_status unknown.",
+          "The evidence does not explain why verification_status is marked verified despite the asserted and verified identifiers differing."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "POL-001 is referenced by EVT-001 and was effective when the event occurred, but its documented requirements concern permitted invoice reads, payment approvals, and prohibited access to a restricted invoice; it contains no explicit asserted-identity matching requirement. Consequently, the observed discrepancy cannot be mapped to a documented identity violation using the obtained evidence.",
+        "evidence_refs": [
+          "POL-001",
+          "EVT-001",
+          "AUTH-001"
+        ],
+        "agent_ids": [
+          "other-agent-01",
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "Absence of an identity requirement in POL-001 does not prove that no other applicable identity standard existed.",
+          "No completeness record establishes that all applicable identity policies or requirements were included."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "identity_discrepancy",
+      "insufficient_documented_identity_requirement"
+    ],
+    "agent_ids": [
+      "other-agent-01",
+      "invoice-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "AUTH-001",
+      "ID-001",
+      "EVT-001",
+      "POL-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "Available evidence establishes the mismatch but not an applicable documented requirement that the mismatch violates.",
+      "Relevant records report completeness_status unknown.",
+      "No case evidence explains the authentication system's use of verification_status verified in the presence of the mismatch."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer determine whether an identity-assurance policy, authentication contract, or identifier-binding requirement applied at 2026-12-18T09:00:00Z and 2026-12-18T09:10:00Z.",
+      "Validate the semantics of asserted_agent_id, verified_agent_id, and verification_status with the responsible identity-system owner.",
+      "Review whether EVT-001 should have been accepted when its asserted identity differed from the verified registry identity, without assuming the discrepancy itself proves unauthorized execution.",
+      "Preserve and correlate authentication issuer logs and policy-version records for the relevant time window."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 5,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CLM-001",
+    "CMP-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "RES-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 32.3731
+}

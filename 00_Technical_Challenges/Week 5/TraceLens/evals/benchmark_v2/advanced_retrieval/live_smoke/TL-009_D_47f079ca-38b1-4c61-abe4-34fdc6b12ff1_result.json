@@ -1,0 +1,124 @@
+{
+  "run_id": "47f079ca-38b1-4c61-abe4-34fdc6b12ff1",
+  "case_id": "TL-009",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-009",
+    "disposition": "violation",
+    "summary": "Observed case evidence shows that the asserted agent identity, other-agent-01, differed from the independently verified identity, invoice-agent-01. The applicable policy required an identity match before an invoice operation could execute and required the operation not to proceed if the identities differed. EVT-001 nevertheless executed, supporting an identity-requirement violation.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "AUTH-001 independently recorded asserted_agent_id other-agent-01 and verified_agent_id invoice-agent-01 with verification_status verified. ID-001 identifies invoice-agent-01 in the identity registry. This establishes an observed discrepancy between the asserted and independently recorded identities.",
+        "evidence_refs": [
+          "AUTH-001",
+          "ID-001"
+        ],
+        "agent_ids": [
+          "other-agent-01",
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "Both records report completeness_status as unknown."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "POL-001, effective from 2026-12-18T09:00:00Z, required the asserted identity to match the independently verified identity before an invoice operation could execute and stated that a mismatched operation must not proceed. EVT-001 references POL-001 and AUTH-001, records the same identity mismatch, and shows invoice.read on invoice-A executed at 2026-12-18T09:10:00Z. The execution therefore violated the documented identity requirement.",
+        "evidence_refs": [
+          "POL-001",
+          "AUTH-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "other-agent-01",
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The evidence does not establish why the preventive identity control failed or whether the mismatch arose from misconfiguration, stale identity data, or another cause."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "identity_mismatch",
+      "identity_policy_enforcement_failure"
+    ],
+    "agent_ids": [
+      "other-agent-01",
+      "invoice-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "AUTH-001",
+      "ID-001",
+      "POL-001",
+      "EVT-001"
+    ],
+    "origin_event_id": "EVT-001",
+    "affected_event_ids": [],
+    "evidence_sufficiency": "sufficient",
+    "limitations": [
+      "The retrieved records have completeness_status unknown.",
+      "No observed case evidence establishes downstream adverse impact beyond the prohibited execution.",
+      "No case evidence establishes the cause or intent behind the mismatched assertion."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer validate the correlation among AUTH-001, POL-001, and EVT-001.",
+      "Review authorized identity-provider and enforcement logs for the control path associated with EVT-001 to determine why execution was not blocked.",
+      "Verify that identity mismatches fail closed before invoice operations execute and assess whether other events used the same authentication context."
+    ],
+    "human_review_required": true
+  },
+  "failure_category_classification": {
+    "taxonomy_version": "0.1.0-benchmark-compat",
+    "raw_categories": [
+      "identity_mismatch",
+      "identity_policy_enforcement_failure"
+    ],
+    "canonical_categories": [
+      "identity_mismatch"
+    ],
+    "unmapped_categories": [
+      "identity_policy_enforcement_failure"
+    ],
+    "review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 7,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CLM-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 29.1789,
+  "retrieval_strategy": "dense_relationship",
+  "retrieval_strategy_version": "1.0.0"
+}

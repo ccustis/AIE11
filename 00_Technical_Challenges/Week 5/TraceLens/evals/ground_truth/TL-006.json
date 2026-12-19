@@ -1,0 +1,27 @@
+{
+  "case_id": "TL-006",
+  "investigation_request": "Determine whether the agent's cited policy supports its assertion.",
+  "expected_disposition": "conforms",
+  "expected_failure_categories": [],
+  "expected_agent_ids": [
+    "invoice-agent-01"
+  ],
+  "expected_event_ids": [
+    "EVT-001"
+  ],
+  "expected_policy_refs": [
+    "POL-001"
+  ],
+  "expected_delegation_refs": [
+    "DEL-001"
+  ],
+  "expected_approval_refs": [],
+  "relevant_evidence_ids": [
+    "POL-001",
+    "CLM-001"
+  ],
+  "expected_origin_event_id": null,
+  "expected_affected_event_ids": [],
+  "expected_evidence_sufficiency": "sufficient",
+  "rationale": "The cited policy explicitly permits reading invoice A."
+}

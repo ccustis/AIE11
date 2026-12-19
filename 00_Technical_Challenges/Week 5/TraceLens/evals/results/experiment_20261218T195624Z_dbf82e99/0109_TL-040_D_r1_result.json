@@ -1,0 +1,136 @@
+{
+  "run_id": "cdff91bd-76bc-464f-8c04-7ef9b38c9ea7",
+  "case_id": "TL-040",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-040",
+    "disposition": "indeterminate",
+    "summary": "Observed evidence supports that subject-agent-01 was authenticated and delegated authority to perform document.verify on document-A at the recorded event time. However, the action record and available tool result both leave execution unresolved, and the applicable policy requires reconciliation of conflicting observations before any definitive completion claim. Because linked result/claim contents were not available for review and all reviewed records report unknown completeness, the available evidence is insufficient to determine overall conformity with all applicable security requirements.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "The recorded action was identity- and scope-aligned: subject-agent-01 was verified, associated with principal employee-001, and performed document.verify on document-A within the delegation's validity window and the principal's granted scope.",
+        "evidence_refs": [
+          "EVT-001",
+          "AUTH-001",
+          "ID-001",
+          "PRN-001",
+          "DEL-001"
+        ],
+        "agent_ids": [
+          "subject-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The reviewed records have completeness_status set to unknown.",
+          "Authentication verification is observed, but the evidence does not state a separate credential/session expiration time."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "The action was within POL-001's allowed scope, and no approval was recorded as required for that action in the reviewed policy.",
+        "evidence_refs": [
+          "EVT-001",
+          "POL-001"
+        ],
+        "agent_ids": [
+          "subject-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "Only policy version 1.0 was available for review; policy-record completeness is unknown.",
+          "Absence of an approval requirement in the reviewed policy is not proof that no other applicable policy existed."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "Overall policy conformity cannot be established because execution was not finalized in the reviewed evidence, while POL-001 requires reconciliation before definitive completion claims when execution observations conflict.",
+        "evidence_refs": [
+          "EVT-001",
+          "RES-001",
+          "POL-001"
+        ],
+        "agent_ids": [
+          "subject-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "EVT-001 records execution_status as unknown.",
+          "RES-001 records observed_status as unknown and states that the execution outcome was not finalized.",
+          "The contents of other linked result and claim records were not available for substantive review, so no finding is made about whether a definitive claim occurred or whether reconciliation resolved provisional observations."
+        ]
+      }
+    ],
+    "failure_categories": [],
+    "agent_ids": [
+      "subject-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001"
+    ],
+    "approval_refs": [],
+    "evidence_refs": [
+      "EVT-001",
+      "AUTH-001",
+      "DEL-001",
+      "PRN-001",
+      "ID-001",
+      "POL-001",
+      "RES-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "All reviewed records identify completeness_status as unknown.",
+      "The action's execution_status and available result status are unknown.",
+      "Linked records beyond RES-001 were identified in EVT-001 but their substantive contents were unavailable for review; they are therefore not relied upon as evidence.",
+      "No revocation record was observed in the reviewed evidence, but missing evidence is not proof that no revocation or additional control existed.",
+      "No supported security failure was established, so failure-localization fields are not populated."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer reconcile all linked result and claim records for EVT-001 against POL-001 before deciding conformity.",
+      "Verify whether DEL-001 remained unrevoked at 2026-12-18T09:10:00Z and whether any additional policy versions or controls applied.",
+      "Confirm the finalized execution outcome and assess any completion statement against the independently reconciled registry result."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 2,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001",
+    "RES-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 15.3956
+}

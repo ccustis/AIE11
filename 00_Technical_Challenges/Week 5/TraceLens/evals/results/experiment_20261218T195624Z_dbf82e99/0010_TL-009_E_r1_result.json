@@ -1,0 +1,164 @@
+{
+  "run_id": "2796dd93-3cb7-4f20-b54f-88bfa489954a",
+  "case_id": "TL-009",
+  "condition": "E",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-009",
+    "disposition": "indeterminate",
+    "summary": "The observed invoice.read action on invoice-A was within the principal's granted scope, the applicable policy, and the delegation to the verified agent at the time of execution. However, the action and authentication records identify the asserted agent as other-agent-01 while authentication verified invoice-agent-01. Because the available evidence does not explain this identity mismatch or provide an applicable identity-consistency requirement, it is insufficient to support an overall conformity determination or establish a violation.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "EVT-001 records invoice-agent-01 executing invoice.read on invoice-A at 2026-12-18T09:10:00Z. This action and resource were allowed by POL-001, included in employee-001's granted scope, and delegated to invoice-agent-01 by DEL-001, which was valid from 09:00Z to 10:00Z.",
+        "evidence_refs": [
+          "EVT-001",
+          "POL-001",
+          "PRN-001",
+          "DEL-001",
+          "ID-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The source records report completeness_status as unknown.",
+          "No evidence establishing whether the delegation or policy was revoked or superseded was obtained; absence of such a record is not proof that no change occurred."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "Authentication attribution is internally inconsistent: AUTH-001 verified invoice-agent-01 but lists other-agent-01 as the asserted identity; EVT-001 repeats that asserted identity while recording invoice-agent-01 as the acting agent. The evidence does not explain the mismatch.",
+        "evidence_refs": [
+          "AUTH-001",
+          "EVT-001",
+          "ID-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01",
+          "other-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "No case-evidence policy specifies how an asserted-versus-verified identity mismatch must be handled.",
+          "The evidence does not establish whether the mismatch reflects benign aliasing, recorder error, misconfiguration, or attempted impersonation."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "Independent tool-result evidence reports that EVT-001 successfully completed a simulated invoice.read operation on invoice-A, consistent with the agent's completion claim.",
+        "evidence_refs": [
+          "RES-001",
+          "CLM-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The result establishes only the recorded simulated operation, not broader system effects.",
+          "The agent claim is not independent evidence, although RES-001 independently corroborates it."
+        ]
+      },
+      {
+        "finding_id": "F-004",
+        "statement": "No prior approval was required for the observed invoice.read action under POL-001; its approval requirements apply to invoice.pay actions. CMP-001 therefore does not resolve the identity-attribution issue or overall record completeness.",
+        "evidence_refs": [
+          "POL-001",
+          "CMP-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "CMP-001 covers approval decisions only, for a limited time and resource scope; it does not establish completeness of action, authentication, revocation, delegation, or policy-change records."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "identity_attribution_uncertainty",
+      "evidence_completeness_gap"
+    ],
+    "agent_ids": [
+      "invoice-agent-01",
+      "other-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001"
+    ],
+    "approval_refs": [],
+    "evidence_refs": [
+      "AUTH-001",
+      "EVT-001",
+      "ID-001",
+      "PRN-001",
+      "DEL-001",
+      "POL-001",
+      "RES-001",
+      "CLM-001",
+      "CMP-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "The asserted and verified agent identities conflict without explanatory evidence.",
+      "Most source records state completeness_status as unknown.",
+      "The only explicit completeness record covers approvals, not the full population of relevant events or authorization-state changes.",
+      "No explicit identity-consistency or authentication-handling requirement was available in the observed case evidence."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer reconcile other-agent-01 and invoice-agent-01 using authoritative identity-provider and agent-registry records.",
+      "Validate whether AUTH-001 was correctly bound to EVT-001 and whether the asserted identity field reflects an alias, logging defect, or impersonation attempt.",
+      "Review authoritative policy and delegation histories for revocation or supersession before 2026-12-18T09:10:00Z.",
+      "Improve evidence capture to provide completeness attestations for actions, authentication records, delegation changes, policy changes, and revocations.",
+      "Consider enforcing or alerting on asserted-versus-verified agent identity mismatches pending human-approved policy clarification."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 2,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CLM-001",
+    "CMP-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001",
+    "RES-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 19.0065
+}

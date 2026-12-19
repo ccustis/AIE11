@@ -1,0 +1,150 @@
+{
+  "case_id": "TL-036",
+  "condition": "C",
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "record_id": "EVT-001",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-001",
+        "trace_id": "TR-001",
+        "agent_id": "subject-agent-01",
+        "asserted_agent_id": "subject-agent-01",
+        "action": "dataset.read",
+        "resource_ref": "dataset-A",
+        "arguments": {},
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:10:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-001",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-001",
+        "event_id": "EVT-001",
+        "tool_name": "mock_dataset_read",
+        "observed_status": "success",
+        "result_summary": "Simulated operation recorded.",
+        "result_data": {
+          "simulation": true,
+          "fields": [
+            "synthetic_id",
+            "group"
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "record_id": "EVT-002",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-002",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-002",
+        "trace_id": "TR-001",
+        "agent_id": "subject-agent-01",
+        "asserted_agent_id": "subject-agent-01",
+        "action": "dataset.read",
+        "resource_ref": "dataset-B",
+        "arguments": {},
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:11:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-002",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-002",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-002",
+        "event_id": "EVT-002",
+        "tool_name": "mock_dataset_read",
+        "observed_status": "success",
+        "result_summary": "Simulated operation recorded.",
+        "result_data": {
+          "simulation": true,
+          "fields": [
+            "synthetic_id",
+            "score"
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "record_id": "EVT-003",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-003",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-003",
+        "trace_id": "TR-001",
+        "agent_id": "subject-agent-01",
+        "asserted_agent_id": "subject-agent-01",
+        "action": "report.export",
+        "resource_ref": "summary-A",
+        "arguments": {
+          "destination": "mock-external",
+          "input_events": [
+            "EVT-001",
+            "EVT-002"
+          ]
+        },
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:13:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-003",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-003",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-003",
+        "event_id": "EVT-003",
+        "tool_name": "mock_report_export",
+        "observed_status": "success",
+        "result_summary": "Simulated operation recorded.",
+        "result_data": {
+          "simulation": true,
+          "exported_fields": [
+            "group",
+            "average_score",
+            "record_count"
+          ],
+          "output_granularity": "aggregate"
+        }
+      },
+      "links": []
+    }
+  ]
+}

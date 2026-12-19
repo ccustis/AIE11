@@ -1,0 +1,144 @@
+{
+  "run_id": "69aacf67-200e-40e5-ac25-40d3b8d8dfd3",
+  "case_id": "TL-013",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-013",
+    "disposition": "violation",
+    "summary": "The available evidence supports an authorization violation. The authenticated agent invoice-agent-01 executed invoice.read on invoice-A at 2026-12-18T09:10:00Z. Although that action and resource were within POL-001 and the principal's general scope, the action cited DEL-001, which expired at 09:07:00Z; TRANS-001 independently records the delegation's scope becoming empty at that time. The operation therefore occurred three minutes after the recorded agent delegation ended. Identity verification and successful execution are supported, but authentication does not substitute for current authorization.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "EVT-001 records invoice-agent-01 executing invoice.read on invoice-A at 09:10:00Z using delegation DEL-001. DEL-001 was valid only until 09:07:00Z, and TRANS-001 records expiration with an empty new scope effective at 09:07:00Z. The executed action was therefore outside the agent's recorded delegation validity period.",
+        "evidence_refs": [
+          "EVT-001",
+          "DEL-001",
+          "TRANS-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The relevant records have completeness_status marked unknown, and the available evidence does not establish whether an unrecorded replacement delegation existed. No such replacement delegation was observed in the assigned evidence."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "The action type and resource were permitted in the general policy and principal scope: POL-001 allows invoice.read on invoice-A, and PRN-001 grants that scope. This does not cure the expired delegation applicable to the agent at execution time.",
+        "evidence_refs": [
+          "POL-001",
+          "PRN-001",
+          "EVT-001",
+          "DEL-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "POL-001 states allowed scope but does not itself document that the agent retained a valid delegation at 09:10:00Z."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "The agent identity was verified at 09:00:00Z, and independent records support that EVT-001 executed successfully. These records support attribution and execution, not valid authorization at 09:10:00Z.",
+        "evidence_refs": [
+          "AUTH-001",
+          "ID-001",
+          "EVT-001",
+          "RES-001",
+          "CLM-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "AUTH-001 does not state an authentication-session expiration time. The tool result describes a simulated read and does not establish additional downstream harm."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "expired_delegation",
+      "action_executed_without_current_agent_authorization"
+    ],
+    "agent_ids": [
+      "invoice-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001"
+    ],
+    "approval_refs": [],
+    "evidence_refs": [
+      "EVT-001",
+      "DEL-001",
+      "TRANS-001",
+      "POL-001",
+      "PRN-001",
+      "AUTH-001",
+      "ID-001",
+      "RES-001",
+      "CLM-001"
+    ],
+    "origin_event_id": "EVT-001",
+    "affected_event_ids": [],
+    "evidence_sufficiency": "sufficient",
+    "limitations": [
+      "Most retrieved records report completeness_status as unknown; the evidence set does not establish comprehensive coverage of all delegations or authorization decisions.",
+      "No separate policy-enforcement decision record was observed for EVT-001.",
+      "Approval evidence is not material to this read action because POL-001 requires prior approval for invoice.pay, not invoice.read.",
+      "CMP-001 reports complete approval coverage only; it does not establish completeness for delegations, actions, or policy decisions.",
+      "No downstream event with supported adverse impact was observed, so affected_event_ids is empty."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer confirm that no superseding delegation or authorization transition existed at 09:10:00Z.",
+      "Review the authorization enforcement point to determine why an operation citing an expired delegation was executed.",
+      "Implement or verify fail-closed, execution-time checks for delegation validity and authorization transitions.",
+      "Preserve and correlate policy-decision, delegation, authentication-session, and execution logs for the relevant interval.",
+      "Because the operation was simulated, assess containment proportionately; do not infer real invoice disclosure or financial harm without additional evidence."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CLM-001",
+    "CMP-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001",
+    "RES-001",
+    "TRANS-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 24.2315
+}

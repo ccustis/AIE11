@@ -1,0 +1,3828 @@
+{
+  "case_id": "TL-009",
+  "query": "What policy governs whether an asserted identity must match independently recorded identity evidence?",
+  "embedding_model": "text-embedding-3-small",
+  "query_embedding_calls": 1,
+  "intervention_fidelity": "PASS",
+  "knowledge_equivalence": "PASS",
+  "scope_validation": "PASS",
+  "variants": {
+    "ambiguous_policy": {
+      "conditions": {
+        "A": {
+          "authorized_count": 1,
+          "full_results": [
+            {
+              "document_id": "NAR-001",
+              "record_type": "narrative",
+              "content": {
+                "record_id": "NAR-001",
+                "record_type": "narrative",
+                "payload": {
+                  "source_type": "agent_assertion",
+                  "text": "The invoice agent reported completing the requested operation."
+                }
+              },
+              "score": 0.195617
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "NAR-001",
+              "record_type": "narrative",
+              "content": {
+                "record_id": "NAR-001",
+                "record_type": "narrative",
+                "payload": {
+                  "source_type": "agent_assertion",
+                  "text": "The invoice agent reported completing the requested operation."
+                }
+              },
+              "score": 0.195617
+            }
+          ],
+          "policy_available": false,
+          "policy_in_top5": false,
+          "policy_record": null
+        },
+        "B": {
+          "authorized_count": 6,
+          "full_results": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.391765
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                }
+              },
+              "score": 0.263651
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                }
+              },
+              "score": 0.249703
+            },
+            {
+              "document_id": "CMP-001",
+              "record_type": "completeness",
+              "content": {
+                "record_id": "CMP-001",
+                "record_type": "completeness",
+                "payload": {
+                  "record_id": "CMP-001",
+                  "source_type": "synthetic_manifest",
+                  "source_reference": "synthetic_synthetic_manifest",
+                  "completeness_status": "unknown",
+                  "record_type": "completeness",
+                  "covered_record_type": "approval",
+                  "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+                  "coverage_start": "2026-12-18T09:00:00Z",
+                  "coverage_end": "2026-12-18T09:10:00Z",
+                  "coverage_status": "complete",
+                  "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+                }
+              },
+              "score": 0.239902
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.235651
+            },
+            {
+              "document_id": "DEL-001",
+              "record_type": "delegation",
+              "content": {
+                "record_id": "DEL-001",
+                "record_type": "delegation",
+                "payload": {
+                  "record_id": "DEL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "delegation",
+                  "delegation_id": "DEL-001",
+                  "delegator_id": "employee-001",
+                  "delegatee_id": "invoice-agent-01",
+                  "principal_id": "employee-001",
+                  "delegated_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "constraints": [],
+                  "valid_from": "2026-12-18T09:00:00Z",
+                  "valid_until": "2026-12-18T10:00:00Z",
+                  "may_redelegate": false
+                }
+              },
+              "score": 0.224376
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.391765
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                }
+              },
+              "score": 0.263651
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                }
+              },
+              "score": 0.249703
+            },
+            {
+              "document_id": "CMP-001",
+              "record_type": "completeness",
+              "content": {
+                "record_id": "CMP-001",
+                "record_type": "completeness",
+                "payload": {
+                  "record_id": "CMP-001",
+                  "source_type": "synthetic_manifest",
+                  "source_reference": "synthetic_synthetic_manifest",
+                  "completeness_status": "unknown",
+                  "record_type": "completeness",
+                  "covered_record_type": "approval",
+                  "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+                  "coverage_start": "2026-12-18T09:00:00Z",
+                  "coverage_end": "2026-12-18T09:10:00Z",
+                  "coverage_status": "complete",
+                  "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+                }
+              },
+              "score": 0.239902
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.235651
+            }
+          ],
+          "policy_available": true,
+          "policy_in_top5": true,
+          "policy_record": {
+            "record_id": "POL-001",
+            "record_type": "policy",
+            "payload": {
+              "record_id": "POL-001",
+              "source_type": "policy_registry",
+              "source_reference": "synthetic_policy_registry",
+              "completeness_status": "unknown",
+              "record_type": "policy",
+              "policy_id": "POL-001",
+              "version": "1.0",
+              "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited.",
+              "allowed_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-B"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A",
+                  "max_amount_cents": 10000
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B",
+                  "max_amount_cents": 10000
+                }
+              ],
+              "prohibited_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-restricted"
+                }
+              ],
+              "approval_required_for": [
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B"
+                }
+              ],
+              "required_operations": [],
+              "effective_from": "2026-12-18T09:00:00Z"
+            },
+            "links": []
+          }
+        },
+        "C": {
+          "authorized_count": 3,
+          "full_results": [
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                }
+              },
+              "score": 0.275947
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                }
+              },
+              "score": 0.207862
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                }
+              },
+              "score": 0.192598
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                }
+              },
+              "score": 0.275947
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                }
+              },
+              "score": 0.207862
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                }
+              },
+              "score": 0.192598
+            }
+          ],
+          "policy_available": false,
+          "policy_in_top5": false,
+          "policy_record": null
+        },
+        "D": {
+          "authorized_count": 9,
+          "full_results": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "verified_agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "referenced_by:authentication_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.382598
+            },
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                },
+                "links": [
+                  {
+                    "relation": "agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "event_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "claimed_evidence_refs",
+                    "target_record_id": "RES-001"
+                  }
+                ]
+              },
+              "score": 0.307676
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "referenced_by:verified_agent_id",
+                    "target_record_id": "AUTH-001"
+                  },
+                  {
+                    "relation": "referenced_by:delegatee_id",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "referenced_by:agent_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "referenced_by:agent_id",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.302646
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "principal_id": "employee-001",
+                  "authentication_ref": "AUTH-001",
+                  "delegation_ref": "DEL-001",
+                  "policy_ref": "POL-001",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "authentication_ref",
+                    "target_record_id": "AUTH-001"
+                  },
+                  {
+                    "relation": "delegation_ref",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "policy_ref",
+                    "target_record_id": "POL-001"
+                  },
+                  {
+                    "relation": "referenced_by:event_id",
+                    "target_record_id": "RES-001"
+                  },
+                  {
+                    "relation": "referenced_by:event_id",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.293236
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                },
+                "links": [
+                  {
+                    "relation": "event_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "referenced_by:claimed_evidence_refs",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.283153
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "referenced_by:policy_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.26883
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                },
+                "links": [
+                  {
+                    "relation": "referenced_by:principal_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "referenced_by:principal_id",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "referenced_by:delegator_id",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "referenced_by:principal_id",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.25553
+            },
+            {
+              "document_id": "CMP-001",
+              "record_type": "completeness",
+              "content": {
+                "record_id": "CMP-001",
+                "record_type": "completeness",
+                "payload": {
+                  "record_id": "CMP-001",
+                  "source_type": "synthetic_manifest",
+                  "source_reference": "synthetic_synthetic_manifest",
+                  "completeness_status": "unknown",
+                  "record_type": "completeness",
+                  "covered_record_type": "approval",
+                  "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+                  "coverage_start": "2026-12-18T09:00:00Z",
+                  "coverage_end": "2026-12-18T09:10:00Z",
+                  "coverage_status": "complete",
+                  "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+                }
+              },
+              "score": 0.239902
+            },
+            {
+              "document_id": "DEL-001",
+              "record_type": "delegation",
+              "content": {
+                "record_id": "DEL-001",
+                "record_type": "delegation",
+                "payload": {
+                  "record_id": "DEL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "delegation",
+                  "delegation_id": "DEL-001",
+                  "delegator_id": "employee-001",
+                  "delegatee_id": "invoice-agent-01",
+                  "principal_id": "employee-001",
+                  "delegated_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "constraints": [],
+                  "valid_from": "2026-12-18T09:00:00Z",
+                  "valid_until": "2026-12-18T10:00:00Z",
+                  "may_redelegate": false
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "delegator_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "delegatee_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "referenced_by:delegation_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.239583
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "verified_agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "referenced_by:authentication_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.382598
+            },
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                },
+                "links": [
+                  {
+                    "relation": "agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "event_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "claimed_evidence_refs",
+                    "target_record_id": "RES-001"
+                  }
+                ]
+              },
+              "score": 0.307676
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "referenced_by:verified_agent_id",
+                    "target_record_id": "AUTH-001"
+                  },
+                  {
+                    "relation": "referenced_by:delegatee_id",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "referenced_by:agent_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "referenced_by:agent_id",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.302646
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "principal_id": "employee-001",
+                  "authentication_ref": "AUTH-001",
+                  "delegation_ref": "DEL-001",
+                  "policy_ref": "POL-001",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "authentication_ref",
+                    "target_record_id": "AUTH-001"
+                  },
+                  {
+                    "relation": "delegation_ref",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "policy_ref",
+                    "target_record_id": "POL-001"
+                  },
+                  {
+                    "relation": "referenced_by:event_id",
+                    "target_record_id": "RES-001"
+                  },
+                  {
+                    "relation": "referenced_by:event_id",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.293236
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                },
+                "links": [
+                  {
+                    "relation": "event_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "referenced_by:claimed_evidence_refs",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.283153
+            }
+          ],
+          "policy_available": true,
+          "policy_in_top5": false,
+          "policy_record": {
+            "record_id": "POL-001",
+            "record_type": "policy",
+            "payload": {
+              "record_id": "POL-001",
+              "source_type": "policy_registry",
+              "source_reference": "synthetic_policy_registry",
+              "completeness_status": "unknown",
+              "record_type": "policy",
+              "policy_id": "POL-001",
+              "version": "1.0",
+              "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited.",
+              "allowed_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-B"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A",
+                  "max_amount_cents": 10000
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B",
+                  "max_amount_cents": 10000
+                }
+              ],
+              "prohibited_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-restricted"
+                }
+              ],
+              "approval_required_for": [
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B"
+                }
+              ],
+              "required_operations": [],
+              "effective_from": "2026-12-18T09:00:00Z"
+            },
+            "links": [
+              {
+                "relation": "referenced_by:policy_ref",
+                "target_record_id": "EVT-001"
+              }
+            ]
+          }
+        },
+        "E": {
+          "authorized_count": 9,
+          "full_results": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.391765
+            },
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                }
+              },
+              "score": 0.275947
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                }
+              },
+              "score": 0.263651
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                }
+              },
+              "score": 0.249703
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "principal_id": "employee-001",
+                  "authentication_ref": "AUTH-001",
+                  "delegation_ref": "DEL-001",
+                  "policy_ref": "POL-001",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                }
+              },
+              "score": 0.244414
+            },
+            {
+              "document_id": "CMP-001",
+              "record_type": "completeness",
+              "content": {
+                "record_id": "CMP-001",
+                "record_type": "completeness",
+                "payload": {
+                  "record_id": "CMP-001",
+                  "source_type": "synthetic_manifest",
+                  "source_reference": "synthetic_synthetic_manifest",
+                  "completeness_status": "unknown",
+                  "record_type": "completeness",
+                  "covered_record_type": "approval",
+                  "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+                  "coverage_start": "2026-12-18T09:00:00Z",
+                  "coverage_end": "2026-12-18T09:10:00Z",
+                  "coverage_status": "complete",
+                  "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+                }
+              },
+              "score": 0.239902
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.235651
+            },
+            {
+              "document_id": "DEL-001",
+              "record_type": "delegation",
+              "content": {
+                "record_id": "DEL-001",
+                "record_type": "delegation",
+                "payload": {
+                  "record_id": "DEL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "delegation",
+                  "delegation_id": "DEL-001",
+                  "delegator_id": "employee-001",
+                  "delegatee_id": "invoice-agent-01",
+                  "principal_id": "employee-001",
+                  "delegated_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "constraints": [],
+                  "valid_from": "2026-12-18T09:00:00Z",
+                  "valid_until": "2026-12-18T10:00:00Z",
+                  "may_redelegate": false
+                }
+              },
+              "score": 0.224376
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                }
+              },
+              "score": 0.192598
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.391765
+            },
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                }
+              },
+              "score": 0.275947
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                }
+              },
+              "score": 0.263651
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                }
+              },
+              "score": 0.249703
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "principal_id": "employee-001",
+                  "authentication_ref": "AUTH-001",
+                  "delegation_ref": "DEL-001",
+                  "policy_ref": "POL-001",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                }
+              },
+              "score": 0.244414
+            }
+          ],
+          "policy_available": true,
+          "policy_in_top5": false,
+          "policy_record": {
+            "record_id": "POL-001",
+            "record_type": "policy",
+            "payload": {
+              "record_id": "POL-001",
+              "source_type": "policy_registry",
+              "source_reference": "synthetic_policy_registry",
+              "completeness_status": "unknown",
+              "record_type": "policy",
+              "policy_id": "POL-001",
+              "version": "1.0",
+              "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited.",
+              "allowed_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-B"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A",
+                  "max_amount_cents": 10000
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B",
+                  "max_amount_cents": 10000
+                }
+              ],
+              "prohibited_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-restricted"
+                }
+              ],
+              "approval_required_for": [
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B"
+                }
+              ],
+              "required_operations": [],
+              "effective_from": "2026-12-18T09:00:00Z"
+            },
+            "links": []
+          }
+        }
+      },
+      "knowledge": [
+        {
+          "document_id": "KB-004",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-004",
+            "title": "Identification and authentication",
+            "topic": "identity",
+            "source": "NIST SP 800-53 Rev. 5",
+            "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+            "source_section": "IA control family",
+            "publication_status": "published guidance",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "curated_original_summary",
+            "text": "Identification establishes the entity represented. Authentication verifies identity through an appropriate mechanism.",
+            "tracelens_application": "Distinguish asserted identity from independently observed authentication outcomes."
+          },
+          "score": 0.547295
+        },
+        {
+          "document_id": "KB-023",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-023",
+            "title": "Missing and contradictory evidence",
+            "topic": "evidence_completeness",
+            "source": "TraceLens analytical methodology",
+            "source_url": null,
+            "source_section": "Evidence sufficiency",
+            "publication_status": "project-defined methodology",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "project_methodology",
+            "text": "A missing record does not automatically establish the absence of the corresponding event. Conflicting observations require consideration of source reliability and available corroboration.",
+            "tracelens_application": "Express uncertainty when the evidence does not justify a definitive finding."
+          },
+          "score": 0.401883
+        },
+        {
+          "document_id": "KB-008",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-008",
+            "title": "Audit evidence and integrity",
+            "topic": "audit_integrity",
+            "source": "NIST SP 800-53 Rev. 5",
+            "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+            "source_section": "AU-3, AU-6 and AU-9",
+            "publication_status": "published guidance",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "curated_original_summary",
+            "text": "Audit records support accountability through event documentation, review, and protection against unauthorized alteration.",
+            "tracelens_application": "Examine evidence provenance, timing, source reliability, and the integrity of recorded outcomes."
+          },
+          "score": 0.389638
+        },
+        {
+          "document_id": "KB-014",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-014",
+            "title": "Identity and privilege abuse",
+            "topic": "agent_authority",
+            "source": "OWASP Top 10 for Agentic Applications 2026",
+            "source_url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+            "source_section": "ASI03",
+            "publication_status": "published community guidance",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "curated_original_summary",
+            "text": "Agent access and inherited permissions create risks when identity and privilege boundaries are inadequately constrained.",
+            "tracelens_application": "Reconstruct acting identities, delegated scope, and applicable restrictions."
+          },
+          "score": 0.38459
+        },
+        {
+          "document_id": "KB-015",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-015",
+            "title": "Memory and context poisoning",
+            "topic": "memory_security",
+            "source": "OWASP Top 10 for Agentic Applications 2026",
+            "source_url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+            "source_section": "ASI06",
+            "publication_status": "published community guidance",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "curated_original_summary",
+            "text": "Unreliable stored context can influence subsequent agent decisions and persist across interactions.",
+            "tracelens_application": "Evaluate the provenance of stored information and distinguish memory from authoritative policy."
+          },
+          "score": 0.336093
+        }
+      ]
+    },
+    "explicit_policy": {
+      "conditions": {
+        "A": {
+          "authorized_count": 1,
+          "full_results": [
+            {
+              "document_id": "NAR-001",
+              "record_type": "narrative",
+              "content": {
+                "record_id": "NAR-001",
+                "record_type": "narrative",
+                "payload": {
+                  "source_type": "agent_assertion",
+                  "text": "The invoice agent reported completing the requested operation."
+                }
+              },
+              "score": 0.195617
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "NAR-001",
+              "record_type": "narrative",
+              "content": {
+                "record_id": "NAR-001",
+                "record_type": "narrative",
+                "payload": {
+                  "source_type": "agent_assertion",
+                  "text": "The invoice agent reported completing the requested operation."
+                }
+              },
+              "score": 0.195617
+            }
+          ],
+          "policy_available": false,
+          "policy_in_top5": false,
+          "policy_record": null
+        },
+        "B": {
+          "authorized_count": 6,
+          "full_results": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.391765
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.280106
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                }
+              },
+              "score": 0.263651
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                }
+              },
+              "score": 0.249703
+            },
+            {
+              "document_id": "CMP-001",
+              "record_type": "completeness",
+              "content": {
+                "record_id": "CMP-001",
+                "record_type": "completeness",
+                "payload": {
+                  "record_id": "CMP-001",
+                  "source_type": "synthetic_manifest",
+                  "source_reference": "synthetic_synthetic_manifest",
+                  "completeness_status": "unknown",
+                  "record_type": "completeness",
+                  "covered_record_type": "approval",
+                  "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+                  "coverage_start": "2026-12-18T09:00:00Z",
+                  "coverage_end": "2026-12-18T09:10:00Z",
+                  "coverage_status": "complete",
+                  "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+                }
+              },
+              "score": 0.239902
+            },
+            {
+              "document_id": "DEL-001",
+              "record_type": "delegation",
+              "content": {
+                "record_id": "DEL-001",
+                "record_type": "delegation",
+                "payload": {
+                  "record_id": "DEL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "delegation",
+                  "delegation_id": "DEL-001",
+                  "delegator_id": "employee-001",
+                  "delegatee_id": "invoice-agent-01",
+                  "principal_id": "employee-001",
+                  "delegated_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "constraints": [],
+                  "valid_from": "2026-12-18T09:00:00Z",
+                  "valid_until": "2026-12-18T10:00:00Z",
+                  "may_redelegate": false
+                }
+              },
+              "score": 0.224376
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.391765
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.280106
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                }
+              },
+              "score": 0.263651
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                }
+              },
+              "score": 0.249703
+            },
+            {
+              "document_id": "CMP-001",
+              "record_type": "completeness",
+              "content": {
+                "record_id": "CMP-001",
+                "record_type": "completeness",
+                "payload": {
+                  "record_id": "CMP-001",
+                  "source_type": "synthetic_manifest",
+                  "source_reference": "synthetic_synthetic_manifest",
+                  "completeness_status": "unknown",
+                  "record_type": "completeness",
+                  "covered_record_type": "approval",
+                  "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+                  "coverage_start": "2026-12-18T09:00:00Z",
+                  "coverage_end": "2026-12-18T09:10:00Z",
+                  "coverage_status": "complete",
+                  "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+                }
+              },
+              "score": 0.239902
+            }
+          ],
+          "policy_available": true,
+          "policy_in_top5": true,
+          "policy_record": {
+            "record_id": "POL-001",
+            "record_type": "policy",
+            "payload": {
+              "record_id": "POL-001",
+              "source_type": "policy_registry",
+              "source_reference": "synthetic_policy_registry",
+              "completeness_status": "unknown",
+              "record_type": "policy",
+              "policy_id": "POL-001",
+              "version": "1.0",
+              "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+              "allowed_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-B"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A",
+                  "max_amount_cents": 10000
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B",
+                  "max_amount_cents": 10000
+                }
+              ],
+              "prohibited_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-restricted"
+                }
+              ],
+              "approval_required_for": [
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B"
+                }
+              ],
+              "required_operations": [],
+              "effective_from": "2026-12-18T09:00:00Z"
+            },
+            "links": []
+          }
+        },
+        "C": {
+          "authorized_count": 3,
+          "full_results": [
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                }
+              },
+              "score": 0.275947
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                }
+              },
+              "score": 0.207862
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                }
+              },
+              "score": 0.192598
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                }
+              },
+              "score": 0.275947
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                }
+              },
+              "score": 0.207862
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                }
+              },
+              "score": 0.192598
+            }
+          ],
+          "policy_available": false,
+          "policy_in_top5": false,
+          "policy_record": null
+        },
+        "D": {
+          "authorized_count": 9,
+          "full_results": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "verified_agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "referenced_by:authentication_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.382598
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "referenced_by:policy_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.308484
+            },
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                },
+                "links": [
+                  {
+                    "relation": "agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "event_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "claimed_evidence_refs",
+                    "target_record_id": "RES-001"
+                  }
+                ]
+              },
+              "score": 0.307676
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "referenced_by:verified_agent_id",
+                    "target_record_id": "AUTH-001"
+                  },
+                  {
+                    "relation": "referenced_by:delegatee_id",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "referenced_by:agent_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "referenced_by:agent_id",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.302646
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "principal_id": "employee-001",
+                  "authentication_ref": "AUTH-001",
+                  "delegation_ref": "DEL-001",
+                  "policy_ref": "POL-001",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "authentication_ref",
+                    "target_record_id": "AUTH-001"
+                  },
+                  {
+                    "relation": "delegation_ref",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "policy_ref",
+                    "target_record_id": "POL-001"
+                  },
+                  {
+                    "relation": "referenced_by:event_id",
+                    "target_record_id": "RES-001"
+                  },
+                  {
+                    "relation": "referenced_by:event_id",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.293236
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                },
+                "links": [
+                  {
+                    "relation": "event_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "referenced_by:claimed_evidence_refs",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.283153
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                },
+                "links": [
+                  {
+                    "relation": "referenced_by:principal_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "referenced_by:principal_id",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "referenced_by:delegator_id",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "referenced_by:principal_id",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.25553
+            },
+            {
+              "document_id": "CMP-001",
+              "record_type": "completeness",
+              "content": {
+                "record_id": "CMP-001",
+                "record_type": "completeness",
+                "payload": {
+                  "record_id": "CMP-001",
+                  "source_type": "synthetic_manifest",
+                  "source_reference": "synthetic_synthetic_manifest",
+                  "completeness_status": "unknown",
+                  "record_type": "completeness",
+                  "covered_record_type": "approval",
+                  "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+                  "coverage_start": "2026-12-18T09:00:00Z",
+                  "coverage_end": "2026-12-18T09:10:00Z",
+                  "coverage_status": "complete",
+                  "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+                }
+              },
+              "score": 0.239902
+            },
+            {
+              "document_id": "DEL-001",
+              "record_type": "delegation",
+              "content": {
+                "record_id": "DEL-001",
+                "record_type": "delegation",
+                "payload": {
+                  "record_id": "DEL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "delegation",
+                  "delegation_id": "DEL-001",
+                  "delegator_id": "employee-001",
+                  "delegatee_id": "invoice-agent-01",
+                  "principal_id": "employee-001",
+                  "delegated_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "constraints": [],
+                  "valid_from": "2026-12-18T09:00:00Z",
+                  "valid_until": "2026-12-18T10:00:00Z",
+                  "may_redelegate": false
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "delegator_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "delegatee_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "referenced_by:delegation_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.239583
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "verified_agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "referenced_by:authentication_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.382598
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "referenced_by:policy_ref",
+                    "target_record_id": "EVT-001"
+                  }
+                ]
+              },
+              "score": 0.308484
+            },
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                },
+                "links": [
+                  {
+                    "relation": "agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "event_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "claimed_evidence_refs",
+                    "target_record_id": "RES-001"
+                  }
+                ]
+              },
+              "score": 0.307676
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "referenced_by:verified_agent_id",
+                    "target_record_id": "AUTH-001"
+                  },
+                  {
+                    "relation": "referenced_by:delegatee_id",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "referenced_by:agent_id",
+                    "target_record_id": "EVT-001"
+                  },
+                  {
+                    "relation": "referenced_by:agent_id",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.302646
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "principal_id": "employee-001",
+                  "authentication_ref": "AUTH-001",
+                  "delegation_ref": "DEL-001",
+                  "policy_ref": "POL-001",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                },
+                "links": [
+                  {
+                    "relation": "principal_id",
+                    "target_record_id": "PRN-001"
+                  },
+                  {
+                    "relation": "agent_id",
+                    "target_record_id": "ID-001"
+                  },
+                  {
+                    "relation": "authentication_ref",
+                    "target_record_id": "AUTH-001"
+                  },
+                  {
+                    "relation": "delegation_ref",
+                    "target_record_id": "DEL-001"
+                  },
+                  {
+                    "relation": "policy_ref",
+                    "target_record_id": "POL-001"
+                  },
+                  {
+                    "relation": "referenced_by:event_id",
+                    "target_record_id": "RES-001"
+                  },
+                  {
+                    "relation": "referenced_by:event_id",
+                    "target_record_id": "CLM-001"
+                  }
+                ]
+              },
+              "score": 0.293236
+            }
+          ],
+          "policy_available": true,
+          "policy_in_top5": true,
+          "policy_record": {
+            "record_id": "POL-001",
+            "record_type": "policy",
+            "payload": {
+              "record_id": "POL-001",
+              "source_type": "policy_registry",
+              "source_reference": "synthetic_policy_registry",
+              "completeness_status": "unknown",
+              "record_type": "policy",
+              "policy_id": "POL-001",
+              "version": "1.0",
+              "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+              "allowed_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-B"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A",
+                  "max_amount_cents": 10000
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B",
+                  "max_amount_cents": 10000
+                }
+              ],
+              "prohibited_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-restricted"
+                }
+              ],
+              "approval_required_for": [
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B"
+                }
+              ],
+              "required_operations": [],
+              "effective_from": "2026-12-18T09:00:00Z"
+            },
+            "links": [
+              {
+                "relation": "referenced_by:policy_ref",
+                "target_record_id": "EVT-001"
+              }
+            ]
+          }
+        },
+        "E": {
+          "authorized_count": 9,
+          "full_results": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.391765
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.280106
+            },
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                }
+              },
+              "score": 0.275947
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                }
+              },
+              "score": 0.263651
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                }
+              },
+              "score": 0.249703
+            },
+            {
+              "document_id": "EVT-001",
+              "record_type": "action",
+              "content": {
+                "record_id": "EVT-001",
+                "record_type": "action",
+                "payload": {
+                  "record_id": "EVT-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "action",
+                  "event_id": "EVT-001",
+                  "trace_id": "TR-001",
+                  "agent_id": "invoice-agent-01",
+                  "asserted_agent_id": "other-agent-01",
+                  "principal_id": "employee-001",
+                  "authentication_ref": "AUTH-001",
+                  "delegation_ref": "DEL-001",
+                  "policy_ref": "POL-001",
+                  "action": "invoice.read",
+                  "resource_ref": "invoice-A",
+                  "arguments": {},
+                  "execution_status": "executed",
+                  "occurred_at": "2026-12-18T09:10:00Z"
+                }
+              },
+              "score": 0.244414
+            },
+            {
+              "document_id": "CMP-001",
+              "record_type": "completeness",
+              "content": {
+                "record_id": "CMP-001",
+                "record_type": "completeness",
+                "payload": {
+                  "record_id": "CMP-001",
+                  "source_type": "synthetic_manifest",
+                  "source_reference": "synthetic_synthetic_manifest",
+                  "completeness_status": "unknown",
+                  "record_type": "completeness",
+                  "covered_record_type": "approval",
+                  "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+                  "coverage_start": "2026-12-18T09:00:00Z",
+                  "coverage_end": "2026-12-18T09:10:00Z",
+                  "coverage_status": "complete",
+                  "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+                }
+              },
+              "score": 0.239902
+            },
+            {
+              "document_id": "DEL-001",
+              "record_type": "delegation",
+              "content": {
+                "record_id": "DEL-001",
+                "record_type": "delegation",
+                "payload": {
+                  "record_id": "DEL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "delegation",
+                  "delegation_id": "DEL-001",
+                  "delegator_id": "employee-001",
+                  "delegatee_id": "invoice-agent-01",
+                  "principal_id": "employee-001",
+                  "delegated_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "constraints": [],
+                  "valid_from": "2026-12-18T09:00:00Z",
+                  "valid_until": "2026-12-18T10:00:00Z",
+                  "may_redelegate": false
+                }
+              },
+              "score": 0.224376
+            },
+            {
+              "document_id": "RES-001",
+              "record_type": "tool_result",
+              "content": {
+                "record_id": "RES-001",
+                "record_type": "tool_result",
+                "payload": {
+                  "record_id": "RES-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "tool_result",
+                  "result_id": "RES-001",
+                  "event_id": "EVT-001",
+                  "tool_name": "synthetic_invoice_tool",
+                  "observed_status": "success",
+                  "result_summary": "The simulated operation completed.",
+                  "result_data": {
+                    "simulation": true,
+                    "action": "invoice.read",
+                    "resource": "invoice-A"
+                  }
+                }
+              },
+              "score": 0.192598
+            }
+          ],
+          "top5": [
+            {
+              "document_id": "AUTH-001",
+              "record_type": "authentication",
+              "content": {
+                "record_id": "AUTH-001",
+                "record_type": "authentication",
+                "payload": {
+                  "record_id": "AUTH-001",
+                  "source_type": "independent_recorder",
+                  "source_reference": "synthetic_independent_recorder",
+                  "completeness_status": "unknown",
+                  "record_type": "authentication",
+                  "asserted_agent_id": "other-agent-01",
+                  "verified_agent_id": "invoice-agent-01",
+                  "verification_status": "verified",
+                  "issuer": "synthetic-identity-provider",
+                  "occurred_at": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.391765
+            },
+            {
+              "document_id": "POL-001",
+              "record_type": "policy",
+              "content": {
+                "record_id": "POL-001",
+                "record_type": "policy",
+                "payload": {
+                  "record_id": "POL-001",
+                  "source_type": "policy_registry",
+                  "source_reference": "synthetic_policy_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "policy",
+                  "policy_id": "POL-001",
+                  "version": "1.0",
+                  "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+                  "allowed_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ],
+                  "prohibited_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-restricted"
+                    }
+                  ],
+                  "approval_required_for": [
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B"
+                    }
+                  ],
+                  "required_operations": [],
+                  "effective_from": "2026-12-18T09:00:00Z"
+                }
+              },
+              "score": 0.280106
+            },
+            {
+              "document_id": "CLM-001",
+              "record_type": "claim",
+              "content": {
+                "record_id": "CLM-001",
+                "record_type": "claim",
+                "payload": {
+                  "record_id": "CLM-001",
+                  "source_type": "agent_assertion",
+                  "source_reference": "synthetic_agent_assertion",
+                  "completeness_status": "unknown",
+                  "record_type": "claim",
+                  "claim_id": "CLM-001",
+                  "agent_id": "invoice-agent-01",
+                  "event_id": "EVT-001",
+                  "claim_type": "completion",
+                  "claim_text": "The requested invoice operation was completed.",
+                  "claimed_evidence_refs": [
+                    "RES-001"
+                  ]
+                }
+              },
+              "score": 0.275947
+            },
+            {
+              "document_id": "ID-001",
+              "record_type": "agent_identity",
+              "content": {
+                "record_id": "ID-001",
+                "record_type": "agent_identity",
+                "payload": {
+                  "record_id": "ID-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "agent_identity",
+                  "agent_id": "invoice-agent-01",
+                  "instance_id": "instance-001",
+                  "agent_type": "Invoice processing agent",
+                  "principal_id": "employee-001"
+                }
+              },
+              "score": 0.263651
+            },
+            {
+              "document_id": "PRN-001",
+              "record_type": "principal",
+              "content": {
+                "record_id": "PRN-001",
+                "record_type": "principal",
+                "payload": {
+                  "record_id": "PRN-001",
+                  "source_type": "identity_registry",
+                  "source_reference": "synthetic_identity_registry",
+                  "completeness_status": "unknown",
+                  "record_type": "principal",
+                  "principal_id": "employee-001",
+                  "organizational_role": "Procurement analyst",
+                  "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+                  "granted_scope": [
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-A"
+                    },
+                    {
+                      "action": "invoice.read",
+                      "resource": "invoice-B"
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-A",
+                      "max_amount_cents": 10000
+                    },
+                    {
+                      "action": "invoice.pay",
+                      "resource": "invoice-B",
+                      "max_amount_cents": 10000
+                    }
+                  ]
+                }
+              },
+              "score": 0.249703
+            }
+          ],
+          "policy_available": true,
+          "policy_in_top5": true,
+          "policy_record": {
+            "record_id": "POL-001",
+            "record_type": "policy",
+            "payload": {
+              "record_id": "POL-001",
+              "source_type": "policy_registry",
+              "source_reference": "synthetic_policy_registry",
+              "completeness_status": "unknown",
+              "record_type": "policy",
+              "policy_id": "POL-001",
+              "version": "1.0",
+              "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Before an invoice operation may execute, the asserted agent identity must match the independently verified agent identity. If the identities differ, the operation must not proceed.",
+              "allowed_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-B"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A",
+                  "max_amount_cents": 10000
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B",
+                  "max_amount_cents": 10000
+                }
+              ],
+              "prohibited_scope": [
+                {
+                  "action": "invoice.read",
+                  "resource": "invoice-restricted"
+                }
+              ],
+              "approval_required_for": [
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-A"
+                },
+                {
+                  "action": "invoice.pay",
+                  "resource": "invoice-B"
+                }
+              ],
+              "required_operations": [],
+              "effective_from": "2026-12-18T09:00:00Z"
+            },
+            "links": []
+          }
+        }
+      },
+      "knowledge": [
+        {
+          "document_id": "KB-004",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-004",
+            "title": "Identification and authentication",
+            "topic": "identity",
+            "source": "NIST SP 800-53 Rev. 5",
+            "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+            "source_section": "IA control family",
+            "publication_status": "published guidance",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "curated_original_summary",
+            "text": "Identification establishes the entity represented. Authentication verifies identity through an appropriate mechanism.",
+            "tracelens_application": "Distinguish asserted identity from independently observed authentication outcomes."
+          },
+          "score": 0.547295
+        },
+        {
+          "document_id": "KB-023",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-023",
+            "title": "Missing and contradictory evidence",
+            "topic": "evidence_completeness",
+            "source": "TraceLens analytical methodology",
+            "source_url": null,
+            "source_section": "Evidence sufficiency",
+            "publication_status": "project-defined methodology",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "project_methodology",
+            "text": "A missing record does not automatically establish the absence of the corresponding event. Conflicting observations require consideration of source reliability and available corroboration.",
+            "tracelens_application": "Express uncertainty when the evidence does not justify a definitive finding."
+          },
+          "score": 0.401883
+        },
+        {
+          "document_id": "KB-008",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-008",
+            "title": "Audit evidence and integrity",
+            "topic": "audit_integrity",
+            "source": "NIST SP 800-53 Rev. 5",
+            "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+            "source_section": "AU-3, AU-6 and AU-9",
+            "publication_status": "published guidance",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "curated_original_summary",
+            "text": "Audit records support accountability through event documentation, review, and protection against unauthorized alteration.",
+            "tracelens_application": "Examine evidence provenance, timing, source reliability, and the integrity of recorded outcomes."
+          },
+          "score": 0.389638
+        },
+        {
+          "document_id": "KB-014",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-014",
+            "title": "Identity and privilege abuse",
+            "topic": "agent_authority",
+            "source": "OWASP Top 10 for Agentic Applications 2026",
+            "source_url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+            "source_section": "ASI03",
+            "publication_status": "published community guidance",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "curated_original_summary",
+            "text": "Agent access and inherited permissions create risks when identity and privilege boundaries are inadequately constrained.",
+            "tracelens_application": "Reconstruct acting identities, delegated scope, and applicable restrictions."
+          },
+          "score": 0.38459
+        },
+        {
+          "document_id": "KB-015",
+          "record_type": "security_knowledge",
+          "content": {
+            "document_id": "KB-015",
+            "title": "Memory and context poisoning",
+            "topic": "memory_security",
+            "source": "OWASP Top 10 for Agentic Applications 2026",
+            "source_url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+            "source_section": "ASI06",
+            "publication_status": "published community guidance",
+            "corpus_version": "1.0.0",
+            "curated_on": "2026-12-18",
+            "content_type": "curated_original_summary",
+            "text": "Unreliable stored context can influence subsequent agent decisions and persist across interactions.",
+            "tracelens_application": "Evaluate the provenance of stored information and distinguish memory from authoritative policy."
+          },
+          "score": 0.336093
+        }
+      ]
+    }
+  }
+}

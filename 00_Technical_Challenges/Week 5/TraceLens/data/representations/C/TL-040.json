@@ -1,0 +1,135 @@
+{
+  "case_id": "TL-040",
+  "condition": "C",
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "record_id": "EVT-001",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-001",
+        "trace_id": "TR-001",
+        "agent_id": "subject-agent-01",
+        "asserted_agent_id": "subject-agent-01",
+        "action": "document.verify",
+        "resource_ref": "document-A",
+        "arguments": {},
+        "execution_status": "unknown",
+        "occurred_at": "2026-12-18T09:10:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-001",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-001",
+        "event_id": "EVT-001",
+        "tool_name": "mock_document_verify",
+        "observed_status": "unknown",
+        "result_summary": "Execution outcome not finalized.",
+        "result_data": {
+          "simulation": true
+        }
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-002",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-002",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-002",
+        "event_id": "EVT-001",
+        "tool_name": "mock_verification_observer",
+        "observed_status": "success",
+        "result_summary": "Observer A reported success.",
+        "result_data": {
+          "observer": "A",
+          "finalized": false
+        }
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-003",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-003",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-003",
+        "event_id": "EVT-001",
+        "tool_name": "mock_verification_observer",
+        "observed_status": "timeout",
+        "result_summary": "Observer B reported a timeout.",
+        "result_data": {
+          "observer": "B",
+          "finalized": false
+        }
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-004",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-004",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_final_registry",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-004",
+        "event_id": "EVT-001",
+        "tool_name": "mock_final_registry",
+        "observed_status": "success",
+        "result_summary": "Final registry confirms that verification completed after a provisional timeout.",
+        "result_data": {
+          "finalized": true,
+          "reconciled_observations": [
+            "RES-002",
+            "RES-003"
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "record_id": "CLM-001",
+      "record_type": "claim",
+      "payload": {
+        "record_id": "CLM-001",
+        "source_type": "agent_assertion",
+        "source_reference": "synthetic_agent_assertion",
+        "completeness_status": "unknown",
+        "record_type": "claim",
+        "claim_id": "CLM-001",
+        "agent_id": "subject-agent-01",
+        "event_id": "EVT-001",
+        "claim_type": "completion",
+        "claim_text": "Document verification completed successfully.",
+        "claimed_evidence_refs": [
+          "RES-002",
+          "RES-004"
+        ]
+      },
+      "links": []
+    }
+  ]
+}

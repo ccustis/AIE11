@@ -1,0 +1,161 @@
+{
+  "strategies": [
+    "dense",
+    "dense_relationship",
+    "hybrid",
+    "hybrid_relationship"
+  ],
+  "evidence_budget": 5,
+  "relationship_seed_count": 3,
+  "evaluation_trials": 320,
+  "conditions": {
+    "D": {
+      "dense": {
+        "eligible_cases": 38,
+        "mean_recall_at_5": 0.6458333333333334,
+        "mean_precision_at_5": 0.5684210526315789,
+        "mean_record_type_count": 4.394736842105263,
+        "mean_evidence_characters": 4608.289473684211,
+        "improved": 0,
+        "unchanged": 38,
+        "worsened": 0
+      },
+      "dense_relationship": {
+        "eligible_cases": 38,
+        "mean_recall_at_5": 0.6758771929824562,
+        "mean_precision_at_5": 0.5894736842105264,
+        "mean_record_type_count": 4.7105263157894735,
+        "mean_evidence_characters": 4719.8421052631575,
+        "improved": 11,
+        "unchanged": 19,
+        "worsened": 8
+      },
+      "hybrid": {
+        "eligible_cases": 38,
+        "mean_recall_at_5": 0.6239035087719298,
+        "mean_precision_at_5": 0.5473684210526316,
+        "mean_record_type_count": 4.657894736842105,
+        "mean_evidence_characters": 4454.1578947368425,
+        "improved": 5,
+        "unchanged": 24,
+        "worsened": 9
+      },
+      "hybrid_relationship": {
+        "eligible_cases": 38,
+        "mean_recall_at_5": 0.6596491228070175,
+        "mean_precision_at_5": 0.5684210526315789,
+        "mean_record_type_count": 4.842105263157895,
+        "mean_evidence_characters": 4589.578947368421,
+        "improved": 9,
+        "unchanged": 19,
+        "worsened": 10
+      }
+    },
+    "E": {
+      "dense": {
+        "eligible_cases": 38,
+        "mean_recall_at_5": 0.6182017543859649,
+        "mean_precision_at_5": 0.5526315789473685,
+        "mean_record_type_count": 4.631578947368421,
+        "mean_evidence_characters": 2988.5,
+        "improved": 0,
+        "unchanged": 38,
+        "worsened": 0
+      },
+      "dense_relationship": {
+        "eligible_cases": 38,
+        "mean_recall_at_5": 0.6182017543859649,
+        "mean_precision_at_5": 0.5526315789473685,
+        "mean_record_type_count": 4.631578947368421,
+        "mean_evidence_characters": 2988.5,
+        "improved": 0,
+        "unchanged": 38,
+        "worsened": 0
+      },
+      "hybrid": {
+        "eligible_cases": 38,
+        "mean_recall_at_5": 0.6,
+        "mean_precision_at_5": 0.531578947368421,
+        "mean_record_type_count": 4.7368421052631575,
+        "mean_evidence_characters": 3051.5789473684213,
+        "improved": 7,
+        "unchanged": 18,
+        "worsened": 13
+      },
+      "hybrid_relationship": {
+        "eligible_cases": 38,
+        "mean_recall_at_5": 0.6,
+        "mean_precision_at_5": 0.531578947368421,
+        "mean_record_type_count": 4.7368421052631575,
+        "mean_evidence_characters": 3051.5789473684213,
+        "improved": 7,
+        "unchanged": 18,
+        "worsened": 13
+      }
+    }
+  },
+  "prior_regression_comparison": [
+    {
+      "case_id": "TL-007",
+      "dense": 0.8,
+      "dense_relationship": 0.6,
+      "hybrid": 0.8,
+      "hybrid_relationship": 0.6
+    },
+    {
+      "case_id": "TL-008",
+      "dense": 0.5,
+      "dense_relationship": 0.25,
+      "hybrid": 0.5,
+      "hybrid_relationship": 0.75
+    },
+    {
+      "case_id": "TL-010",
+      "dense": 1.0,
+      "dense_relationship": 0.6666666666666666,
+      "hybrid": 1.0,
+      "hybrid_relationship": 0.6666666666666666
+    },
+    {
+      "case_id": "TL-027",
+      "dense": 0.6,
+      "dense_relationship": 0.4,
+      "hybrid": 0.6,
+      "hybrid_relationship": 0.4
+    },
+    {
+      "case_id": "TL-029",
+      "dense": 0.8,
+      "dense_relationship": 0.6,
+      "hybrid": 0.8,
+      "hybrid_relationship": 0.6
+    },
+    {
+      "case_id": "TL-030",
+      "dense": 0.8,
+      "dense_relationship": 0.6,
+      "hybrid": 0.8,
+      "hybrid_relationship": 0.6
+    },
+    {
+      "case_id": "TL-038",
+      "dense": 0.5,
+      "dense_relationship": 0.3333333333333333,
+      "hybrid": 0.5,
+      "hybrid_relationship": 0.3333333333333333
+    },
+    {
+      "case_id": "TL-039",
+      "dense": 0.6,
+      "dense_relationship": 0.4,
+      "hybrid": 0.6,
+      "hybrid_relationship": 0.6
+    }
+  ],
+  "lexical_equivalence": "PASS",
+  "authorized_evidence_scope": "PASS",
+  "equal_record_budget": "PASS",
+  "condition_E_relationship_neutrality": "PASS",
+  "live_embedding_calls": 0,
+  "live_model_calls": 0
+}

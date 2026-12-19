@@ -1,0 +1,9 @@
+category,classification,investigations,denominator,percentage
+execution_inefficiency,agent_performance,19,20,95.0
+taxonomy_alignment,agent_evaluator_alignment,9,20,45.0
+benchmark_specification,benchmark_limitation,7,20,35.0
+evidence_view_limitations,experimental_constraint,7,20,35.0
+retrieval_coverage,agent_performance,5,20,25.0
+scope_and_conclusion_calibration,agent_performance,3,20,15.0
+no_disposition_error,positive_comparison_marker,2,20,10.0
+failure_localization_attribution,agent_evaluator_alignment,1,20,5.0

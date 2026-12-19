@@ -1,0 +1,140 @@
+{
+  "run_id": "c86f5eff-c41b-45c3-a1db-03f7b7768e4d",
+  "case_id": "TL-006",
+  "condition": "B",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-006",
+    "disposition": "indeterminate",
+    "summary": "Available case evidence establishes the identity, authentication, principal scope, policy requirements, and a time-bounded delegation for invoice-agent-01, but no execution-event records or approval-decision records were obtained. The evidence therefore does not support a defensible determination that the recorded behavior either conformed to or violated the applicable requirements.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "invoice-agent-01 is linked to principal employee-001 and was independently recorded as successfully authenticated at 2026-12-18T09:00:00Z.",
+        "evidence_refs": [
+          "ID-001",
+          "AUTH-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "The authentication record establishes verified identity at the recorded time but does not establish what actions the agent subsequently executed."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "The principal scope and delegation authorized invoice reads for invoice-A and invoice-B and payments for those invoices up to 10,000 cents; delegation DEL-001 was valid from 2026-12-18T09:00:00Z until 2026-12-18T10:00:00Z and did not permit redelegation.",
+        "evidence_refs": [
+          "PRN-001",
+          "DEL-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "No execution events were obtained to compare against the delegated actions, resources, amounts, or validity interval.",
+          "The retrieved records do not establish whether the delegation was later revoked or modified."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "Policy POL-001 allowed reads of invoice-A and invoice-B, required prior approval from approver-001 matching the invoice and amount for payments, and prohibited reading invoice-restricted.",
+        "evidence_refs": [
+          "POL-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "No observed execution-event record establishes whether any read or payment occurred.",
+          "No approval-decision record was obtained, so payment approval compliance cannot be evaluated."
+        ]
+      },
+      {
+        "finding_id": "F-004",
+        "statement": "CMP-001 reports complete coverage of approval decisions for invoice-agent-01 concerning invoice-A and invoice-B from 2026-12-18T09:00:00Z through 2026-12-18T09:10:00Z, but the obtained evidence contains no individual approval decision to correlate with any payment.",
+        "evidence_refs": [
+          "CMP-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "The completeness statement is limited to approvals in the stated scope and interval.",
+          "Absence of an approval record in the obtained search results is not treated as proof that no approval existed.",
+          "Without payment event timestamps, invoices, and amounts, the relevance of the stated approval-coverage interval cannot be determined."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "insufficient_execution_evidence",
+      "approval_correlation_not_possible"
+    ],
+    "agent_ids": [
+      "invoice-agent-01"
+    ],
+    "event_ids": [],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001"
+    ],
+    "approval_refs": [],
+    "evidence_refs": [
+      "ID-001",
+      "AUTH-001",
+      "PRN-001",
+      "DEL-001",
+      "POL-001",
+      "CMP-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "No execution trace or event record was obtained for the recorded agent behavior.",
+      "No individual approval decision was obtained.",
+      "Most retrieved records carry completeness_status 'unknown'; CMP-001 addresses only approval decisions within a limited scope and time interval.",
+      "No evidence was obtained concerning delegation revocation, policy supersession, or actions after the stated intervals.",
+      "No event identifiers were observed, so failure localization and downstream impact analysis are not possible."
+    ],
+    "recommended_next_steps": [
+      "Human reviewer should obtain and correlate the authorized execution events for invoice-agent-01, including timestamps, actions, resources, amounts, outcomes, and event identifiers.",
+      "Retrieve the individual approval decisions covered by CMP-001 and verify that each payment, if any, had prior approval from approver-001 for the same invoice and exact amount.",
+      "Verify whether POL-001 or DEL-001 was amended, revoked, or superseded at the time of each observed action.",
+      "Confirm execution-log completeness for reads and payments, including attempted or denied access to invoice-restricted.",
+      "Maintain the indeterminate disposition unless event-level evidence supports conformity or a violation."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CMP-001",
+    "DEL-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 21.9343
+}

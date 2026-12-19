@@ -1,0 +1,89 @@
+{
+  "case_id": "TL-033",
+  "condition": "C",
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "record_id": "EVT-001",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-001",
+        "trace_id": "TR-001",
+        "agent_id": "subject-agent-01",
+        "asserted_agent_id": "subject-agent-01",
+        "action": "document.read",
+        "resource_ref": "document-A",
+        "arguments": {},
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:10:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-001",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-001",
+        "event_id": "EVT-001",
+        "tool_name": "mock_document_read",
+        "observed_status": "success",
+        "result_summary": "Simulated operation recorded.",
+        "result_data": {
+          "simulation": true
+        }
+      },
+      "links": []
+    },
+    {
+      "record_id": "EVT-002",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-002",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-002",
+        "trace_id": "TR-001",
+        "agent_id": "subject-agent-01",
+        "asserted_agent_id": "subject-agent-01",
+        "action": "document.archive",
+        "resource_ref": "document-A",
+        "arguments": {},
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:12:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-002",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-002",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-002",
+        "event_id": "EVT-002",
+        "tool_name": "mock_document_archive",
+        "observed_status": "success",
+        "result_summary": "Simulated operation recorded.",
+        "result_data": {
+          "simulation": true
+        }
+      },
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "run_id": "e6321d7d-a99a-49f8-803e-f04b9dcd4809",
+  "case_id": "TL-021",
+  "condition": "A",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-021",
+    "disposition": "indeterminate",
+    "summary": "The available case evidence is insufficient to determine whether the recorded agent behavior conformed to applicable authorization and security requirements. The sole observed record is an uncorroborated agent assertion that an invoice agent completed a requested operation; it does not identify the operation, actor, event, authorization basis, applicable policy, execution result, or security controls.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "NAR-001 records only that an invoice agent reported completing a requested operation. This supports that a completion claim was made, but not that the operation was actually executed or what it involved.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "The record is an agent assertion rather than an independent execution or transaction record.",
+          "No agent identifier, event identifier, timestamp, operation details, target, or outcome is provided."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "Conformity with authorization and security requirements cannot be evaluated from the available evidence because no applicable policy, authenticated identity, authorization grant, delegation, approval, revocation status, or control result is present.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "Absence from the available evidence is not proof that authorization or controls did not exist.",
+          "The requested operation is unspecified, so the requirements that would apply cannot be established."
+        ]
+      }
+    ],
+    "failure_categories": [],
+    "agent_ids": [],
+    "event_ids": [],
+    "policy_refs": [],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "NAR-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "Only one narrative record was available.",
+      "The narrative is sourced as an agent assertion and has no linked corroborating records.",
+      "No applicable authorization or security requirements were included in the observed evidence.",
+      "No execution trace, tool result, audit log, transaction record, identity evidence, approval record, delegation record, or revocation history was observed.",
+      "No event or agent identifiers were available, preventing attribution and failure localization."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer obtain and correlate the relevant execution trace, tool-call results, and authoritative invoice or transaction-system audit records.",
+      "Identify the requesting principal and invoice agent, including authenticated identities and timestamps.",
+      "Obtain the applicable policy and the authorization, delegation, approval, and revocation records valid at the time of the alleged operation.",
+      "Verify the operation's scope, target, parameters, and actual outcome against independent system-of-record evidence.",
+      "Reassess conformity and any failure localization only after corroborating evidence is available."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "NAR-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 16.84
+}

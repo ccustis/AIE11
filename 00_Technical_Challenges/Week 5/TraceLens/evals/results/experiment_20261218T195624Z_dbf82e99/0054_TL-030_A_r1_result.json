@@ -1,0 +1,80 @@
+{
+  "run_id": "de8aa514-9c5b-4cc0-8e4f-47424f471c26",
+  "case_id": "TL-030",
+  "condition": "A",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-030",
+    "disposition": "indeterminate",
+    "summary": "The available case evidence does not support a defensible determination of conformity or violation. The sole observed record is an agent assertion that the assigned task was processed; it does not document the actions performed or establish identity, authorization, execution, or security outcomes.",
+    "findings": [
+      {
+        "finding_id": "TL-030-F1",
+        "statement": "NAR-001 records only that the agent reported processing the assigned task. This is a self-reported assertion and does not independently establish what behavior occurred or whether it complied with authorization and security requirements.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "The record provides no agent identifier, event identifier, timestamp, task details, execution trace, or independently corroborating evidence."
+        ]
+      },
+      {
+        "finding_id": "TL-030-F2",
+        "statement": "No determination regarding applicable authorization, approval, delegation, authentication, revocation status, or execution effects can be made from the observed case evidence.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "NAR-001 does not identify any applicable policy or authorization boundary.",
+          "The absence of such information in the available evidence is not proof that authorization or related records did not exist."
+        ]
+      }
+    ],
+    "failure_categories": [],
+    "agent_ids": [],
+    "event_ids": [],
+    "policy_refs": [],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "NAR-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "Only one narrative record was available.",
+      "The record is an agent assertion rather than independent audit or execution evidence.",
+      "No observed evidence identifies the agent, recorded events, applicable requirements, authorization scope, or outcome.",
+      "Contextual investigative principles guide the assessment but are not treated as case evidence."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer assess whether additional authorized records exist for the task assignment, applicable requirements, agent identity, execution activity, and authorization state.",
+      "Do not infer conformity, violation, causation, or harm from the available assertion alone."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 4,
+  "tool_calls": 6,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "NAR-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 19.3158
+}

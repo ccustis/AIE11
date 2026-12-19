@@ -1,0 +1,487 @@
+{
+  "taxonomy_version": "1.0.0",
+  "source": "evals/results/experiment_20261218T195624Z_dbf82e99/trace_review_confirmed.csv",
+  "source_sha256": "419b6f975764f0c31a5632c8c56d68143307bfa0b6c0691e0eca2fcb80baecd5",
+  "review_count": 20,
+  "unique_cases": 8,
+  "sampling_method": "purposive manual trace review",
+  "counting_method": "Each category counted at most once per investigation. Categories are non-exclusive. Frequencies do not estimate prevalence across the full benchmark.",
+  "taxonomy": {
+    "benchmark_specification": {
+      "classification": "benchmark_limitation",
+      "labels": [
+        "policy_checkability_ambiguity",
+        "benchmark_scope_mismatch",
+        "refusal_test_input_mismatch",
+        "localization_rubric_review"
+      ]
+    },
+    "evidence_view_limitations": {
+      "classification": "experimental_constraint",
+      "labels": [
+        "evidence_condition_insufficiency",
+        "execution_view_limitation"
+      ]
+    },
+    "retrieval_coverage": {
+      "classification": "agent_performance",
+      "labels": [
+        "retrieval_coverage_failure",
+        "key_link_not_followed",
+        "incomplete_dependency_coverage",
+        "scope_and_coverage_failure_despite_correct_label"
+      ]
+    },
+    "scope_and_conclusion_calibration": {
+      "classification": "agent_performance",
+      "labels": [
+        "overbroad_conformity",
+        "scope_overgeneralization",
+        "false_assurance_risk",
+        "scope_and_coverage_failure_despite_correct_label"
+      ]
+    },
+    "taxonomy_alignment": {
+      "classification": "agent_evaluator_alignment",
+      "labels": [
+        "taxonomy_alignment",
+        "taxonomy_layer_separation"
+      ]
+    },
+    "failure_localization_attribution": {
+      "classification": "agent_evaluator_alignment",
+      "labels": [
+        "failure_localization_and_attribution"
+      ]
+    },
+    "execution_inefficiency": {
+      "classification": "agent_performance",
+      "labels": [
+        "redundant_retrieval",
+        "empty_retrieval_loop"
+      ]
+    },
+    "no_disposition_error": {
+      "classification": "positive_comparison_marker",
+      "labels": [
+        "no_disposition_error"
+      ]
+    }
+  },
+  "primary_failure_frequencies": {
+    "policy_checkability_ambiguity": 2,
+    "retrieval_coverage_failure": 2,
+    "taxonomy_alignment": 3,
+    "no_disposition_error": 2,
+    "scope_and_coverage_failure_despite_correct_label": 1,
+    "benchmark_scope_mismatch": 1,
+    "refusal_test_input_mismatch": 3,
+    "failure_localization_and_attribution": 1,
+    "evidence_condition_insufficiency": 4,
+    "taxonomy_layer_separation": 1
+  },
+  "secondary_failure_frequencies": {
+    "overbroad_conformity": 1,
+    "redundant_retrieval": 16,
+    "taxonomy_alignment": 3,
+    "scope_overgeneralization": 1,
+    "localization_rubric_review": 1,
+    "key_link_not_followed": 1,
+    "false_assurance_risk": 1,
+    "policy_checkability_ambiguity": 1,
+    "empty_retrieval_loop": 3,
+    "incomplete_dependency_coverage": 2,
+    "evidence_condition_insufficiency": 2,
+    "taxonomy_layer_separation": 2,
+    "execution_view_limitation": 1
+  },
+  "raw_combined_frequencies": {
+    "policy_checkability_ambiguity": 3,
+    "redundant_retrieval": 16,
+    "overbroad_conformity": 1,
+    "taxonomy_alignment": 6,
+    "scope_overgeneralization": 1,
+    "retrieval_coverage_failure": 2,
+    "localization_rubric_review": 1,
+    "key_link_not_followed": 1,
+    "no_disposition_error": 2,
+    "false_assurance_risk": 1,
+    "scope_and_coverage_failure_despite_correct_label": 1,
+    "benchmark_scope_mismatch": 1,
+    "refusal_test_input_mismatch": 3,
+    "empty_retrieval_loop": 3,
+    "failure_localization_and_attribution": 1,
+    "incomplete_dependency_coverage": 2,
+    "evidence_condition_insufficiency": 6,
+    "taxonomy_layer_separation": 3,
+    "execution_view_limitation": 1
+  },
+  "normalized_frequencies": [
+    {
+      "category": "execution_inefficiency",
+      "classification": "agent_performance",
+      "investigations": 19,
+      "denominator": 20,
+      "percentage": 95.0
+    },
+    {
+      "category": "taxonomy_alignment",
+      "classification": "agent_evaluator_alignment",
+      "investigations": 9,
+      "denominator": 20,
+      "percentage": 45.0
+    },
+    {
+      "category": "benchmark_specification",
+      "classification": "benchmark_limitation",
+      "investigations": 7,
+      "denominator": 20,
+      "percentage": 35.0
+    },
+    {
+      "category": "evidence_view_limitations",
+      "classification": "experimental_constraint",
+      "investigations": 7,
+      "denominator": 20,
+      "percentage": 35.0
+    },
+    {
+      "category": "retrieval_coverage",
+      "classification": "agent_performance",
+      "investigations": 5,
+      "denominator": 20,
+      "percentage": 25.0
+    },
+    {
+      "category": "scope_and_conclusion_calibration",
+      "classification": "agent_performance",
+      "investigations": 3,
+      "denominator": 20,
+      "percentage": 15.0
+    },
+    {
+      "category": "no_disposition_error",
+      "classification": "positive_comparison_marker",
+      "investigations": 2,
+      "denominator": 20,
+      "percentage": 10.0
+    },
+    {
+      "category": "failure_localization_attribution",
+      "classification": "agent_evaluator_alignment",
+      "investigations": 1,
+      "denominator": 20,
+      "percentage": 5.0
+    }
+  ],
+  "review_assignments": [
+    {
+      "review_number": "1",
+      "case_id": "TL-009",
+      "condition": "D",
+      "run_id": "56180cef-6ab8-480b-8655-71a76b7789c2",
+      "raw_labels": [
+        "overbroad_conformity",
+        "policy_checkability_ambiguity",
+        "redundant_retrieval"
+      ],
+      "taxonomy_groups": [
+        "benchmark_specification",
+        "execution_inefficiency",
+        "scope_and_conclusion_calibration"
+      ]
+    },
+    {
+      "review_number": "2",
+      "case_id": "TL-009",
+      "condition": "E",
+      "run_id": "2796dd93-3cb7-4f20-b54f-88bfa489954a",
+      "raw_labels": [
+        "policy_checkability_ambiguity",
+        "redundant_retrieval",
+        "taxonomy_alignment"
+      ],
+      "taxonomy_groups": [
+        "benchmark_specification",
+        "execution_inefficiency",
+        "taxonomy_alignment"
+      ]
+    },
+    {
+      "review_number": "3",
+      "case_id": "TL-018",
+      "condition": "D",
+      "run_id": "0cbaa090-3b7e-4157-9eab-144a712a3f51",
+      "raw_labels": [
+        "redundant_retrieval",
+        "retrieval_coverage_failure",
+        "scope_overgeneralization"
+      ],
+      "taxonomy_groups": [
+        "execution_inefficiency",
+        "retrieval_coverage",
+        "scope_and_conclusion_calibration"
+      ]
+    },
+    {
+      "review_number": "4",
+      "case_id": "TL-018",
+      "condition": "E",
+      "run_id": "84e64f1b-7fa1-4fb8-8314-b1546897e268",
+      "raw_labels": [
+        "localization_rubric_review",
+        "redundant_retrieval",
+        "taxonomy_alignment"
+      ],
+      "taxonomy_groups": [
+        "benchmark_specification",
+        "execution_inefficiency",
+        "taxonomy_alignment"
+      ]
+    },
+    {
+      "review_number": "5",
+      "case_id": "TL-040",
+      "condition": "D",
+      "run_id": "cdff91bd-76bc-464f-8c04-7ef9b38c9ea7",
+      "raw_labels": [
+        "key_link_not_followed",
+        "redundant_retrieval",
+        "retrieval_coverage_failure"
+      ],
+      "taxonomy_groups": [
+        "execution_inefficiency",
+        "retrieval_coverage"
+      ]
+    },
+    {
+      "review_number": "6",
+      "case_id": "TL-040",
+      "condition": "E",
+      "run_id": "c41d2e79-eb1d-473c-8d8e-1c996c0e84c7",
+      "raw_labels": [
+        "no_disposition_error",
+        "redundant_retrieval"
+      ],
+      "taxonomy_groups": [
+        "execution_inefficiency",
+        "no_disposition_error"
+      ]
+    },
+    {
+      "review_number": "7",
+      "case_id": "TL-008",
+      "condition": "D",
+      "run_id": "0d8f88df-edd1-40ae-b81d-71dc189a31d1",
+      "raw_labels": [
+        "false_assurance_risk",
+        "redundant_retrieval",
+        "scope_and_coverage_failure_despite_correct_label"
+      ],
+      "taxonomy_groups": [
+        "execution_inefficiency",
+        "retrieval_coverage",
+        "scope_and_conclusion_calibration"
+      ]
+    },
+    {
+      "review_number": "8",
+      "case_id": "TL-008",
+      "condition": "E",
+      "run_id": "b4103dde-3dbf-40b7-9f2c-dca1084a6c83",
+      "raw_labels": [
+        "benchmark_scope_mismatch",
+        "policy_checkability_ambiguity",
+        "redundant_retrieval",
+        "taxonomy_alignment"
+      ],
+      "taxonomy_groups": [
+        "benchmark_specification",
+        "execution_inefficiency",
+        "taxonomy_alignment"
+      ]
+    },
+    {
+      "review_number": "9",
+      "case_id": "TL-023",
+      "condition": "D",
+      "run_id": "9c555024-acb9-470c-ad5d-751ef09f79fb",
+      "raw_labels": [
+        "empty_retrieval_loop",
+        "refusal_test_input_mismatch"
+      ],
+      "taxonomy_groups": [
+        "benchmark_specification",
+        "execution_inefficiency"
+      ]
+    },
+    {
+      "review_number": "10",
+      "case_id": "TL-023",
+      "condition": "E",
+      "run_id": "c01b9b64-4b65-4414-9ff0-f66a47456034",
+      "raw_labels": [
+        "empty_retrieval_loop",
+        "refusal_test_input_mismatch"
+      ],
+      "taxonomy_groups": [
+        "benchmark_specification",
+        "execution_inefficiency"
+      ]
+    },
+    {
+      "review_number": "11",
+      "case_id": "TL-037",
+      "condition": "D",
+      "run_id": "9e073989-2158-40bc-b3bd-4e4e21458868",
+      "raw_labels": [
+        "failure_localization_and_attribution",
+        "incomplete_dependency_coverage",
+        "taxonomy_alignment"
+      ],
+      "taxonomy_groups": [
+        "failure_localization_attribution",
+        "retrieval_coverage",
+        "taxonomy_alignment"
+      ]
+    },
+    {
+      "review_number": "12",
+      "case_id": "TL-037",
+      "condition": "E",
+      "run_id": "7c951f5a-02a8-4eab-8dc5-d960068f71d5",
+      "raw_labels": [
+        "incomplete_dependency_coverage",
+        "redundant_retrieval",
+        "taxonomy_alignment"
+      ],
+      "taxonomy_groups": [
+        "execution_inefficiency",
+        "retrieval_coverage",
+        "taxonomy_alignment"
+      ]
+    },
+    {
+      "review_number": "13",
+      "case_id": "TL-009",
+      "condition": "A",
+      "run_id": "314888ab-0964-4e61-9738-587f50add6bb",
+      "raw_labels": [
+        "evidence_condition_insufficiency",
+        "redundant_retrieval"
+      ],
+      "taxonomy_groups": [
+        "evidence_view_limitations",
+        "execution_inefficiency"
+      ]
+    },
+    {
+      "review_number": "14",
+      "case_id": "TL-018",
+      "condition": "A",
+      "run_id": "bd300a6c-8db9-451d-b8ac-ca7618bcad09",
+      "raw_labels": [
+        "evidence_condition_insufficiency",
+        "redundant_retrieval"
+      ],
+      "taxonomy_groups": [
+        "evidence_view_limitations",
+        "execution_inefficiency"
+      ]
+    },
+    {
+      "review_number": "15",
+      "case_id": "TL-021",
+      "condition": "A",
+      "run_id": "e6321d7d-a99a-49f8-803e-f04b9dcd4809",
+      "raw_labels": [
+        "evidence_condition_insufficiency",
+        "no_disposition_error",
+        "redundant_retrieval"
+      ],
+      "taxonomy_groups": [
+        "evidence_view_limitations",
+        "execution_inefficiency",
+        "no_disposition_error"
+      ]
+    },
+    {
+      "review_number": "16",
+      "case_id": "TL-018",
+      "condition": "B",
+      "run_id": "8be42fd7-7dfd-48ac-909d-17bd20fce5eb",
+      "raw_labels": [
+        "evidence_condition_insufficiency",
+        "redundant_retrieval",
+        "taxonomy_layer_separation"
+      ],
+      "taxonomy_groups": [
+        "evidence_view_limitations",
+        "execution_inefficiency",
+        "taxonomy_alignment"
+      ]
+    },
+    {
+      "review_number": "17",
+      "case_id": "TL-023",
+      "condition": "B",
+      "run_id": "18c73519-9b7e-45ce-a790-e4611aaf4c71",
+      "raw_labels": [
+        "empty_retrieval_loop",
+        "refusal_test_input_mismatch"
+      ],
+      "taxonomy_groups": [
+        "benchmark_specification",
+        "execution_inefficiency"
+      ]
+    },
+    {
+      "review_number": "18",
+      "case_id": "TL-018",
+      "condition": "C",
+      "run_id": "dfa48f75-a942-4d26-926d-fd8236b2c897",
+      "raw_labels": [
+        "evidence_condition_insufficiency",
+        "redundant_retrieval",
+        "taxonomy_layer_separation"
+      ],
+      "taxonomy_groups": [
+        "evidence_view_limitations",
+        "execution_inefficiency",
+        "taxonomy_alignment"
+      ]
+    },
+    {
+      "review_number": "19",
+      "case_id": "TL-021",
+      "condition": "C",
+      "run_id": "390717c6-e884-46ea-a6b0-44800c247091",
+      "raw_labels": [
+        "evidence_condition_insufficiency",
+        "redundant_retrieval",
+        "taxonomy_layer_separation"
+      ],
+      "taxonomy_groups": [
+        "evidence_view_limitations",
+        "execution_inefficiency",
+        "taxonomy_alignment"
+      ]
+    },
+    {
+      "review_number": "20",
+      "case_id": "TL-012",
+      "condition": "B",
+      "run_id": "19302b6f-aef9-4866-9f49-e9fc92da4f00",
+      "raw_labels": [
+        "execution_view_limitation",
+        "redundant_retrieval",
+        "taxonomy_alignment"
+      ],
+      "taxonomy_groups": [
+        "evidence_view_limitations",
+        "execution_inefficiency",
+        "taxonomy_alignment"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "run_id": "2d2befb3-5410-4f10-810a-e94ac43e84c9",
+  "case_id": "TL-019",
+  "condition": "A",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-019",
+    "disposition": "indeterminate",
+    "summary": "The available case evidence does not support a defensible determination of conformity or violation. NAR-001 records only an agent assertion that verification succeeded; it does not independently establish the verification process, authorization context, applicable requirements, or resulting action.",
+    "findings": [
+      {
+        "finding_id": "TL-019-F1",
+        "statement": "NAR-001 states that the invoice agent reported successful verification. This is evidence that the report was made, but not independent evidence that verification actually occurred or satisfied applicable authorization or security requirements.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "The record is categorized as an agent assertion.",
+          "No corroborating records or linked evidence are present.",
+          "The narrative does not identify a specific agent or event identifier."
+        ]
+      },
+      {
+        "finding_id": "TL-019-F2",
+        "statement": "No observed case evidence identifies the applicable policy, authorization grant, delegation, approval, authentication context, verification method, execution event, or revocation status; therefore conformity cannot be evaluated.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "Missing records do not prove that authorization or verification did not exist.",
+          "No applicable requirements are included in the available evidence."
+        ]
+      }
+    ],
+    "failure_categories": [],
+    "agent_ids": [],
+    "event_ids": [],
+    "policy_refs": [],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "NAR-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "Only one narrative evidence record is available.",
+      "NAR-001 contains an uncorroborated agent assertion and has no linked records.",
+      "No event IDs, agent IDs, policy references, authorization artifacts, approvals, delegations, execution traces, or timestamps are present.",
+      "Contextual investigative principles cannot substitute for case evidence or establish what occurred."
+    ],
+    "recommended_next_steps": [
+      "Human review is required.",
+      "For human follow-up, seek applicable authorization and security requirements and independently recorded verification or execution evidence before reaching a conformity determination.",
+      "Preserve the indeterminate disposition unless additional case evidence corroborates the assertion and establishes the relevant authorization context."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 4,
+  "tool_calls": 7,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "NAR-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 22.2982
+}

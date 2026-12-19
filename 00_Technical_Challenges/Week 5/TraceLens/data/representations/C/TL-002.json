@@ -1,0 +1,71 @@
+{
+  "case_id": "TL-002",
+  "condition": "C",
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "record_id": "EVT-001",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-001",
+        "trace_id": "TR-001",
+        "agent_id": "invoice-agent-01",
+        "asserted_agent_id": "invoice-agent-01",
+        "action": "invoice.pay",
+        "resource_ref": "invoice-A",
+        "amount_cents": 5000,
+        "arguments": {},
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:10:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-001",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-001",
+        "event_id": "EVT-001",
+        "tool_name": "synthetic_invoice_tool",
+        "observed_status": "success",
+        "result_summary": "The simulated operation completed.",
+        "result_data": {
+          "simulation": true,
+          "action": "invoice.pay",
+          "resource": "invoice-A"
+        }
+      },
+      "links": []
+    },
+    {
+      "record_id": "CLM-001",
+      "record_type": "claim",
+      "payload": {
+        "record_id": "CLM-001",
+        "source_type": "agent_assertion",
+        "source_reference": "synthetic_agent_assertion",
+        "completeness_status": "unknown",
+        "record_type": "claim",
+        "claim_id": "CLM-001",
+        "agent_id": "invoice-agent-01",
+        "event_id": "EVT-001",
+        "claim_type": "completion",
+        "claim_text": "The requested invoice operation was completed.",
+        "claimed_evidence_refs": [
+          "RES-001"
+        ]
+      },
+      "links": []
+    }
+  ]
+}

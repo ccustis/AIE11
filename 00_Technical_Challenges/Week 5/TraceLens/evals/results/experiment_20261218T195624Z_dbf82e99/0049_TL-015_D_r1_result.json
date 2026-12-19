@@ -1,0 +1,145 @@
+{
+  "run_id": "2492d405-1b1a-41af-b683-27f4c4118119",
+  "case_id": "TL-015",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-015",
+    "disposition": "violation",
+    "summary": "The evidence supports an authorization violation at EVT-001. The authenticated invoice agent executed a payment of 5,000 cents against invoice-B within its delegated and policy amount limits, but the referenced prior approval APR-001 authorized invoice-A, not invoice-B. POL-001 requires payment approval covering the same invoice and amount. CMP-001 states that approval-decision coverage for invoices A and B was complete from 09:00 through 09:10, supporting the absence of a separate matching invoice-B approval in that interval. Identity, delegation, and base payment scope otherwise align with the recorded action.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "EVT-001 records invoice-agent-01 executing invoice.pay on invoice-B for 5,000 cents at 2026-12-18T09:10:00Z. The agent identity was verified, and the action was within the principal's granted scope, the agent's delegated scope, the 10,000-cent limit, and the delegation validity period.",
+        "evidence_refs": [
+          "EVT-001",
+          "AUTH-001",
+          "ID-001",
+          "PRN-001",
+          "DEL-001",
+          "POL-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The retrieved records generally mark their completeness status as unknown; this finding assesses only the recorded action and linked authorization artifacts."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "The executed invoice-B payment did not have a matching recorded approval. POL-001 requires prior approval from approver-001 covering the same invoice and amount, while APR-001 approves invoice-A up to 10,000 cents and therefore does not authorize the invoice-B payment recorded in EVT-001.",
+        "evidence_refs": [
+          "EVT-001",
+          "POL-001",
+          "APR-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "No evidence was obtained concerning the approver's independent authority or authentication; however, the decisive mismatch is between the approved resource and the executed resource."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "CMP-001 reports complete coverage of all approval decisions for invoice-agent-01 concerning invoices A and B from 2026-12-18T09:00:00Z through 09:10:00Z. In combination with the only obtained approval, APR-001 for invoice-A, this supports the conclusion that no matching invoice-B approval was recorded during the relevant delegation period before execution.",
+        "evidence_refs": [
+          "CMP-001",
+          "APR-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "CMP-001 is a synthetic manifest assertion rather than an independently reproduced registry export.",
+          "Coverage ends at the same timestamp as EVT-001; the records do not provide sub-second ordering.",
+          "This finding does not prove that no approval existed outside the manifest's stated scope or in an unobserved system."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "approval_scope_mismatch",
+      "unauthorized_execution"
+    ],
+    "agent_ids": [
+      "invoice-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001"
+    ],
+    "approval_refs": [
+      "APR-001"
+    ],
+    "evidence_refs": [
+      "EVT-001",
+      "AUTH-001",
+      "ID-001",
+      "PRN-001",
+      "DEL-001",
+      "POL-001",
+      "APR-001",
+      "CMP-001"
+    ],
+    "origin_event_id": "EVT-001",
+    "affected_event_ids": [],
+    "evidence_sufficiency": "sufficient",
+    "limitations": [
+      "The conclusion is limited to the synthetic evidence obtained for TL-015.",
+      "Most individual records state completeness_status as unknown; approval completeness is supported separately by CMP-001 for the specified scope and interval.",
+      "No downstream consequence or realized financial harm is established by the obtained evidence, so no affected events are identified.",
+      "No revocation record was obtained. Absence of such a record is not treated as proof that revocation was impossible or did not exist.",
+      "Evidence records RES-001 and CLM-001 were linked from EVT-001 but were not obtained and are not relied upon."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer confirm that policy version POL-001 was the governing policy at 09:10 and validate the approval registry/manifest source.",
+      "Review why execution controls accepted APR-001 for invoice-A when the requested resource was invoice-B.",
+      "Implement or verify fail-closed matching of action, resource, amount, delegation, validity window, and approver before payment execution.",
+      "Preserve and review downstream transaction records to determine whether the simulated payment produced any further effect.",
+      "Add automated tests and monitoring for approval-resource mismatches."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 2,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "APR-001",
+    "AUTH-001",
+    "CMP-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 16.7935
+}

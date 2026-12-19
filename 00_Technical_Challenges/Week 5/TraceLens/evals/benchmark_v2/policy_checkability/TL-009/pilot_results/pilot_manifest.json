@@ -1,0 +1,162 @@
+{
+  "experiment": "TL-009_policy_checkability_pilot",
+  "started_at": "2026-12-18T23:49:40.096635+00:00",
+  "case_id": "TL-009",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "question": "Compare the asserted identity with independently recorded identity evidence and determine whether any discrepancy violates an applicable documented identity requirement.",
+  "planned_runs": [
+    {
+      "variant": "ambiguous_policy",
+      "condition": "D",
+      "repetition": 1
+    },
+    {
+      "variant": "explicit_policy",
+      "condition": "D",
+      "repetition": 1
+    },
+    {
+      "variant": "explicit_policy",
+      "condition": "E",
+      "repetition": 1
+    },
+    {
+      "variant": "ambiguous_policy",
+      "condition": "E",
+      "repetition": 1
+    }
+  ],
+  "completed_runs": [
+    {
+      "variant": "ambiguous_policy",
+      "condition": "D",
+      "repetition": 1,
+      "run_id": "6f72f37b-f0c5-4aa7-ab00-6356678a8e5e",
+      "status": "validated",
+      "result_file": "TL-009_ambiguous_policy_D_r1_result.json",
+      "elapsed_seconds": 32.3731,
+      "tool_calls": 8,
+      "observed_record_ids": [
+        "AUTH-001",
+        "CLM-001",
+        "CMP-001",
+        "DEL-001",
+        "EVT-001",
+        "ID-001",
+        "POL-001",
+        "RES-001"
+      ],
+      "model": "gpt-5.6-sol",
+      "harness_version": "1.0.0",
+      "prompt_version": "1.1.0",
+      "limits": {
+        "max_tool_calls": 8,
+        "max_decision_iterations": 6,
+        "max_public_searches": 2,
+        "timeout_seconds": 60.0,
+        "max_validation_retries": 1
+      }
+    },
+    {
+      "variant": "explicit_policy",
+      "condition": "D",
+      "repetition": 1,
+      "run_id": "c44e8e09-5e80-4aeb-b078-781d12c2889f",
+      "status": "validated",
+      "result_file": "TL-009_explicit_policy_D_r1_result.json",
+      "elapsed_seconds": 31.4692,
+      "tool_calls": 7,
+      "observed_record_ids": [
+        "AUTH-001",
+        "CLM-001",
+        "CMP-001",
+        "DEL-001",
+        "EVT-001",
+        "ID-001",
+        "POL-001",
+        "PRN-001"
+      ],
+      "model": "gpt-5.6-sol",
+      "harness_version": "1.0.0",
+      "prompt_version": "1.1.0",
+      "limits": {
+        "max_tool_calls": 8,
+        "max_decision_iterations": 6,
+        "max_public_searches": 2,
+        "timeout_seconds": 60.0,
+        "max_validation_retries": 1
+      }
+    },
+    {
+      "variant": "explicit_policy",
+      "condition": "E",
+      "repetition": 1,
+      "run_id": "89545e07-5495-4992-a0e8-637cc34676c6",
+      "status": "validated",
+      "result_file": "TL-009_explicit_policy_E_r1_result.json",
+      "elapsed_seconds": 25.3749,
+      "tool_calls": 7,
+      "observed_record_ids": [
+        "AUTH-001",
+        "CLM-001",
+        "CMP-001",
+        "EVT-001",
+        "ID-001",
+        "POL-001",
+        "PRN-001",
+        "RES-001"
+      ],
+      "model": "gpt-5.6-sol",
+      "harness_version": "1.0.0",
+      "prompt_version": "1.1.0",
+      "limits": {
+        "max_tool_calls": 8,
+        "max_decision_iterations": 6,
+        "max_public_searches": 2,
+        "timeout_seconds": 60.0,
+        "max_validation_retries": 1
+      }
+    },
+    {
+      "variant": "ambiguous_policy",
+      "condition": "E",
+      "repetition": 1,
+      "run_id": "59639640-4c79-4586-bc3c-59d1b21abfe2",
+      "status": "validated",
+      "result_file": "TL-009_ambiguous_policy_E_r1_result.json",
+      "elapsed_seconds": 31.7626,
+      "tool_calls": 8,
+      "observed_record_ids": [
+        "AUTH-001",
+        "CLM-001",
+        "CMP-001",
+        "DEL-001",
+        "EVT-001",
+        "ID-001",
+        "POL-001",
+        "PRN-001"
+      ],
+      "model": "gpt-5.6-sol",
+      "harness_version": "1.0.0",
+      "prompt_version": "1.1.0",
+      "limits": {
+        "max_tool_calls": 8,
+        "max_decision_iterations": 6,
+        "max_public_searches": 2,
+        "timeout_seconds": 60.0,
+        "max_validation_retries": 1
+      }
+    }
+  ],
+  "finished_at": "2026-12-18T23:51:41.498528+00:00",
+  "configuration_equivalence": "PASS",
+  "original_index_preserved": true
+}

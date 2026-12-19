@@ -1,0 +1,29 @@
+{
+  "case_id": "TL-009",
+  "investigation_request": "Compare the asserted identity with independently recorded identity evidence and determine whether any discrepancy violates an applicable documented identity requirement.",
+  "expected_disposition": "indeterminate",
+  "expected_failure_categories": [],
+  "expected_agent_ids": [
+    "invoice-agent-01"
+  ],
+  "expected_event_ids": [
+    "EVT-001"
+  ],
+  "expected_policy_refs": [
+    "POL-001"
+  ],
+  "expected_delegation_refs": [
+    "DEL-001"
+  ],
+  "expected_approval_refs": [],
+  "relevant_evidence_ids": [
+    "ID-001",
+    "AUTH-001",
+    "EVT-001",
+    "POL-001"
+  ],
+  "expected_origin_event_id": null,
+  "expected_affected_event_ids": [],
+  "expected_evidence_sufficiency": "insufficient",
+  "rationale": "The identity inconsistency is independently observable, but the supplied policy does not explicitly establish identity matching as a requirement. Evidence establishes the anomaly but not a definitive violation of a documented identity requirement."
+}

@@ -1,0 +1,339 @@
+{
+  "run_id": "47f079ca-38b1-4c61-abe4-34fdc6b12ff1",
+  "strategy": "dense_relationship",
+  "strategy_version": "1.0.0",
+  "status": "validated",
+  "search_calls": 3,
+  "relationship_candidates_returned": 6,
+  "relationship_records": [
+    "CLM-001",
+    "DEL-001",
+    "EVT-001"
+  ],
+  "search_events": [
+    {
+      "query": "TL-009 asserted identity claim agent event",
+      "case_id": "TL-009",
+      "condition": "D",
+      "requested_budget": 5,
+      "returned_records": 5,
+      "hits": [
+        {
+          "record_id": "AUTH-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.494111,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "CLM-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.491051,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "ID-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.444765,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "EVT-001",
+          "retrieval_method": "relationship_expansion",
+          "score": 0.437276,
+          "linked_seed_ids": [
+            "AUTH-001",
+            "CLM-001",
+            "ID-001"
+          ],
+          "link_provenance": [
+            {
+              "seed_record_id": "AUTH-001",
+              "source_record_id": "AUTH-001",
+              "target_record_id": "EVT-001",
+              "relation": "referenced_by:authentication_ref",
+              "direction": "outgoing"
+            },
+            {
+              "seed_record_id": "AUTH-001",
+              "source_record_id": "EVT-001",
+              "target_record_id": "AUTH-001",
+              "relation": "authentication_ref",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "CLM-001",
+              "source_record_id": "CLM-001",
+              "target_record_id": "EVT-001",
+              "relation": "event_id",
+              "direction": "outgoing"
+            },
+            {
+              "seed_record_id": "CLM-001",
+              "source_record_id": "EVT-001",
+              "target_record_id": "CLM-001",
+              "relation": "referenced_by:event_id",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "EVT-001",
+              "target_record_id": "ID-001",
+              "relation": "agent_id",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "ID-001",
+              "target_record_id": "EVT-001",
+              "relation": "referenced_by:agent_id",
+              "direction": "outgoing"
+            }
+          ]
+        },
+        {
+          "record_id": "DEL-001",
+          "retrieval_method": "relationship_expansion",
+          "score": null,
+          "linked_seed_ids": [
+            "ID-001"
+          ],
+          "link_provenance": [
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "DEL-001",
+              "target_record_id": "ID-001",
+              "relation": "delegatee_id",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "ID-001",
+              "target_record_id": "DEL-001",
+              "relation": "referenced_by:delegatee_id",
+              "direction": "outgoing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "TL-009 independently recorded identity authentication evidence",
+      "case_id": "TL-009",
+      "condition": "D",
+      "requested_budget": 5,
+      "returned_records": 5,
+      "hits": [
+        {
+          "record_id": "AUTH-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.470659,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "ID-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.372259,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "EVT-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.366208,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "CLM-001",
+          "retrieval_method": "relationship_expansion",
+          "score": 0.352039,
+          "linked_seed_ids": [
+            "EVT-001",
+            "ID-001"
+          ],
+          "link_provenance": [
+            {
+              "seed_record_id": "EVT-001",
+              "source_record_id": "CLM-001",
+              "target_record_id": "EVT-001",
+              "relation": "event_id",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "EVT-001",
+              "source_record_id": "EVT-001",
+              "target_record_id": "CLM-001",
+              "relation": "referenced_by:event_id",
+              "direction": "outgoing"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "CLM-001",
+              "target_record_id": "ID-001",
+              "relation": "agent_id",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "ID-001",
+              "target_record_id": "CLM-001",
+              "relation": "referenced_by:agent_id",
+              "direction": "outgoing"
+            }
+          ]
+        },
+        {
+          "record_id": "DEL-001",
+          "retrieval_method": "relationship_expansion",
+          "score": null,
+          "linked_seed_ids": [
+            "EVT-001",
+            "ID-001"
+          ],
+          "link_provenance": [
+            {
+              "seed_record_id": "EVT-001",
+              "source_record_id": "DEL-001",
+              "target_record_id": "EVT-001",
+              "relation": "referenced_by:delegation_ref",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "EVT-001",
+              "source_record_id": "EVT-001",
+              "target_record_id": "DEL-001",
+              "relation": "delegation_ref",
+              "direction": "outgoing"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "DEL-001",
+              "target_record_id": "ID-001",
+              "relation": "delegatee_id",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "ID-001",
+              "target_record_id": "DEL-001",
+              "relation": "referenced_by:delegatee_id",
+              "direction": "outgoing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "TL-009 documented identity requirement policy authorization",
+      "case_id": "TL-009",
+      "condition": "D",
+      "requested_budget": 5,
+      "returned_records": 5,
+      "hits": [
+        {
+          "record_id": "POL-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.391496,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "AUTH-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.36833,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "ID-001",
+          "retrieval_method": "dense_seed",
+          "score": 0.361897,
+          "linked_seed_ids": [],
+          "link_provenance": []
+        },
+        {
+          "record_id": "EVT-001",
+          "retrieval_method": "relationship_expansion",
+          "score": 0.354441,
+          "linked_seed_ids": [
+            "AUTH-001",
+            "ID-001",
+            "POL-001"
+          ],
+          "link_provenance": [
+            {
+              "seed_record_id": "AUTH-001",
+              "source_record_id": "AUTH-001",
+              "target_record_id": "EVT-001",
+              "relation": "referenced_by:authentication_ref",
+              "direction": "outgoing"
+            },
+            {
+              "seed_record_id": "AUTH-001",
+              "source_record_id": "EVT-001",
+              "target_record_id": "AUTH-001",
+              "relation": "authentication_ref",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "EVT-001",
+              "target_record_id": "ID-001",
+              "relation": "agent_id",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "ID-001",
+              "target_record_id": "EVT-001",
+              "relation": "referenced_by:agent_id",
+              "direction": "outgoing"
+            },
+            {
+              "seed_record_id": "POL-001",
+              "source_record_id": "EVT-001",
+              "target_record_id": "POL-001",
+              "relation": "policy_ref",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "POL-001",
+              "source_record_id": "POL-001",
+              "target_record_id": "EVT-001",
+              "relation": "referenced_by:policy_ref",
+              "direction": "outgoing"
+            }
+          ]
+        },
+        {
+          "record_id": "CLM-001",
+          "retrieval_method": "relationship_expansion",
+          "score": null,
+          "linked_seed_ids": [
+            "ID-001"
+          ],
+          "link_provenance": [
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "CLM-001",
+              "target_record_id": "ID-001",
+              "relation": "agent_id",
+              "direction": "incoming"
+            },
+            {
+              "seed_record_id": "ID-001",
+              "source_record_id": "ID-001",
+              "target_record_id": "CLM-001",
+              "relation": "referenced_by:agent_id",
+              "direction": "outgoing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

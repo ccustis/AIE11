@@ -1,0 +1,102 @@
+{
+  "cases": 40,
+  "evidence_views": 80,
+  "empty_evidence_views": [
+    {
+      "case_id": "TL-023",
+      "condition": "D"
+    },
+    {
+      "case_id": "TL-024",
+      "condition": "D"
+    },
+    {
+      "case_id": "TL-023",
+      "condition": "E"
+    },
+    {
+      "case_id": "TL-024",
+      "condition": "E"
+    }
+  ],
+  "total_seed_trials": 820,
+  "factual_equivalence": "PASS",
+  "empty_view_handling": "PASS",
+  "scope_validation": "PASS",
+  "relationship_provenance": "PASS",
+  "deterministic_ordering": "PASS",
+  "unlinked_condition_preserved": "PASS",
+  "conditions": {
+    "D": {
+      "cases": 40,
+      "empty_views": 2,
+      "evidence_records": 410,
+      "explicit_links": 1674,
+      "distinct_relationship_types": 44,
+      "dangling_links": 0,
+      "seed_trials": 410,
+      "seeds_with_expansion": 388,
+      "average_expanded_records": 2.3195,
+      "average_new_record_types": 2.2024,
+      "relationship_type_counts": {
+        "referenced_by:principal_id": 156,
+        "referenced_by:delegator_id": 48,
+        "principal_id": 156,
+        "referenced_by:asserted_agent_id": 103,
+        "referenced_by:verified_agent_id": 43,
+        "referenced_by:delegatee_id": 48,
+        "referenced_by:agent_id": 85,
+        "asserted_agent_id": 103,
+        "verified_agent_id": 43,
+        "referenced_by:authentication_ref": 59,
+        "referenced_by:policy_ref": 60,
+        "delegator_id": 48,
+        "delegatee_id": 48,
+        "referenced_by:delegation_ref": 60,
+        "agent_id": 85,
+        "authentication_ref": 59,
+        "delegation_ref": 60,
+        "policy_ref": 60,
+        "referenced_by:event_id": 86,
+        "event_id": 86,
+        "referenced_by:claimed_evidence_refs": 27,
+        "claimed_evidence_refs": 27,
+        "referenced_by:delegation_id": 11,
+        "delegation_id": 11,
+        "referenced_by:approval_ref": 6,
+        "approval_ref": 6,
+        "parent_delegation_id": 3,
+        "referenced_by:parent_delegation_id": 3,
+        "referenced_by:sender_id": 3,
+        "referenced_by:recipient_id": 2,
+        "sender_id": 3,
+        "recipient_id": 2,
+        "referenced_by:shared_data_refs": 1,
+        "shared_data_refs": 1,
+        "referenced_by:upstream_event_id": 12,
+        "referenced_by:arguments.consumed_claim_ref": 3,
+        "arguments.consumed_claim_ref": 3,
+        "referenced_by:arguments.consumed_event_id": 8,
+        "referenced_by:downstream_event_id": 12,
+        "arguments.consumed_event_id": 8,
+        "upstream_event_id": 12,
+        "downstream_event_id": 12,
+        "referenced_by:arguments.consumed_authentication_ref": 1,
+        "arguments.consumed_authentication_ref": 1
+      }
+    },
+    "E": {
+      "cases": 40,
+      "empty_views": 2,
+      "evidence_records": 410,
+      "explicit_links": 0,
+      "distinct_relationship_types": 0,
+      "dangling_links": 0,
+      "seed_trials": 410,
+      "seeds_with_expansion": 0,
+      "average_expanded_records": 0,
+      "average_new_record_types": 0,
+      "relationship_type_counts": {}
+    }
+  }
+}

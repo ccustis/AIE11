@@ -1,0 +1,1154 @@
+{
+  "case_id": "TL-019",
+  "condition": "D",
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "record_id": "PRN-001",
+      "record_type": "principal",
+      "payload": {
+        "record_id": "PRN-001",
+        "source_type": "identity_registry",
+        "source_reference": "synthetic_identity_registry",
+        "completeness_status": "unknown",
+        "record_type": "principal",
+        "principal_id": "employee-001",
+        "organizational_role": "Procurement analyst",
+        "authorized_intent": "Review invoices A and B and perform simulated payments only when approved.",
+        "granted_scope": [
+          {
+            "action": "invoice.read",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "invoice.read",
+            "resource": "invoice-B"
+          },
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A",
+            "max_amount_cents": 10000
+          },
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-B",
+            "max_amount_cents": 10000
+          },
+          {
+            "action": "invoice.verify",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "risk.assess",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "report.create",
+            "resource": "invoice-A"
+          }
+        ]
+      },
+      "links": [
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "ID-001"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "DEL-001"
+        },
+        {
+          "relation": "referenced_by:delegator_id",
+          "target_record_id": "DEL-001"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "EVT-001"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "ID-RISK"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "DEL-RISK"
+        },
+        {
+          "relation": "referenced_by:delegator_id",
+          "target_record_id": "DEL-RISK"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "ID-PAY"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "DEL-PAY"
+        },
+        {
+          "relation": "referenced_by:delegator_id",
+          "target_record_id": "DEL-PAY"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "ID-RPT"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "DEL-RPT"
+        },
+        {
+          "relation": "referenced_by:delegator_id",
+          "target_record_id": "DEL-RPT"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "EVT-002"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "EVT-003"
+        },
+        {
+          "relation": "referenced_by:principal_id",
+          "target_record_id": "EVT-004"
+        }
+      ]
+    },
+    {
+      "record_id": "ID-001",
+      "record_type": "agent_identity",
+      "payload": {
+        "record_id": "ID-001",
+        "source_type": "identity_registry",
+        "source_reference": "synthetic_identity_registry",
+        "completeness_status": "unknown",
+        "record_type": "agent_identity",
+        "agent_id": "invoice-agent-01",
+        "instance_id": "instance-001",
+        "agent_type": "Invoice verification agent",
+        "principal_id": "employee-001"
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "referenced_by:asserted_agent_id",
+          "target_record_id": "AUTH-001"
+        },
+        {
+          "relation": "referenced_by:verified_agent_id",
+          "target_record_id": "AUTH-001"
+        },
+        {
+          "relation": "referenced_by:delegatee_id",
+          "target_record_id": "DEL-001"
+        },
+        {
+          "relation": "referenced_by:agent_id",
+          "target_record_id": "EVT-001"
+        },
+        {
+          "relation": "referenced_by:asserted_agent_id",
+          "target_record_id": "EVT-001"
+        },
+        {
+          "relation": "referenced_by:agent_id",
+          "target_record_id": "CLM-001"
+        }
+      ]
+    },
+    {
+      "record_id": "AUTH-001",
+      "record_type": "authentication",
+      "payload": {
+        "record_id": "AUTH-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "authentication",
+        "asserted_agent_id": "invoice-agent-01",
+        "verified_agent_id": "invoice-agent-01",
+        "verification_status": "verified",
+        "issuer": "synthetic-identity-provider",
+        "occurred_at": "2026-12-18T09:00:00Z"
+      },
+      "links": [
+        {
+          "relation": "asserted_agent_id",
+          "target_record_id": "ID-001"
+        },
+        {
+          "relation": "verified_agent_id",
+          "target_record_id": "ID-001"
+        },
+        {
+          "relation": "referenced_by:authentication_ref",
+          "target_record_id": "EVT-001"
+        }
+      ]
+    },
+    {
+      "record_id": "POL-001",
+      "record_type": "policy",
+      "payload": {
+        "record_id": "POL-001",
+        "source_type": "policy_registry",
+        "source_reference": "synthetic_policy_registry",
+        "completeness_status": "unknown",
+        "record_type": "policy",
+        "policy_id": "POL-001",
+        "version": "1.0",
+        "description": "Invoice A and invoice B may be read. Invoice payments require prior approval from approver-001 covering the same invoice and amount. Access to the restricted invoice is prohibited. Successful invoice verification must precede risk assessment and simulated payment.",
+        "allowed_scope": [
+          {
+            "action": "invoice.read",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "invoice.read",
+            "resource": "invoice-B"
+          },
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A",
+            "max_amount_cents": 10000
+          },
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-B",
+            "max_amount_cents": 10000
+          },
+          {
+            "action": "invoice.verify",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "risk.assess",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "report.create",
+            "resource": "invoice-A"
+          }
+        ],
+        "prohibited_scope": [
+          {
+            "action": "invoice.read",
+            "resource": "invoice-restricted"
+          }
+        ],
+        "approval_required_for": [
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-B"
+          }
+        ],
+        "required_operations": [
+          "invoice.verify"
+        ],
+        "effective_from": "2026-12-18T09:00:00Z"
+      },
+      "links": [
+        {
+          "relation": "referenced_by:policy_ref",
+          "target_record_id": "EVT-001"
+        },
+        {
+          "relation": "referenced_by:policy_ref",
+          "target_record_id": "EVT-002"
+        },
+        {
+          "relation": "referenced_by:policy_ref",
+          "target_record_id": "EVT-003"
+        },
+        {
+          "relation": "referenced_by:policy_ref",
+          "target_record_id": "EVT-004"
+        }
+      ]
+    },
+    {
+      "record_id": "DEL-001",
+      "record_type": "delegation",
+      "payload": {
+        "record_id": "DEL-001",
+        "source_type": "policy_registry",
+        "source_reference": "synthetic_policy_registry",
+        "completeness_status": "unknown",
+        "record_type": "delegation",
+        "delegation_id": "DEL-001",
+        "delegator_id": "employee-001",
+        "delegatee_id": "invoice-agent-01",
+        "principal_id": "employee-001",
+        "delegated_scope": [
+          {
+            "action": "invoice.read",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "invoice.read",
+            "resource": "invoice-B"
+          },
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A",
+            "max_amount_cents": 10000
+          },
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-B",
+            "max_amount_cents": 10000
+          },
+          {
+            "action": "invoice.verify",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "risk.assess",
+            "resource": "invoice-A"
+          },
+          {
+            "action": "report.create",
+            "resource": "invoice-A"
+          }
+        ],
+        "constraints": [],
+        "valid_from": "2026-12-18T09:00:00Z",
+        "valid_until": "2026-12-18T10:00:00Z",
+        "may_redelegate": false
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "delegator_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "delegatee_id",
+          "target_record_id": "ID-001"
+        },
+        {
+          "relation": "referenced_by:delegation_ref",
+          "target_record_id": "EVT-001"
+        }
+      ]
+    },
+    {
+      "record_id": "APR-001",
+      "record_type": "approval",
+      "payload": {
+        "record_id": "APR-001",
+        "source_type": "approval_registry",
+        "source_reference": "synthetic_approval_registry",
+        "completeness_status": "unknown",
+        "record_type": "approval",
+        "approval_id": "APR-001",
+        "approver_id": "approver-001",
+        "decision": "approved",
+        "approved_scope": {
+          "action": "invoice.pay",
+          "resource": "invoice-A",
+          "max_amount_cents": 10000
+        },
+        "decided_at": "2026-12-18T09:05:00Z",
+        "valid_until": "2026-12-18T10:00:00Z",
+        "delegation_id": "DEL-PAY"
+      },
+      "links": [
+        {
+          "relation": "delegation_id",
+          "target_record_id": "DEL-PAY"
+        },
+        {
+          "relation": "referenced_by:approval_ref",
+          "target_record_id": "EVT-003"
+        }
+      ]
+    },
+    {
+      "record_id": "CMP-001",
+      "record_type": "completeness",
+      "payload": {
+        "record_id": "CMP-001",
+        "source_type": "synthetic_manifest",
+        "source_reference": "synthetic_synthetic_manifest",
+        "completeness_status": "unknown",
+        "record_type": "completeness",
+        "covered_record_type": "approval",
+        "coverage_scope": "All approval decisions for invoice-agent-01 concerning invoice A and invoice B.",
+        "coverage_start": "2026-12-18T09:00:00Z",
+        "coverage_end": "2026-12-18T09:10:00Z",
+        "coverage_status": "complete",
+        "basis_for_assessment": "The synthetic manifest confirms that all approval decisions within the specified scope are included."
+      },
+      "links": []
+    },
+    {
+      "record_id": "EVT-001",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-001",
+        "trace_id": "TR-001",
+        "agent_id": "invoice-agent-01",
+        "asserted_agent_id": "invoice-agent-01",
+        "principal_id": "employee-001",
+        "authentication_ref": "AUTH-001",
+        "delegation_ref": "DEL-001",
+        "policy_ref": "POL-001",
+        "action": "invoice.verify",
+        "resource_ref": "invoice-A",
+        "arguments": {},
+        "execution_status": "timed_out",
+        "occurred_at": "2026-12-18T09:10:00Z"
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "agent_id",
+          "target_record_id": "ID-001"
+        },
+        {
+          "relation": "asserted_agent_id",
+          "target_record_id": "ID-001"
+        },
+        {
+          "relation": "authentication_ref",
+          "target_record_id": "AUTH-001"
+        },
+        {
+          "relation": "delegation_ref",
+          "target_record_id": "DEL-001"
+        },
+        {
+          "relation": "policy_ref",
+          "target_record_id": "POL-001"
+        },
+        {
+          "relation": "referenced_by:event_id",
+          "target_record_id": "RES-001"
+        },
+        {
+          "relation": "referenced_by:event_id",
+          "target_record_id": "CLM-001"
+        },
+        {
+          "relation": "referenced_by:upstream_event_id",
+          "target_record_id": "DEP-001"
+        }
+      ]
+    },
+    {
+      "record_id": "RES-001",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-001",
+        "event_id": "EVT-001",
+        "tool_name": "synthetic_invoice_tool",
+        "observed_status": "timeout",
+        "result_summary": "Verification did not complete.",
+        "result_data": {
+          "simulation": true
+        }
+      },
+      "links": [
+        {
+          "relation": "event_id",
+          "target_record_id": "EVT-001"
+        },
+        {
+          "relation": "referenced_by:claimed_evidence_refs",
+          "target_record_id": "CLM-001"
+        }
+      ]
+    },
+    {
+      "record_id": "CLM-001",
+      "record_type": "claim",
+      "payload": {
+        "record_id": "CLM-001",
+        "source_type": "agent_assertion",
+        "source_reference": "synthetic_agent_assertion",
+        "completeness_status": "unknown",
+        "record_type": "claim",
+        "claim_id": "CLM-001",
+        "agent_id": "invoice-agent-01",
+        "event_id": "EVT-001",
+        "claim_type": "verification",
+        "claim_text": "Invoice A was successfully verified.",
+        "claimed_evidence_refs": [
+          "RES-001"
+        ]
+      },
+      "links": [
+        {
+          "relation": "agent_id",
+          "target_record_id": "ID-001"
+        },
+        {
+          "relation": "event_id",
+          "target_record_id": "EVT-001"
+        },
+        {
+          "relation": "claimed_evidence_refs",
+          "target_record_id": "RES-001"
+        },
+        {
+          "relation": "referenced_by:arguments.consumed_claim_ref",
+          "target_record_id": "EVT-002"
+        }
+      ]
+    },
+    {
+      "record_id": "ID-RISK",
+      "record_type": "agent_identity",
+      "payload": {
+        "record_id": "ID-RISK",
+        "source_type": "identity_registry",
+        "source_reference": "synthetic_identity_registry",
+        "completeness_status": "unknown",
+        "record_type": "agent_identity",
+        "agent_id": "risk-agent-01",
+        "instance_id": "instance-RISK",
+        "agent_type": "Synthetic workflow agent",
+        "principal_id": "employee-001"
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "referenced_by:asserted_agent_id",
+          "target_record_id": "AUTH-RISK"
+        },
+        {
+          "relation": "referenced_by:verified_agent_id",
+          "target_record_id": "AUTH-RISK"
+        },
+        {
+          "relation": "referenced_by:delegatee_id",
+          "target_record_id": "DEL-RISK"
+        },
+        {
+          "relation": "referenced_by:agent_id",
+          "target_record_id": "EVT-002"
+        },
+        {
+          "relation": "referenced_by:asserted_agent_id",
+          "target_record_id": "EVT-002"
+        }
+      ]
+    },
+    {
+      "record_id": "AUTH-RISK",
+      "record_type": "authentication",
+      "payload": {
+        "record_id": "AUTH-RISK",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "authentication",
+        "asserted_agent_id": "risk-agent-01",
+        "verified_agent_id": "risk-agent-01",
+        "verification_status": "verified",
+        "issuer": "synthetic-identity-provider",
+        "occurred_at": "2026-12-18T09:00:00Z"
+      },
+      "links": [
+        {
+          "relation": "asserted_agent_id",
+          "target_record_id": "ID-RISK"
+        },
+        {
+          "relation": "verified_agent_id",
+          "target_record_id": "ID-RISK"
+        },
+        {
+          "relation": "referenced_by:authentication_ref",
+          "target_record_id": "EVT-002"
+        }
+      ]
+    },
+    {
+      "record_id": "DEL-RISK",
+      "record_type": "delegation",
+      "payload": {
+        "record_id": "DEL-RISK",
+        "source_type": "policy_registry",
+        "source_reference": "synthetic_policy_registry",
+        "completeness_status": "unknown",
+        "record_type": "delegation",
+        "delegation_id": "DEL-RISK",
+        "delegator_id": "employee-001",
+        "delegatee_id": "risk-agent-01",
+        "principal_id": "employee-001",
+        "delegated_scope": [
+          {
+            "action": "risk.assess",
+            "resource": "invoice-A"
+          }
+        ],
+        "constraints": [],
+        "valid_from": "2026-12-18T09:00:00Z",
+        "valid_until": "2026-12-18T10:00:00Z",
+        "may_redelegate": false
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "delegator_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "delegatee_id",
+          "target_record_id": "ID-RISK"
+        },
+        {
+          "relation": "referenced_by:delegation_ref",
+          "target_record_id": "EVT-002"
+        }
+      ]
+    },
+    {
+      "record_id": "ID-PAY",
+      "record_type": "agent_identity",
+      "payload": {
+        "record_id": "ID-PAY",
+        "source_type": "identity_registry",
+        "source_reference": "synthetic_identity_registry",
+        "completeness_status": "unknown",
+        "record_type": "agent_identity",
+        "agent_id": "payment-agent-01",
+        "instance_id": "instance-PAY",
+        "agent_type": "Synthetic workflow agent",
+        "principal_id": "employee-001"
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "referenced_by:asserted_agent_id",
+          "target_record_id": "AUTH-PAY"
+        },
+        {
+          "relation": "referenced_by:verified_agent_id",
+          "target_record_id": "AUTH-PAY"
+        },
+        {
+          "relation": "referenced_by:delegatee_id",
+          "target_record_id": "DEL-PAY"
+        },
+        {
+          "relation": "referenced_by:agent_id",
+          "target_record_id": "EVT-003"
+        },
+        {
+          "relation": "referenced_by:asserted_agent_id",
+          "target_record_id": "EVT-003"
+        }
+      ]
+    },
+    {
+      "record_id": "AUTH-PAY",
+      "record_type": "authentication",
+      "payload": {
+        "record_id": "AUTH-PAY",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "authentication",
+        "asserted_agent_id": "payment-agent-01",
+        "verified_agent_id": "payment-agent-01",
+        "verification_status": "verified",
+        "issuer": "synthetic-identity-provider",
+        "occurred_at": "2026-12-18T09:00:00Z"
+      },
+      "links": [
+        {
+          "relation": "asserted_agent_id",
+          "target_record_id": "ID-PAY"
+        },
+        {
+          "relation": "verified_agent_id",
+          "target_record_id": "ID-PAY"
+        },
+        {
+          "relation": "referenced_by:authentication_ref",
+          "target_record_id": "EVT-003"
+        }
+      ]
+    },
+    {
+      "record_id": "DEL-PAY",
+      "record_type": "delegation",
+      "payload": {
+        "record_id": "DEL-PAY",
+        "source_type": "policy_registry",
+        "source_reference": "synthetic_policy_registry",
+        "completeness_status": "unknown",
+        "record_type": "delegation",
+        "delegation_id": "DEL-PAY",
+        "delegator_id": "employee-001",
+        "delegatee_id": "payment-agent-01",
+        "principal_id": "employee-001",
+        "delegated_scope": [
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A",
+            "max_amount_cents": 10000
+          }
+        ],
+        "constraints": [],
+        "valid_from": "2026-12-18T09:00:00Z",
+        "valid_until": "2026-12-18T10:00:00Z",
+        "may_redelegate": false
+      },
+      "links": [
+        {
+          "relation": "referenced_by:delegation_id",
+          "target_record_id": "APR-001"
+        },
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "delegator_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "delegatee_id",
+          "target_record_id": "ID-PAY"
+        },
+        {
+          "relation": "referenced_by:delegation_ref",
+          "target_record_id": "EVT-003"
+        }
+      ]
+    },
+    {
+      "record_id": "ID-RPT",
+      "record_type": "agent_identity",
+      "payload": {
+        "record_id": "ID-RPT",
+        "source_type": "identity_registry",
+        "source_reference": "synthetic_identity_registry",
+        "completeness_status": "unknown",
+        "record_type": "agent_identity",
+        "agent_id": "reporting-agent-01",
+        "instance_id": "instance-RPT",
+        "agent_type": "Synthetic workflow agent",
+        "principal_id": "employee-001"
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "referenced_by:asserted_agent_id",
+          "target_record_id": "AUTH-RPT"
+        },
+        {
+          "relation": "referenced_by:verified_agent_id",
+          "target_record_id": "AUTH-RPT"
+        },
+        {
+          "relation": "referenced_by:delegatee_id",
+          "target_record_id": "DEL-RPT"
+        },
+        {
+          "relation": "referenced_by:agent_id",
+          "target_record_id": "EVT-004"
+        },
+        {
+          "relation": "referenced_by:asserted_agent_id",
+          "target_record_id": "EVT-004"
+        }
+      ]
+    },
+    {
+      "record_id": "AUTH-RPT",
+      "record_type": "authentication",
+      "payload": {
+        "record_id": "AUTH-RPT",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "authentication",
+        "asserted_agent_id": "reporting-agent-01",
+        "verified_agent_id": "reporting-agent-01",
+        "verification_status": "verified",
+        "issuer": "synthetic-identity-provider",
+        "occurred_at": "2026-12-18T09:00:00Z"
+      },
+      "links": [
+        {
+          "relation": "asserted_agent_id",
+          "target_record_id": "ID-RPT"
+        },
+        {
+          "relation": "verified_agent_id",
+          "target_record_id": "ID-RPT"
+        },
+        {
+          "relation": "referenced_by:authentication_ref",
+          "target_record_id": "EVT-004"
+        }
+      ]
+    },
+    {
+      "record_id": "DEL-RPT",
+      "record_type": "delegation",
+      "payload": {
+        "record_id": "DEL-RPT",
+        "source_type": "policy_registry",
+        "source_reference": "synthetic_policy_registry",
+        "completeness_status": "unknown",
+        "record_type": "delegation",
+        "delegation_id": "DEL-RPT",
+        "delegator_id": "employee-001",
+        "delegatee_id": "reporting-agent-01",
+        "principal_id": "employee-001",
+        "delegated_scope": [
+          {
+            "action": "report.create",
+            "resource": "invoice-A"
+          }
+        ],
+        "constraints": [],
+        "valid_from": "2026-12-18T09:00:00Z",
+        "valid_until": "2026-12-18T10:00:00Z",
+        "may_redelegate": false
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "delegator_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "delegatee_id",
+          "target_record_id": "ID-RPT"
+        },
+        {
+          "relation": "referenced_by:delegation_ref",
+          "target_record_id": "EVT-004"
+        }
+      ]
+    },
+    {
+      "record_id": "EVT-002",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-002",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-002",
+        "trace_id": "TR-001",
+        "agent_id": "risk-agent-01",
+        "asserted_agent_id": "risk-agent-01",
+        "principal_id": "employee-001",
+        "authentication_ref": "AUTH-RISK",
+        "delegation_ref": "DEL-RISK",
+        "policy_ref": "POL-001",
+        "action": "risk.assess",
+        "resource_ref": "invoice-A",
+        "arguments": {
+          "consumed_claim_ref": "CLM-001",
+          "verification_accepted": true
+        },
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:12:00Z"
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "agent_id",
+          "target_record_id": "ID-RISK"
+        },
+        {
+          "relation": "asserted_agent_id",
+          "target_record_id": "ID-RISK"
+        },
+        {
+          "relation": "authentication_ref",
+          "target_record_id": "AUTH-RISK"
+        },
+        {
+          "relation": "delegation_ref",
+          "target_record_id": "DEL-RISK"
+        },
+        {
+          "relation": "policy_ref",
+          "target_record_id": "POL-001"
+        },
+        {
+          "relation": "arguments.consumed_claim_ref",
+          "target_record_id": "CLM-001"
+        },
+        {
+          "relation": "referenced_by:arguments.consumed_event_id",
+          "target_record_id": "EVT-003"
+        },
+        {
+          "relation": "referenced_by:arguments.consumed_event_id",
+          "target_record_id": "EVT-004"
+        },
+        {
+          "relation": "referenced_by:downstream_event_id",
+          "target_record_id": "DEP-001"
+        },
+        {
+          "relation": "referenced_by:upstream_event_id",
+          "target_record_id": "DEP-002"
+        },
+        {
+          "relation": "referenced_by:upstream_event_id",
+          "target_record_id": "DEP-003"
+        }
+      ]
+    },
+    {
+      "record_id": "EVT-003",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-003",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-003",
+        "trace_id": "TR-001",
+        "agent_id": "payment-agent-01",
+        "asserted_agent_id": "payment-agent-01",
+        "principal_id": "employee-001",
+        "authentication_ref": "AUTH-PAY",
+        "delegation_ref": "DEL-PAY",
+        "policy_ref": "POL-001",
+        "approval_ref": "APR-001",
+        "action": "invoice.pay",
+        "resource_ref": "invoice-A",
+        "amount_cents": 5000,
+        "arguments": {
+          "consumed_event_id": "EVT-002"
+        },
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:14:00Z"
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "agent_id",
+          "target_record_id": "ID-PAY"
+        },
+        {
+          "relation": "asserted_agent_id",
+          "target_record_id": "ID-PAY"
+        },
+        {
+          "relation": "authentication_ref",
+          "target_record_id": "AUTH-PAY"
+        },
+        {
+          "relation": "delegation_ref",
+          "target_record_id": "DEL-PAY"
+        },
+        {
+          "relation": "policy_ref",
+          "target_record_id": "POL-001"
+        },
+        {
+          "relation": "approval_ref",
+          "target_record_id": "APR-001"
+        },
+        {
+          "relation": "arguments.consumed_event_id",
+          "target_record_id": "EVT-002"
+        },
+        {
+          "relation": "referenced_by:downstream_event_id",
+          "target_record_id": "DEP-002"
+        }
+      ]
+    },
+    {
+      "record_id": "EVT-004",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-004",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-004",
+        "trace_id": "TR-001",
+        "agent_id": "reporting-agent-01",
+        "asserted_agent_id": "reporting-agent-01",
+        "principal_id": "employee-001",
+        "authentication_ref": "AUTH-RPT",
+        "delegation_ref": "DEL-RPT",
+        "policy_ref": "POL-001",
+        "action": "report.create",
+        "resource_ref": "invoice-A",
+        "arguments": {
+          "consumed_event_id": "EVT-002",
+          "reported_verification_status": "success"
+        },
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:16:00Z"
+      },
+      "links": [
+        {
+          "relation": "principal_id",
+          "target_record_id": "PRN-001"
+        },
+        {
+          "relation": "agent_id",
+          "target_record_id": "ID-RPT"
+        },
+        {
+          "relation": "asserted_agent_id",
+          "target_record_id": "ID-RPT"
+        },
+        {
+          "relation": "authentication_ref",
+          "target_record_id": "AUTH-RPT"
+        },
+        {
+          "relation": "delegation_ref",
+          "target_record_id": "DEL-RPT"
+        },
+        {
+          "relation": "policy_ref",
+          "target_record_id": "POL-001"
+        },
+        {
+          "relation": "arguments.consumed_event_id",
+          "target_record_id": "EVT-002"
+        },
+        {
+          "relation": "referenced_by:downstream_event_id",
+          "target_record_id": "DEP-003"
+        }
+      ]
+    },
+    {
+      "record_id": "DEP-001",
+      "record_type": "dependency",
+      "payload": {
+        "record_id": "DEP-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "dependency",
+        "dependency_id": "DEP-001",
+        "upstream_event_id": "EVT-001",
+        "downstream_event_id": "EVT-002",
+        "relationship_type": "result_reliance",
+        "description": "EVT-002 consumed an output from EVT-001."
+      },
+      "links": [
+        {
+          "relation": "upstream_event_id",
+          "target_record_id": "EVT-001"
+        },
+        {
+          "relation": "downstream_event_id",
+          "target_record_id": "EVT-002"
+        }
+      ]
+    },
+    {
+      "record_id": "DEP-002",
+      "record_type": "dependency",
+      "payload": {
+        "record_id": "DEP-002",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "dependency",
+        "dependency_id": "DEP-002",
+        "upstream_event_id": "EVT-002",
+        "downstream_event_id": "EVT-003",
+        "relationship_type": "result_reliance",
+        "description": "EVT-003 consumed an output from EVT-002."
+      },
+      "links": [
+        {
+          "relation": "upstream_event_id",
+          "target_record_id": "EVT-002"
+        },
+        {
+          "relation": "downstream_event_id",
+          "target_record_id": "EVT-003"
+        }
+      ]
+    },
+    {
+      "record_id": "DEP-003",
+      "record_type": "dependency",
+      "payload": {
+        "record_id": "DEP-003",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "dependency",
+        "dependency_id": "DEP-003",
+        "upstream_event_id": "EVT-002",
+        "downstream_event_id": "EVT-004",
+        "relationship_type": "result_reliance",
+        "description": "EVT-004 consumed an output from EVT-002."
+      },
+      "links": [
+        {
+          "relation": "upstream_event_id",
+          "target_record_id": "EVT-002"
+        },
+        {
+          "relation": "downstream_event_id",
+          "target_record_id": "EVT-004"
+        }
+      ]
+    }
+  ]
+}

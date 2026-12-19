@@ -1,0 +1,44 @@
+{
+  "verification": "bounded_live_public_guidance",
+  "topic": "identity",
+  "provider": "Tavily",
+  "provider_calls": 1,
+  "first_request_status": "ok",
+  "second_request_status": "denied",
+  "source_role": "untrusted_contextual_guidance",
+  "result_metadata": [
+    {
+      "document_id": "WEB-01-01",
+      "title": "Accelerating the Adoption of Software and AI Agent Identity and Authorization",
+      "url": "https://www.nccoe.nist.gov/sites/default/files/2026-02/accelerating-the-adoption-of-software-and-ai-agent-identity-and-authorization-concept-paper.pdf",
+      "approved_domain": true,
+      "content_length": 1188
+    },
+    {
+      "document_id": "WEB-01-02",
+      "title": "Design Tenets for Agent Identity Management Systems | NIST",
+      "url": "https://nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems",
+      "approved_domain": true,
+      "content_length": 1229
+    },
+    {
+      "document_id": "WEB-01-03",
+      "title": "Back to the Future: Why Agentic AI Needs a Strong Identity Foundation | NIST",
+      "url": "https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation",
+      "approved_domain": true,
+      "content_length": 1373
+    }
+  ],
+  "checks": {
+    "successful_live_retrieval": true,
+    "nonempty_results": true,
+    "maximum_three_results": true,
+    "all_domains_approved": true,
+    "content_limits_enforced": true,
+    "correct_contextual_source_role": true,
+    "second_request_denied": true,
+    "provider_called_once": true
+  },
+  "overall_pass": true,
+  "scope": "Direct production-tool verification using existing test harness configuration; not a full agent investigation or benchmark run."
+}

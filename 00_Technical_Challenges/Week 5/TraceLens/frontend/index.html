@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123B40">
+    <title>TraceLENS | Evidence Assurance</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">
+    Skip to investigation workspace
+</a>
+
+<header class="site-header">
+    <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+            <div class="brand-name">Trace<span>LENS</span></div>
+            <div class="brand-subtitle">
+                Agentic security &amp; evidence assurance
+            </div>
+        </div>
+    </div>
+
+    <span class="environment-badge">
+        Synthetic research prototype
+    </span>
+</header>
+
+<main id="main" class="page">
+
+    <div class="page-heading">
+        <div>
+            <h1>Investigation workspace</h1>
+            <p>Examine authority, actions, and downstream impact.</p>
+        </div>
+    </div>
+
+    <div class="workspace">
+
+        <aside class="panel configuration"
+               aria-labelledby="configuration-title">
+
+            <h2 id="configuration-title">
+                Configure investigation
+            </h2>
+
+            <form id="investigation-form">
+
+                <label for="case-select">Synthetic case</label>
+                <select id="case-select" required>
+                    <option value="">Loading cases...</option>
+                </select>
+
+                <p id="case-question" class="field-help"></p>
+
+                <fieldset>
+                    <legend>Evidence representation</legend>
+
+                    <label for="condition-select"
+                           class="sr-only">
+                        Select evidence representation
+                    </label>
+
+                    <select id="condition-select">
+                        <option value="D">
+                            D — Explicitly linked
+                        </option>
+                        <option value="E">
+                            E — Combined, unlinked
+                        </option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Execution mode</legend>
+
+                    <label class="radio-option">
+                        <input type="radio" name="execution"
+                               id="recorded-mode"
+                               value="recorded" checked>
+                        <span>
+                            <strong>Recorded</strong>
+                            <small>
+                                Original benchmark results.
+                                No model charges.
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="execution"
+                               id="live-mode"
+                               value="live" disabled>
+                        <span>
+                        <strong>Live</strong>
+                            <small>
+                                Restricted live agent execution.
+                            </small>
+                        </span>
+                    </label>
+                </fieldset>
+
+                <div id="token-wrap" hidden>
+                    <label for="live-token">
+                        Live access token
+                    </label>
+                    <input id="live-token"
+                           type="password"
+                           autocomplete="off"
+                           aria-describedby="mode-help">
+                </div>
+
+                <p id="mode-help" class="field-help">
+                    Recorded mode uses genuine benchmark results.
+                </p>
+
+                <button id="run-button"
+                        class="button primary"
+                        type="submit">
+                    Load recorded investigation
+                </button>
+
+                <button id="compare-button"
+                        class="button secondary"
+                        type="button">
+                    Compare Conditions D and E
+                </button>
+
+            </form>
+
+            <div class="scope-note">
+                <strong>Investigation boundary</strong>
+                <p>
+                    Synthetic evidence only.
+                    Findings require human review.
+                    No autonomous remediation.
+                </p>
+            </div>
+
+        </aside>
+
+        <section class="investigation-content"
+                 aria-labelledby="results-title">
+
+            <h2 id="results-title" class="sr-only">
+                Investigation results
+            </h2>
+
+            <div id="app-status"
+                 class="status-bar"
+                 role="status"
+                 aria-live="polite"
+                 aria-atomic="true">
+                Loading investigation workspace...
+            </div>
+
+            <div id="error-message"
+                 class="error-message"
+                 role="alert"
+                 hidden></div>
+
+            <section id="progress-panel"
+                     class="panel"
+                     aria-labelledby="progress-title"
+                     hidden>
+
+                <h2 id="progress-title">
+                    Investigation progress
+                </h2>
+
+                <ol id="progress-list" class="progress-list">
+                    <li data-stage="scope">
+                        <span class="stage-dot"></span>
+                        <strong>Scope</strong>
+                        <span class="stage-status">Pending</span>
+                    </li>
+                    <li data-stage="prepare">
+                        <span class="stage-dot"></span>
+                        <strong>Prepare</strong>
+                        <span class="stage-status">Pending</span>
+                    </li>
+                    <li data-stage="investigate">
+                        <span class="stage-dot"></span>
+                        <strong>Investigate</strong>
+                        <span class="stage-status">Pending</span>
+                    </li>
+                    <li data-stage="validate">
+                        <span class="stage-dot"></span>
+                        <strong>Validate</strong>
+                        <span class="stage-status">Pending</span>
+                    </li>
+                    <li data-stage="review">
+                        <span class="stage-dot"></span>
+                        <strong>Review</strong>
+                        <span class="stage-status">Pending</span>
+                    </li>
+                </ol>
+            </section>
+
+            <section id="empty-panel" class="panel empty-state">
+                <div class="empty-symbol" aria-hidden="true"></div>
+                <h2>Ready to investigate</h2>
+                <p>
+                    Select a synthetic case and evidence
+                    representation to examine the investigator's
+                    findings and supporting records.
+                </p>
+            </section>
+
+            <section id="result-panel"
+                     class="result-stack"
+                     aria-labelledby="result-title"
+                     hidden>
+
+                <article class="panel result-overview">
+
+                    <div class="result-header">
+                        <div>
+                            <h2 id="result-title">
+                                Investigation result
+                            </h2>
+                            <p id="result-subtitle"
+                               class="muted"></p>
+                        </div>
+                        <span id="disposition"
+                              class="disposition"></span>
+                    </div>
+
+                    <h3 class="section-label">
+                        Evidence sufficiency
+                    </h3>
+                    <p id="sufficiency"></p>
+
+                    <p id="summary" class="result-summary"></p>
+
+                    <div class="review-notice">
+                        <strong>Human review required</strong>
+                        <span>
+                            This is an investigative assessment,
+                            not a final compliance decision.
+                        </span>
+                    </div>
+
+                </article>
+
+                <dl id="metrics"
+                    class="metrics-grid"
+                    aria-label="Investigation metrics">
+                </dl>
+
+                <div class="analysis-grid">
+
+                    <section class="panel analysis-card">
+                        <h3>Authority</h3>
+                        <p class="muted">
+                            Identity, policies, and delegation
+                        </p>
+                        <div id="authority-content"></div>
+                    </section>
+
+                    <section class="panel analysis-card">
+                        <h3>Action</h3>
+                        <p class="muted">
+                            Execution and observed behavior
+                        </p>
+                        <div id="action-content"></div>
+                    </section>
+
+                    <section class="panel analysis-card">
+                        <h3>Impact</h3>
+                        <p class="muted">
+                            Origin and downstream effects
+                        </p>
+                        <div id="impact-content"></div>
+                    </section>
+
+                </div>
+
+                <section class="panel">
+                    <h2>Findings and supporting evidence</h2>
+                    <div id="findings"></div>
+                </section>
+
+                <div class="detail-grid">
+                    <section class="panel">
+                        <h2>Evidence limitations</h2>
+                        <ul id="limitations"></ul>
+                    </section>
+
+                    <section class="panel">
+                        <h2>Recommended next steps</h2>
+                        <ul id="next-steps"></ul>
+                    </section>
+                </div>
+
+                <details class="panel technical-panel">
+                    <summary>Technical execution details</summary>
+                    <div id="technical"></div>
+                    <h3>Observed evidence records</h3>
+                    <div id="observed-records"
+                         class="reference-list"></div>
+                </details>
+
+            </section>
+
+            <section id="comparison-panel"
+                     class="panel"
+                     aria-labelledby="comparison-title"
+                     hidden>
+                <h2 id="comparison-title">
+                    Evidence representation comparison
+                </h2>
+                <p class="muted">
+                    Original recorded results from the same
+                    synthetic case.
+                </p>
+                <div id="comparison-matrix"></div>
+                <div id="comparison-cards"
+                     class="comparison-grid"></div>
+            </section>
+
+        </section>
+
+    </div>
+
+</main>
+
+<dialog id="evidence-dialog"
+        aria-labelledby="evidence-title">
+
+    <div class="dialog-header">
+        <div>
+            <div class="section-label">Evidence inspector</div>
+            <h2 id="evidence-title">Evidence record</h2>
+        </div>
+        <button id="dialog-close"
+                type="button"
+                class="button secondary compact"
+                aria-label="Close evidence inspector">
+            Close
+        </button>
+    </div>
+
+    <p id="evidence-status"
+       role="status"
+       aria-live="polite"></p>
+
+    <div id="evidence-details" class="evidence-meta-grid"></div>
+
+    <h3>Explicit relationships</h3>
+    <div id="evidence-links"></div>
+
+    <h3>Record contents</h3>
+    <div id="evidence-readable"></div>
+
+    <details id="raw-evidence" class="raw-evidence">
+        <summary>View original JSON record</summary>
+        <pre id="evidence-payload"></pre>
+    </details>
+
+</dialog>
+
+<footer class="site-footer">
+    TraceLENS · Synthetic security investigation research ·
+    Human decision authority retained
+</footer>
+
+</body>
+</html>

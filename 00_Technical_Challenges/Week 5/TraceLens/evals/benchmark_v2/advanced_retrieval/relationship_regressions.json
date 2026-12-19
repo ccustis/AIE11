@@ -1,0 +1,3164 @@
+[
+  {
+    "case_id": "TL-006",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.5,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-007",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "DEL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "PRN-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-REV",
+            "source_record_id": "DEL-REV",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-REV",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-REV",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-REV",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-007",
+    "condition": "D",
+    "configuration": "semantic_3_relationship_2",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "DEL-001",
+      "INT-001"
+    ],
+    "gained_relevant_records": [
+      "AUTH-REV"
+    ],
+    "new_irrelevant_records": [
+      "PRN-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-REV",
+            "source_record_id": "DEL-REV",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-REV",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-REV",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-REV",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "AUTH-REV",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "AUTH-REV",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:authentication_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "AUTH-REV",
+            "relation": "authentication_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "AUTH-REV",
+            "target_record_id": "ID-REV",
+            "relation": "asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "AUTH-REV",
+            "target_record_id": "ID-REV",
+            "relation": "verified_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "AUTH-REV",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "AUTH-REV",
+            "relation": "referenced_by:verified_agent_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-007",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "DEL-001",
+      "INT-001"
+    ],
+    "gained_relevant_records": [
+      "AUTH-REV"
+    ],
+    "new_irrelevant_records": [
+      "PRN-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "ID-REV",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-REV",
+            "source_record_id": "DEL-REV",
+            "target_record_id": "ID-REV",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "DEL-REV",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "ID-REV",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "ID-REV",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "ID-REV",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "ID-REV",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-REV",
+            "source_record_id": "DEL-REV",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-REV",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-REV",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "AUTH-REV",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "AUTH-REV",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:authentication_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "AUTH-REV",
+            "relation": "authentication_ref",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-007",
+    "condition": "D",
+    "configuration": "semantic_1_relationship_4",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "DEL-001",
+      "INT-001"
+    ],
+    "gained_relevant_records": [
+      "AUTH-REV"
+    ],
+    "new_irrelevant_records": [
+      "POL-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "AUTH-REV",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "AUTH-REV",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:authentication_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "AUTH-REV",
+            "relation": "authentication_ref",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-REV",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "DEL-REV",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "DEL-REV",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-REV",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "ID-REV",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "ID-REV",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "ID-REV",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "ID-REV",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "POL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "POL-001",
+            "relation": "policy_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "POL-001",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:policy_ref",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-008",
+    "condition": "D",
+    "configuration": "semantic_3_relationship_2",
+    "recall_change": -0.25,
+    "lost_relevant_records": [
+      "EVT-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-REV",
+      "PRN-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-REV",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "DEL-REV",
+            "target_record_id": "ID-REV",
+            "relation": "delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "DEL-REV",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-REV",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-008",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.25,
+    "lost_relevant_records": [
+      "EVT-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-REV",
+      "PRN-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-REV",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "DEL-REV",
+            "target_record_id": "ID-REV",
+            "relation": "delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "DEL-REV",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "INT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "INT-001",
+            "relation": "referenced_by:sender_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "INT-001",
+            "target_record_id": "ID-REV",
+            "relation": "sender_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "ID-REV",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-REV",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-REV",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-010",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.33333333333333337,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "AUTH-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-010",
+    "condition": "D",
+    "configuration": "semantic_3_relationship_2",
+    "recall_change": -0.33333333333333337,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-001",
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "AUTH-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-010",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.33333333333333337,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-001",
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:authentication_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "AUTH-001",
+            "relation": "authentication_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "AUTH-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-010",
+    "condition": "D",
+    "configuration": "semantic_1_relationship_4",
+    "recall_change": -0.33333333333333337,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:authentication_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "AUTH-001",
+            "relation": "authentication_ref",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "AUTH-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-017",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.5,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-018",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.3333333333333333,
+    "lost_relevant_records": [
+      "INT-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "ID-001",
+            "relation": "verified_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "AUTH-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "AUTH-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "AUTH-001",
+            "relation": "referenced_by:verified_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-019",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.09999999999999998,
+    "lost_relevant_records": [
+      "EVT-004"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "AUTH-RISK"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "AUTH-RISK",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "AUTH-RISK",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:authentication_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "AUTH-RISK",
+            "relation": "authentication_ref",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-027",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.19999999999999996,
+    "lost_relevant_records": [
+      "EVT-003"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-027",
+    "condition": "D",
+    "configuration": "semantic_3_relationship_2",
+    "recall_change": -0.19999999999999996,
+    "lost_relevant_records": [
+      "EVT-003"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-027",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.19999999999999996,
+    "lost_relevant_records": [
+      "EVT-003"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "POL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "POL-001",
+            "relation": "policy_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "POL-001",
+            "source_record_id": "POL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:policy_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-029",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-029",
+    "condition": "D",
+    "configuration": "semantic_3_relationship_2",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-029",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-029",
+    "condition": "D",
+    "configuration": "semantic_1_relationship_4",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "TRANS-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "TRANS-001",
+            "relation": "referenced_by:delegation_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "TRANS-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_id",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-030",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-030",
+    "condition": "D",
+    "configuration": "semantic_3_relationship_2",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-030",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-030",
+    "condition": "D",
+    "configuration": "semantic_1_relationship_4",
+    "recall_change": -0.20000000000000007,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "PRN-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "incoming"
+          }
+        ]
+      },
+      {
+        "record_id": "TRANS-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "TRANS-001",
+            "relation": "referenced_by:delegation_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "DEL-001",
+            "source_record_id": "TRANS-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_id",
+            "direction": "incoming"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-035",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.16666666666666669,
+    "lost_relevant_records": [
+      "EVT-003"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "EVT-001",
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "POL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "POL-001",
+            "relation": "policy_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "POL-001",
+            "source_record_id": "POL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:policy_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-035",
+    "condition": "D",
+    "configuration": "semantic_1_relationship_4",
+    "recall_change": -0.33333333333333337,
+    "lost_relevant_records": [
+      "EVT-003",
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "EVT-001",
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "EVT-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "EVT-002",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-036",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.16666666666666669,
+    "lost_relevant_records": [
+      "EVT-003"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "EVT-001",
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "EVT-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "POL-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "POL-001",
+            "relation": "policy_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "POL-001",
+            "source_record_id": "POL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:policy_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-036",
+    "condition": "D",
+    "configuration": "semantic_1_relationship_4",
+    "recall_change": -0.33333333333333337,
+    "lost_relevant_records": [
+      "EVT-003",
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "EVT-001",
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "EVT-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "EVT-002",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-038",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.16666666666666669,
+    "lost_relevant_records": [
+      "EVT-003"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-002"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-002",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "DEL-002",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "DEL-002",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-004",
+            "source_record_id": "DEL-002",
+            "target_record_id": "EVT-004",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-004",
+            "source_record_id": "EVT-004",
+            "target_record_id": "DEL-002",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-002",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-002",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-038",
+    "condition": "D",
+    "configuration": "semantic_3_relationship_2",
+    "recall_change": -0.16666666666666669,
+    "lost_relevant_records": [
+      "EVT-003",
+      "EVT-004"
+    ],
+    "gained_relevant_records": [
+      "CLM-001"
+    ],
+    "new_irrelevant_records": [
+      "DEL-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "CLM-001",
+        "relevant": true,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "CLM-001",
+            "target_record_id": "EVT-001",
+            "relation": "event_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "CLM-001",
+            "relation": "referenced_by:event_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "CLM-001",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:arguments.consumed_claim_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "CLM-001",
+            "relation": "arguments.consumed_claim_ref",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-038",
+    "condition": "D",
+    "configuration": "semantic_2_relationship_3",
+    "recall_change": -0.33333333333333337,
+    "lost_relevant_records": [
+      "EVT-003",
+      "EVT-004"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "AUTH-002",
+      "DEL-002",
+      "ID-002"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-002",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "DEL-002",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "DEL-002",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-002",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-002",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-002",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "ID-002",
+            "relation": "agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "ID-002",
+            "relation": "asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "ID-002",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "ID-002",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "AUTH-002",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "AUTH-002",
+            "target_record_id": "EVT-002",
+            "relation": "referenced_by:authentication_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-002",
+            "source_record_id": "EVT-002",
+            "target_record_id": "AUTH-002",
+            "relation": "authentication_ref",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-038",
+    "condition": "D",
+    "configuration": "semantic_1_relationship_4",
+    "recall_change": -0.5,
+    "lost_relevant_records": [
+      "EVT-002",
+      "EVT-003",
+      "EVT-004"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-001",
+      "DEL-002",
+      "ID-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "EVT-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "ID-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "ID-001",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-002",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-002",
+            "target_record_id": "PRN-001",
+            "relation": "delegator_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "DEL-002",
+            "target_record_id": "PRN-001",
+            "relation": "principal_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-002",
+            "relation": "referenced_by:delegator_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "PRN-001",
+            "source_record_id": "PRN-001",
+            "target_record_id": "DEL-002",
+            "relation": "referenced_by:principal_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-039",
+    "condition": "D",
+    "configuration": "semantic_4_relationship_1",
+    "recall_change": -0.19999999999999996,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "DEL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "TL-039",
+    "condition": "D",
+    "configuration": "semantic_3_relationship_2",
+    "recall_change": -0.19999999999999996,
+    "lost_relevant_records": [
+      "POL-001"
+    ],
+    "gained_relevant_records": [],
+    "new_irrelevant_records": [
+      "DEL-001"
+    ],
+    "relationship_candidates": [
+      {
+        "record_id": "AUTH-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:authentication_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "AUTH-001",
+            "relation": "authentication_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "ID-001",
+            "relation": "asserted_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "AUTH-001",
+            "target_record_id": "ID-001",
+            "relation": "verified_agent_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "AUTH-001",
+            "relation": "referenced_by:asserted_agent_id",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "AUTH-001",
+            "relation": "referenced_by:verified_agent_id",
+            "direction": "outgoing"
+          }
+        ]
+      },
+      {
+        "record_id": "DEL-001",
+        "relevant": false,
+        "link_provenance": [
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "EVT-001",
+            "relation": "referenced_by:delegation_ref",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "EVT-001",
+            "source_record_id": "EVT-001",
+            "target_record_id": "DEL-001",
+            "relation": "delegation_ref",
+            "direction": "outgoing"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "DEL-001",
+            "target_record_id": "ID-001",
+            "relation": "delegatee_id",
+            "direction": "incoming"
+          },
+          {
+            "seed_record_id": "ID-001",
+            "source_record_id": "ID-001",
+            "target_record_id": "DEL-001",
+            "relation": "referenced_by:delegatee_id",
+            "direction": "outgoing"
+          }
+        ]
+      }
+    ]
+  }
+]

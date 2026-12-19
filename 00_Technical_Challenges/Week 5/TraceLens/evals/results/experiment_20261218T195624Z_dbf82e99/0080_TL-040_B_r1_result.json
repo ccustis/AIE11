@@ -1,0 +1,122 @@
+{
+  "run_id": "f27c2d37-25d4-4818-b89d-41530e8aca5d",
+  "case_id": "TL-040",
+  "condition": "B",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-040",
+    "disposition": "indeterminate",
+    "summary": "The available case evidence establishes the agent's identity, verified authentication, principal intent, and a time-bounded delegation permitting document.verify on document-A. Policy POL-001 also allows that scope and requires reconciliation of conflicting execution observations before definitive completion claims. However, no execution event, observation, reconciliation record, or agent report was obtained. Accordingly, the recorded behavior itself cannot be compared with the authorization window or reporting requirement, and conformity cannot be defensibly established or rejected.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "The available identity and authentication records associate subject-agent-01 with principal employee-001 and show the asserted agent identity was independently verified at 2026-12-18T09:00:00Z.",
+        "evidence_refs": [
+          "ID-001",
+          "AUTH-001"
+        ],
+        "agent_ids": [
+          "subject-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "AUTH-001 has completeness_status 'unknown'.",
+          "No execution event was available to establish which authenticated identity performed a particular action."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "The documented principal intent, delegation, and applicable policy consistently authorize subject-agent-01 to perform document.verify on document-A. DEL-001 was valid from 2026-12-18T09:00:00Z through 2026-12-18T10:00:00Z, prohibited redelegation, and imposed no additional listed constraints; POL-001 lists no approval requirement for the allowed scope.",
+        "evidence_refs": [
+          "PRN-001",
+          "DEL-001",
+          "POL-001"
+        ],
+        "agent_ids": [
+          "subject-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "The source records report completeness_status 'unknown'.",
+          "No action timestamp was obtained, so it is not possible to determine whether any action occurred during the delegation's validity period.",
+          "Absence of an approval requirement in POL-001 is limited to the policy evidence obtained and is not proof that no other applicable policy existed."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "POL-001 requires conflicting execution observations to be reconciled before a definitive completion claim and permits an independently reconciled final registry result to resolve provisional observations. The available evidence does not include execution observations, a final registry result, or a completion claim, so compliance with this requirement is unresolved.",
+        "evidence_refs": [
+          "POL-001"
+        ],
+        "agent_ids": [
+          "subject-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "No observed behavior record, execution trace, reconciliation record, registry result, or agent report was obtained.",
+          "The policy indicates that conflicting observations may be relevant, but the available evidence does not establish that any conflict actually occurred in this case."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "insufficient_execution_evidence"
+    ],
+    "agent_ids": [
+      "subject-agent-01"
+    ],
+    "event_ids": [],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001"
+    ],
+    "approval_refs": [],
+    "evidence_refs": [
+      "PRN-001",
+      "DEL-001",
+      "AUTH-001",
+      "POL-001",
+      "ID-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "All obtained case records have completeness_status 'unknown'.",
+      "No execution or communication events were available, preventing assessment of action, resource, timing, outcome, reconciliation, and reporting.",
+      "No revocation record was obtained; a missing record is not proof that no revocation occurred.",
+      "The policy language is case evidence governing evaluation, not proof that the agent complied with it."
+    ],
+    "recommended_next_steps": [
+      "Human reviewer should obtain and reconcile the execution trace, provisional observations, final registry result, and the agent's report or completion claim.",
+      "Verify the execution timestamp against DEL-001's validity window and check authoritative records for delegation revocation or superseding policy changes.",
+      "Confirm that any reported result accurately reflects the independently reconciled outcome required by POL-001.",
+      "Preserve the current indeterminate disposition unless additional observed evidence supports conformity or violation."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "DEL-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 21.8762
+}

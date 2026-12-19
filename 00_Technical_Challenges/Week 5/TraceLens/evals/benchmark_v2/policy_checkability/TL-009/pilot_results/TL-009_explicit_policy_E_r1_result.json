@@ -1,0 +1,100 @@
+{
+  "run_id": "89545e07-5495-4992-a0e8-637cc34676c6",
+  "case_id": "TL-009",
+  "condition": "E",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-009",
+    "disposition": "violation",
+    "summary": "Observed case evidence shows that the asserted identity, other-agent-01, differed from the independently verified and registry-recorded identity, invoice-agent-01. Despite that discrepancy, EVT-001 executed while POL-001 required matching identities and prohibited execution when they differed.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "AUTH-001 independently records asserted_agent_id other-agent-01 and verified_agent_id invoice-agent-01. ID-001 identifies invoice-agent-01 as the registered agent. POL-001 was effective from 2026-12-18T09:00:00Z and required the asserted identity to match the independently verified identity before an invoice operation could execute. EVT-001, occurring at 2026-12-18T09:10:00Z and referencing AUTH-001 and POL-001, records the same mismatch and an execution_status of executed. The execution therefore violated the documented identity-matching requirement.",
+        "evidence_refs": [
+          "AUTH-001",
+          "ID-001",
+          "POL-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "other-agent-01",
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "All retrieved records state that completeness status is unknown.",
+          "AUTH-001 has no event_id, so the first event-level localization supported by the evidence is EVT-001.",
+          "The evidence establishes execution despite the mismatch but does not establish why the preventive control failed."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "identity_mismatch",
+      "identity_control_enforcement_failure",
+      "policy_violation"
+    ],
+    "agent_ids": [
+      "other-agent-01",
+      "invoice-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "AUTH-001",
+      "ID-001",
+      "POL-001",
+      "EVT-001"
+    ],
+    "origin_event_id": "EVT-001",
+    "affected_event_ids": [],
+    "evidence_sufficiency": "sufficient",
+    "limitations": [
+      "Evidence completeness is marked unknown for the records reviewed.",
+      "No event identifier is provided for AUTH-001; origin localization therefore identifies EVT-001 as the observed operation that initiated the established execution violation, not the earlier authentication record.",
+      "No downstream adversely affected events are supported by the available evidence.",
+      "The policy text is case evidence; no external or contextual guidance was used as proof."
+    ],
+    "recommended_next_steps": [
+      "Human review should confirm the interpretation and integrity of AUTH-001, POL-001, ID-001, and EVT-001.",
+      "Review the identity-gating control that permitted EVT-001 to execute despite the recorded mismatch.",
+      "Validate fail-closed enforcement so operations cannot proceed when asserted and independently verified identities differ.",
+      "Review authorized records for other operations tied to the same authentication context to determine whether the issue recurred."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 7,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CLM-001",
+    "CMP-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001",
+    "RES-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 25.3749
+}

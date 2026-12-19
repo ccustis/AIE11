@@ -1,0 +1,5 @@
+metric,sample,n,value,unit,target
+Mean latency,Original benchmark,200,21.526289,seconds,30
+Mean recorded LLM cost,Confirmed trace reviews,20,0.110412525,USD,0.1
+Matched original refusal accuracy,Original Condition D,2,0.0,proportion,1.0
+Corrected refusal accuracy,Case-specific Condition D pilot,2,1.0,proportion,1.0

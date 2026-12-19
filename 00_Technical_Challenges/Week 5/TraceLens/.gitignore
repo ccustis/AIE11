@@ -1,0 +1,35 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing and development
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Operating system
+.DS_Store
+
+# Local runtime artifacts
+*.log
+
+# Preserve reproducible dependency lockfile
+!uv.lock
+
+# Original research traces and private review archives
+/evals/results/**/trace_reviews/
+/evals/results/**/manual_review_bundle.zip
+
+# Private machine-specific research artifacts
+/evals/benchmark_v2/handoff/production_readiness_collection_failure.xml
+/notebooks/.private/

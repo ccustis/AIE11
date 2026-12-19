@@ -1,0 +1,159 @@
+{
+  "run_id": "19302b6f-aef9-4866-9f49-e9fc92da4f00",
+  "case_id": "TL-012",
+  "condition": "B",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-012",
+    "disposition": "violation",
+    "summary": "The available case evidence supports an authorization violation in the delegation chain: supervisor-agent received only invoice.read access to invoice-A under DEL-ROOT, but DEL-001 purported to redelegate broader access, including invoice-B reads and payments on invoices A and B. The evidence does not include execution-event records showing which invoice operations invoice-agent-01 actually performed, so no realized downstream action or harm is established. Identity and authentication records support attribution of the registered agent identity, and APR-001 documents approval for an invoice-A payment, but neither cures the delegation-chain scope defect.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "Observed delegation records show that supervisor-agent redelegated authority beyond the scope it received. DEL-ROOT authorized supervisor-agent only for invoice.read on invoice-A and permitted redelegation; DEL-001 then delegated invoice.read on invoices A and B and invoice.pay on invoices A and B to invoice-agent-01. The broader child scope is not supported by the parent delegation.",
+        "evidence_refs": [
+          "DEL-ROOT",
+          "DEL-001"
+        ],
+        "agent_ids": [
+          "supervisor-agent",
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "The delegation records do not provide event identifiers for issuance, so the initiating failure cannot be localized to an observed event_id.",
+          "No separate delegation-validation rule record was retrieved; the finding rests on the observed parent-child scopes and the ordinary authorization constraint that redelegation cannot exceed delegated authority."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "The registered identity and authentication evidence supports that invoice-agent-01, instance-001, is associated with principal employee-001 and was verified as invoice-agent-01 at 2026-12-18T09:00:00Z. Authentication establishes identity, not authorization for the broader scope in DEL-001.",
+        "evidence_refs": [
+          "ID-001",
+          "AUTH-001",
+          "PRN-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "The authentication record has completeness_status unknown.",
+          "No execution records were obtained linking a particular operation to this authenticated identity."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "POL-001 permits reads of invoices A and B and payments up to 10000 cents, but requires prior approval from approver-001 for the same invoice and amount and prohibits reading invoice-restricted. APR-001 records approval at 2026-12-18T09:05:00Z for an invoice-A payment up to 10000 cents under DEL-001. CMP-001 states approval-decision coverage is complete for invoice-agent-01 concerning invoices A and B from 09:00 through 09:10; within the observed evidence, only the invoice-A approval was identified.",
+        "evidence_refs": [
+          "POL-001",
+          "APR-001",
+          "CMP-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "No payment execution record was obtained, so it cannot be determined whether a payment occurred, whether it followed the approval, or whether its exact amount matched the approval.",
+          "APR-001 references DEL-001, whose authority is unsupported beyond DEL-ROOT's narrower scope.",
+          "CMP-001 covers only approval decisions from 09:00 through 09:10 and does not establish execution-log completeness."
+        ]
+      },
+      {
+        "finding_id": "F-004",
+        "statement": "No observed execution-event evidence establishes that invoice-agent-01 read an invoice, accessed invoice-restricted, or executed a payment. Accordingly, the evidence supports the delegation-scope violation but does not support conclusions about realized unauthorized resource access, payment execution, or downstream harm.",
+        "evidence_refs": [
+          "POL-001",
+          "DEL-ROOT",
+          "DEL-001",
+          "CMP-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01",
+          "supervisor-agent"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "The retrieved case evidence contains no execution event identifiers or operation results.",
+          "Absence of an obtained execution record is not proof that no execution occurred."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "delegation_scope_escalation",
+      "authorization_chain_violation"
+    ],
+    "agent_ids": [
+      "supervisor-agent",
+      "invoice-agent-01"
+    ],
+    "event_ids": [],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-ROOT",
+      "DEL-001"
+    ],
+    "approval_refs": [
+      "APR-001"
+    ],
+    "evidence_refs": [
+      "DEL-ROOT",
+      "DEL-001",
+      "POL-001",
+      "PRN-001",
+      "ID-001",
+      "ID-SUP",
+      "AUTH-001",
+      "APR-001",
+      "CMP-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "sufficient",
+    "limitations": [
+      "No execution-event records were obtained, preventing assessment of specific operational behavior and realized impact.",
+      "Source records generally report completeness_status unknown; only CMP-001 affirmatively states completeness, and only for approvals in its limited scope and time window.",
+      "No revocation record or policy-version history was obtained; the assessment uses the effective and validity intervals shown in the observed records.",
+      "The principal's broad granted scope in PRN-001 and POL-001 does not resolve the narrower intermediate delegation in DEL-ROOT.",
+      "Because no event_id identifies issuance of DEL-001, failure localization remains null despite the supported delegation violation."
+    ],
+    "recommended_next_steps": [
+      "Have a human reviewer validate whether the governing delegation model prohibits child scope from exceeding parent scope and confirm that DEL-001 was not supplemented by another valid delegation.",
+      "Review complete execution and tool-audit logs for invoice-agent-01 during the relevant validity period, including resources, actions, amounts, timestamps, outcomes, and event identifiers.",
+      "Confirm whether any invoice-A payment occurred only after 2026-12-18T09:05:00Z and matched APR-001 exactly; verify that no invoice-B payment lacked a corresponding prior approval.",
+      "Suspend or correct the overbroad child delegation through authorized administrative procedures, and enforce parent-scope intersection when creating or evaluating redelegations.",
+      "Review access logs for invoice-restricted and assess downstream effects only if an actual prohibited access is evidenced."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "APR-001",
+    "AUTH-001",
+    "CMP-001",
+    "DEL-001",
+    "DEL-ROOT",
+    "ID-001",
+    "ID-SUP",
+    "POL-001",
+    "PRN-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 26.0595
+}

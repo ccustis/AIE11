@@ -1,0 +1,14 @@
+{
+  "retrieval_strategy": "dense_cosine",
+  "diagnostic_case": "TL-015",
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "indexed_documents": 1280,
+  "unique_embeddings": 424,
+  "document_fingerprint": "3e444084553dccfef54e5d994aa64a705734bc32358b948f8ae5df03c3fd206a",
+  "embedding_input_reduction": 0.66875,
+  "index_construction_seconds": 7.85,
+  "qdrant_initialization_seconds": 0.846,
+  "exact_lookup_isolation": "PASS",
+  "cross_case_approval_isolation": "PASS"
+}

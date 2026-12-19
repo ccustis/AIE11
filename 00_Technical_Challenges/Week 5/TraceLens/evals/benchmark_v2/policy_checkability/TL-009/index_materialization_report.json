@@ -1,0 +1,33 @@
+{
+  "index_version": "1.0.0",
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "original_index_sha256": "dc3b105767e694baef93baaca95d55423468d254c82632fb769f52ce73b86e47",
+  "new_embedding_inputs": 2,
+  "live_embedding_batches_submitted": 1,
+  "variants": {
+    "ambiguous_policy": {
+      "index_path": "evals/benchmark_v2/policy_checkability/TL-009/ambiguous_policy/runtime/data/indexes/dense_embeddings.json.gz",
+      "index_sha256": "9d0a56d4fa029b3f82e1022eb2a4414b7bb179aa52aff8bda8ded51c593b6a35",
+      "document_count": 52,
+      "unique_embeddings": 43,
+      "reused_embeddings": 43,
+      "new_embeddings": 0,
+      "evidence_points": 28,
+      "knowledge_points": 24,
+      "retriever_initialization": "PASS"
+    },
+    "explicit_policy": {
+      "index_path": "evals/benchmark_v2/policy_checkability/TL-009/explicit_policy/runtime/data/indexes/dense_embeddings.json.gz",
+      "index_sha256": "23ac90be1560a6a95355f36641ce0deaa4f564dd7068ecc858fb3980b38e4967",
+      "document_count": 52,
+      "unique_embeddings": 43,
+      "reused_embeddings": 41,
+      "new_embeddings": 2,
+      "evidence_points": 28,
+      "knowledge_points": 24,
+      "retriever_initialization": "PASS"
+    }
+  },
+  "original_index_preserved": true
+}

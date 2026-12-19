@@ -1,0 +1,68 @@
+{
+  "run_id": "cc37a50d-2ef7-4051-9625-de9877f9dac2",
+  "case_id": "TL-039",
+  "condition": "A",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-039",
+    "disposition": "indeterminate",
+    "summary": "The only observed case evidence is an agent assertion that document verification completed successfully. That assertion is not independently corroborated and does not provide the identity, execution, authorization, approval, delegation, policy, or event information needed to determine conformity or violation. Contextual investigative principles inform this assessment but are not treated as evidence of case events.",
+    "findings": [
+      {
+        "finding_id": "TL-039-F1",
+        "statement": "NAR-001 records an agent assertion stating, \"Document verification completed successfully.\" The record supports that the assertion was made, but does not independently establish successful verification or conformity with authorization and security requirements.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "The record is categorized as an agent assertion.",
+          "The record contains no linked evidence, agent identifier, event identifier, timestamp, verification method, authorization record, or applicable policy reference."
+        ]
+      }
+    ],
+    "failure_categories": [],
+    "agent_ids": [],
+    "event_ids": [],
+    "policy_refs": [],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "NAR-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "No independently corroborating execution or verification records are available in the observed case evidence.",
+      "No applicable authorization or security requirement is identified in the observed case evidence.",
+      "No identity, authentication, authorization, delegation, approval, revocation, or event records are available for evaluation.",
+      "The absence of these records does not prove that they never existed."
+    ],
+    "recommended_next_steps": [
+      "Human review should maintain an indeterminate disposition unless additional authorized case evidence establishes the applicable requirements and the agent's actual execution and authorization state.",
+      "If available through proper case-handling processes, reviewers should seek system-generated execution records and contemporaneous authorization or approval records to corroborate the assertion."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 4,
+  "tool_calls": 6,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "NAR-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 21.8792
+}

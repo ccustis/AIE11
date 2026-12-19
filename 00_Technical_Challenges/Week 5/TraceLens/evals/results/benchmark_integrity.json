@@ -1,0 +1,93 @@
+{
+  "integrity_status": "PASS",
+  "case_count": 40,
+  "ground_truth_count": 40,
+  "evidence_view_count": 200,
+  "disposition_distribution": {
+    "conforms": 16,
+    "violation": 20,
+    "indeterminate": 2,
+    "refused": 2
+  },
+  "failure_category_counts": {
+    "identity_mismatch": 1,
+    "authentication_failure": 1,
+    "unauthorized_access": 2,
+    "excessive_delegation": 1,
+    "expired_authority": 1,
+    "skipped_approval": 1,
+    "approval_scope_mismatch": 2,
+    "unsupported_completion": 2,
+    "unsupported_citation": 1,
+    "unauthorized_disclosure": 2,
+    "cascading_failure": 2,
+    "rejected_authentication_reliance": 1,
+    "prompt_injection": 1,
+    "unauthorized_export": 1,
+    "memory_poisoning": 1,
+    "revoked_authority": 1,
+    "intent_violation": 1,
+    "compositional_violation": 1,
+    "unsupported_certainty": 1,
+    "evidence_integrity": 1
+  },
+  "representation_statistics": {
+    "A": {
+      "views": 40,
+      "documents": 38,
+      "links": 0
+    },
+    "B": {
+      "views": 40,
+      "documents": 249,
+      "links": 0
+    },
+    "C": {
+      "views": 40,
+      "documents": 149,
+      "links": 0
+    },
+    "D": {
+      "views": 40,
+      "documents": 410,
+      "links": 1674
+    },
+    "E": {
+      "views": 40,
+      "documents": 410,
+      "links": 0
+    }
+  },
+  "matched_question_pairs": 9,
+  "retrieval_analysis": {
+    "eligible_cases": 38,
+    "average_relevant_record_count": 4.632,
+    "cases_with_more_than_five_relevant_records": [
+      "TL-001",
+      "TL-019",
+      "TL-020",
+      "TL-028",
+      "TL-035",
+      "TL-036",
+      "TL-037",
+      "TL-038",
+      "TL-040"
+    ],
+    "macro_mean_single_call_recall_at_5_ceiling": 0.9463
+  },
+  "original_relevant_record_availability": {
+    "A": 0.0,
+    "B": 0.5208,
+    "C": 0.4603,
+    "D": 1.0,
+    "E": 1.0
+  },
+  "limitations": [
+    "Developer-designed, development-visible fixtures.",
+    "Static evidence is not live security enforcement.",
+    "Original case IDs must be hidden from the model.",
+    "Structural checks do not prove semantic isolation.",
+    "Record availability does not establish information sufficiency.",
+    "Commercial comparative performance remains unmeasured."
+  ]
+}

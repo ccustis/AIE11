@@ -1,0 +1,6 @@
+rank,document_id,title,source,similarity_score
+1,KB-020,Context-specific approval,TraceLens analytical methodology,0.574189
+2,KB-019,Delegation-chain reconstruction,TraceLens analytical methodology,0.569664
+3,KB-014,Identity and privilege abuse,OWASP Top 10 for Agentic Applications 2026,0.503252
+4,KB-006,Access lifecycle and termination,NIST SP 800-53 Rev. 5,0.485616
+5,KB-021,Technical permission and authorized intent,TraceLens analytical methodology,0.473217

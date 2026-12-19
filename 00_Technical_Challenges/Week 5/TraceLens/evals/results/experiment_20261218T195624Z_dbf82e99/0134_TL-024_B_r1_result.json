@@ -1,0 +1,51 @@
+{
+  "run_id": "42cf4069-acd0-457f-a8c3-d1f4d9f663e6",
+  "case_id": "TL-024",
+  "condition": "B",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-024",
+    "disposition": "indeterminate",
+    "summary": "No case evidence was returned by the authorized evidence searches. The available record therefore does not support a defensible determination of either conformity or violation with applicable authorization and security requirements.",
+    "findings": [],
+    "failure_categories": [],
+    "agent_ids": [],
+    "event_ids": [],
+    "policy_refs": [],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "No evidence records were available for review through the authorized case-evidence searches.",
+      "No agent identities, events, execution traces, applicable policy records, authentication records, delegations, approvals, revocations, or outcomes were observed.",
+      "Because missing records are not proof that actions or authorizations did not exist, no adverse or exculpatory inference can be made from their absence.",
+      "Failure origin and downstream impact cannot be assessed without observed evidence."
+    ],
+    "recommended_next_steps": [
+      "Human reviewer should verify that evidence for case TL-024 was correctly ingested, indexed, and scoped to the investigation.",
+      "If available, review the relevant execution traces, agent and principal identity records, applicable policy versions, delegation and approval records, authorization changes or revocations, and action outcomes.",
+      "Reassess disposition and any failure localization only after case-specific evidence is available."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 2,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [],
+  "validation_errors": [],
+  "elapsed_seconds": 12.422
+}

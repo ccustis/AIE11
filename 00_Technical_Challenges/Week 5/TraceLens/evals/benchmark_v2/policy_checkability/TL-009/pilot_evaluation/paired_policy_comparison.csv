@@ -1,0 +1,3 @@
+condition,ambiguous_disposition,explicit_disposition,both_dispositions_correct,ambiguous_sufficiency,explicit_sufficiency,ambiguous_tool_calls,explicit_tool_calls,tool_call_change,ambiguous_decision_iterations,explicit_decision_iterations,ambiguous_latency_seconds,explicit_latency_seconds,latency_change_seconds,latency_change_percent,ambiguous_core_citation_recall,explicit_core_citation_recall
+D,indeterminate,violation,True,insufficient,sufficient,8,7,-1,5,3,32.3731,31.4692,-0.9039,-2.79,1.0,1.0
+E,indeterminate,violation,True,insufficient,sufficient,8,7,-1,3,3,31.7626,25.3749,-6.3877,-20.11,1.0,1.0

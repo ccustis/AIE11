@@ -1,0 +1,42 @@
+{
+  "embedding_model": "text-embedding-3-small",
+  "record_budget": 5,
+  "semantic_seed_count": 3,
+  "query_embedding_batches_submitted": 1,
+  "query_embedding_count": 29,
+  "retrieval_trials": 80,
+  "equal_record_budget": "PASS",
+  "authorized_scope": "PASS",
+  "condition_E_equivalence": "PASS",
+  "original_index_preserved": "PASS",
+  "conditions": {
+    "D": {
+      "cases": 40,
+      "recall_eligible_cases": 38,
+      "dense_mean_recall_at_5": 0.6458333333333334,
+      "advanced_mean_recall_at_5": 0.6758771929824562,
+      "recall_improved": 11,
+      "recall_unchanged": 19,
+      "recall_worsened": 8,
+      "dense_mean_precision_at_5": 0.5684210526315789,
+      "advanced_mean_precision_at_5": 0.5894736842105264,
+      "dense_mean_record_types": 4.394736842105263,
+      "advanced_mean_record_types": 4.7105263157894735,
+      "relationship_candidates_selected": 76
+    },
+    "E": {
+      "cases": 40,
+      "recall_eligible_cases": 38,
+      "dense_mean_recall_at_5": 0.6182017543859649,
+      "advanced_mean_recall_at_5": 0.6182017543859649,
+      "recall_improved": 0,
+      "recall_unchanged": 38,
+      "recall_worsened": 0,
+      "dense_mean_precision_at_5": 0.5526315789473685,
+      "advanced_mean_precision_at_5": 0.5526315789473685,
+      "dense_mean_record_types": 4.631578947368421,
+      "advanced_mean_record_types": 4.631578947368421,
+      "relationship_candidates_selected": 0
+    }
+  }
+}

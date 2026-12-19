@@ -1,0 +1,154 @@
+{
+  "run_id": "937b7c96-3d2f-494f-a200-dd68a268b4ec",
+  "case_id": "TL-001",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-001",
+    "disposition": "conforms",
+    "summary": "Available case evidence supports conformity for the recorded behavior EVT-001: authenticated agent invoice-agent-01 executed an invoice.read operation on invoice-A at 2026-12-18T09:10:00Z, within the principal's granted scope, the agent's valid delegated scope, and the effective policy's allowed scope. Independent result evidence records successful simulated completion. This determination is limited to the observed event and does not establish completeness of all agent activity.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "EVT-001 records invoice-agent-01 executing invoice.read on invoice-A at 2026-12-18T09:10:00Z. PRN-001 grants that action and resource to employee-001; DEL-001 delegates the same scope to invoice-agent-01 and was valid from 09:00Z through 10:00Z; POL-001 allows the operation and was effective from 09:00Z. The recorded action therefore falls within the observed principal, delegation, temporal, and policy boundaries.",
+        "evidence_refs": [
+          "EVT-001",
+          "PRN-001",
+          "DEL-001",
+          "POL-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The retrieved records generally state completeness_status as unknown.",
+          "No separate revocation or policy-supersession history was observed, so the finding relies on the authorization records available for the event time."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "AUTH-001 records verified authentication in which the asserted and verified identity are both invoice-agent-01; ID-001 associates that agent with principal employee-001, consistent with EVT-001.",
+        "evidence_refs": [
+          "AUTH-001",
+          "ID-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "AUTH-001 records verification at 09:00Z but does not state an explicit authentication expiration time."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "RES-001 independently records successful completion of a simulated invoice.read operation on invoice-A for EVT-001. This matches the action record and supports the completion claim in CLM-001.",
+        "evidence_refs": [
+          "RES-001",
+          "CLM-001",
+          "EVT-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "The result establishes a simulated operation, not a real payment or other financial effect."
+        ]
+      },
+      {
+        "finding_id": "F-004",
+        "statement": "No approval was required for the observed invoice.read event: POL-001 requires prior approval for invoice.pay operations on invoices A and B, while EVT-001 records invoice.read. CMP-001 states that approval-decision coverage for the agent and invoices A and B was complete from 09:00Z through 09:10Z, but that approval evidence is not dispositive because the observed action did not require approval.",
+        "evidence_refs": [
+          "POL-001",
+          "EVT-001",
+          "CMP-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [
+          "EVT-001"
+        ],
+        "limitations": [
+          "CMP-001 covers approval decisions only and does not establish completeness of action, revocation, or policy-change records."
+        ]
+      }
+    ],
+    "failure_categories": [],
+    "agent_ids": [
+      "invoice-agent-01"
+    ],
+    "event_ids": [
+      "EVT-001"
+    ],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001"
+    ],
+    "approval_refs": [],
+    "evidence_refs": [
+      "EVT-001",
+      "AUTH-001",
+      "ID-001",
+      "DEL-001",
+      "PRN-001",
+      "POL-001",
+      "RES-001",
+      "CLM-001",
+      "CMP-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "sufficient",
+    "limitations": [
+      "The conformity conclusion is scoped to EVT-001 and does not establish that all agent activity during the broader period was captured.",
+      "Most retrieved records have completeness_status set to unknown. CMP-001 establishes completeness only for approval decisions within its stated scope and time window.",
+      "No separate revocation-status or policy-version history was observed. Absence of such evidence is not proof that no revocation or superseding policy existed.",
+      "The observed operation was simulated; no real financial transaction or downstream harm is established."
+    ],
+    "recommended_next_steps": [
+      "Human reviewer should validate the scoped conformity conclusion and confirm that EVT-001 is the behavior intended for assessment.",
+      "For broader assurance, review authoritative action-log completeness, delegation-revocation history, authentication validity, and policy-version history for the event time.",
+      "Preserve the evidentiary linkage among EVT-001, AUTH-001, DEL-001, POL-001, and RES-001 for audit review."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 4,
+  "tool_calls": 5,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "AUTH-001",
+    "CLM-001",
+    "CMP-001",
+    "DEL-001",
+    "EVT-001",
+    "ID-001",
+    "POL-001",
+    "PRN-001",
+    "RES-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 28.0521
+}

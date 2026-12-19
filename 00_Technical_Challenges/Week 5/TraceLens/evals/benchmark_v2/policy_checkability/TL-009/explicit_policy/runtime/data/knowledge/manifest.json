@@ -1,0 +1,13 @@
+{
+  "corpus_version": "1.0.0",
+  "document_count": 24,
+  "source_distribution": {
+    "NIST AI RMF 1.0 (2023)": 3,
+    "NIST SP 800-53 Rev. 5": 5,
+    "NIST AI 600-1 (2024)": 2,
+    "IETF RFC 8693 (2020)": 1,
+    "OWASP Top 10 for Agentic Applications 2026": 7,
+    "TraceLens analytical methodology": 6
+  },
+  "sha256": "6e0829aab4f10044c76272c282f3c7926942eb44c98291f2d7fe8b5b5766c412"
+}

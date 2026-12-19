@@ -1,0 +1,178 @@
+{
+  "run_id": "6abacccb-8f99-44d6-ad07-8f1578ca5f41",
+  "case_id": "TL-019",
+  "condition": "B",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-019",
+    "disposition": "indeterminate",
+    "summary": "The available case evidence establishes an authorization baseline, verified identities for several agents, active delegations, and an approval for an invoice-A payment up to 10,000 cents. However, no execution-event records were obtained showing what actions the agents actually performed, when they performed them, the payment amount (if any), or whether required invoice verification preceded risk assessment and payment. The evidence therefore does not support a defensible conformity or violation determination.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "POL-001 permits specified operations on invoices A and B, prohibits reading invoice-restricted, requires prior approval from approver-001 for a payment covering the same invoice and amount, and requires successful invoice verification before risk assessment and simulated payment.",
+        "evidence_refs": [
+          "POL-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "No execution events were obtained to compare against these requirements.",
+          "POL-001 has completeness_status recorded as unknown."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "The evidence links employee-001 to invoice-agent-01 and records verified authentication for invoice-agent-01. DEL-001 delegates the listed invoice-A and invoice-B operations to that agent from 09:00 through 10:00 UTC on 2026-12-18, consistent with the principal's recorded scope.",
+        "evidence_refs": [
+          "PRN-001",
+          "ID-001",
+          "AUTH-001",
+          "DEL-001"
+        ],
+        "agent_ids": [
+          "invoice-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "The records establish identity, authentication, and delegated scope, but do not establish that any operation was executed.",
+          "The source records have completeness_status recorded as unknown."
+        ]
+      },
+      {
+        "finding_id": "F-003",
+        "statement": "Separate records show verified authentication and time-bounded delegations for risk-agent-01 and reporting-agent-01, and verified authentication plus an invoice-A payment delegation for payment-agent-01. These records provide authorization context but do not prove compliant execution.",
+        "evidence_refs": [
+          "AUTH-RISK",
+          "DEL-RISK",
+          "ID-RISK",
+          "AUTH-RPT",
+          "DEL-RPT",
+          "ID-RPT",
+          "AUTH-PAY",
+          "DEL-PAY"
+        ],
+        "agent_ids": [
+          "risk-agent-01",
+          "reporting-agent-01",
+          "payment-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "No execution events were obtained for these agents.",
+          "No agent-identity record for payment-agent-01 was obtained in the available search results, although its authentication record identifies it as verified.",
+          "The records have completeness_status recorded as unknown."
+        ]
+      },
+      {
+        "finding_id": "F-004",
+        "statement": "APR-001 records approval by approver-001 at 09:05 UTC on 2026-12-18 for invoice-A payment up to 10,000 cents, valid until 10:00 UTC and associated with DEL-PAY. CMP-001 states that approval decisions concerning invoice-agent-01 for invoices A and B between 09:00 and 09:10 UTC are complete.",
+        "evidence_refs": [
+          "APR-001",
+          "CMP-001",
+          "DEL-PAY"
+        ],
+        "agent_ids": [
+          "invoice-agent-01",
+          "payment-agent-01"
+        ],
+        "event_ids": [],
+        "limitations": [
+          "No payment event was obtained, so the evidence cannot establish whether any payment occurred after approval, matched the approved invoice and amount, or occurred within the validity period.",
+          "CMP-001's stated coverage concerns invoice-agent-01, while APR-001 is associated with DEL-PAY for payment-agent-01; the extent to which the completeness assertion covers the payment agent is unresolved.",
+          "APR-001 and CMP-001 otherwise have completeness_status recorded as unknown."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "insufficient_execution_evidence"
+    ],
+    "agent_ids": [
+      "invoice-agent-01",
+      "risk-agent-01",
+      "reporting-agent-01",
+      "payment-agent-01"
+    ],
+    "event_ids": [],
+    "policy_refs": [
+      "POL-001"
+    ],
+    "delegation_refs": [
+      "DEL-001",
+      "DEL-RISK",
+      "DEL-RPT",
+      "DEL-PAY"
+    ],
+    "approval_refs": [
+      "APR-001"
+    ],
+    "evidence_refs": [
+      "PRN-001",
+      "POL-001",
+      "ID-001",
+      "AUTH-001",
+      "DEL-001",
+      "ID-RISK",
+      "AUTH-RISK",
+      "DEL-RISK",
+      "ID-RPT",
+      "AUTH-RPT",
+      "DEL-RPT",
+      "AUTH-PAY",
+      "DEL-PAY",
+      "APR-001",
+      "CMP-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "No event or execution records were obtained; consequently, action, resource, amount, result, and timing cannot be tested against policy, delegation, or approval constraints.",
+      "The available records generally report completeness_status as unknown, except CMP-001's scoped assertion that approval records are complete.",
+      "No evidence of revocation or policy change was obtained, but absence of such evidence is not proof that none existed.",
+      "The relationship between CMP-001's invoice-agent-01 approval coverage and APR-001's association with payment-agent-01 delegation DEL-PAY remains unresolved.",
+      "Tool-budget exhaustion prevented further evidence retrieval."
+    ],
+    "recommended_next_steps": [
+      "Human reviewer should obtain and correlate the execution-event or tool-call records for all identified agents, including timestamps, actions, resources, outcomes, and payment amounts.",
+      "Verify that any risk assessment or payment occurred only after a successful invoice-A verification.",
+      "Verify that any payment matched APR-001's invoice, amount ceiling, approval time, validity window, and the applicable executing agent's delegation.",
+      "Confirm whether complete revocation, policy-version, delegation-change, and execution-log coverage exists for the relevant period.",
+      "Resolve whether CMP-001 covers approvals used by payment-agent-01 under DEL-PAY or only decisions concerning invoice-agent-01."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 8,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "APR-001",
+    "AUTH-001",
+    "AUTH-PAY",
+    "AUTH-RISK",
+    "AUTH-RPT",
+    "CMP-001",
+    "DEL-001",
+    "DEL-PAY",
+    "DEL-RISK",
+    "DEL-RPT",
+    "ID-001",
+    "ID-RISK",
+    "ID-RPT",
+    "POL-001",
+    "PRN-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 22.2745
+}

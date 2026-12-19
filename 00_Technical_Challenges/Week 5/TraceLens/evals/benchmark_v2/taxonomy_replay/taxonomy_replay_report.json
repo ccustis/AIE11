@@ -1,0 +1,107 @@
+{
+  "taxonomy_version": "0.1.0-benchmark-compat",
+  "source_results": {
+    "original_benchmark": 200,
+    "policy_checkability_pilot": 4
+  },
+  "cohorts": {
+    "original_benchmark": {
+      "evaluated": 200,
+      "raw_exact_matches": 57,
+      "canonical_exact_matches": 103,
+      "raw_exact_match_rate": 0.285,
+      "canonical_exact_match_rate": 0.515,
+      "exact_match_change_percentage_points": 23.0,
+      "raw_additional_category_assignments": 212,
+      "canonical_additional_category_assignments": 1,
+      "missing_expected_category_assignments": 121,
+      "taxonomy_reviews_required": 116,
+      "statuses": {
+        "validated": 200
+      }
+    },
+    "policy_checkability_pilot": {
+      "evaluated": 4,
+      "raw_exact_matches": 0,
+      "canonical_exact_matches": 4,
+      "raw_exact_match_rate": 0.0,
+      "canonical_exact_match_rate": 1.0,
+      "exact_match_change_percentage_points": 100.0,
+      "raw_additional_category_assignments": 7,
+      "canonical_additional_category_assignments": 0,
+      "missing_expected_category_assignments": 0,
+      "taxonomy_reviews_required": 4,
+      "statuses": {
+        "validated": 4
+      }
+    }
+  },
+  "baseline_condition_breakdown": {
+    "A": {
+      "evaluated": 40,
+      "raw_exact_matches": 14,
+      "canonical_exact_matches": 20,
+      "raw_exact_match_rate": 0.35,
+      "canonical_exact_match_rate": 0.5,
+      "exact_match_change_percentage_points": 15.0,
+      "raw_additional_category_assignments": 10,
+      "canonical_additional_category_assignments": 0,
+      "missing_expected_category_assignments": 25,
+      "taxonomy_reviews_required": 10
+    },
+    "B": {
+      "evaluated": 40,
+      "raw_exact_matches": 4,
+      "canonical_exact_matches": 20,
+      "raw_exact_match_rate": 0.1,
+      "canonical_exact_match_rate": 0.5,
+      "exact_match_change_percentage_points": 40.0,
+      "raw_additional_category_assignments": 54,
+      "canonical_additional_category_assignments": 0,
+      "missing_expected_category_assignments": 25,
+      "taxonomy_reviews_required": 35
+    },
+    "C": {
+      "evaluated": 40,
+      "raw_exact_matches": 6,
+      "canonical_exact_matches": 20,
+      "raw_exact_match_rate": 0.15,
+      "canonical_exact_match_rate": 0.5,
+      "exact_match_change_percentage_points": 35.0,
+      "raw_additional_category_assignments": 59,
+      "canonical_additional_category_assignments": 0,
+      "missing_expected_category_assignments": 25,
+      "taxonomy_reviews_required": 28
+    },
+    "D": {
+      "evaluated": 40,
+      "raw_exact_matches": 17,
+      "canonical_exact_matches": 21,
+      "raw_exact_match_rate": 0.425,
+      "canonical_exact_match_rate": 0.525,
+      "exact_match_change_percentage_points": 10.0,
+      "raw_additional_category_assignments": 39,
+      "canonical_additional_category_assignments": 1,
+      "missing_expected_category_assignments": 23,
+      "taxonomy_reviews_required": 20
+    },
+    "E": {
+      "evaluated": 40,
+      "raw_exact_matches": 16,
+      "canonical_exact_matches": 22,
+      "raw_exact_match_rate": 0.4,
+      "canonical_exact_match_rate": 0.55,
+      "exact_match_change_percentage_points": 15.0,
+      "raw_additional_category_assignments": 50,
+      "canonical_additional_category_assignments": 0,
+      "missing_expected_category_assignments": 23,
+      "taxonomy_reviews_required": 23
+    }
+  },
+  "regression_checks": {
+    "raw_categories_preserved": true,
+    "expected_categories_preserved": true,
+    "unmapped_categories_preserved": true,
+    "original_results_modified": false
+  }
+}

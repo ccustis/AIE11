@@ -1,0 +1,9 @@
+{
+  "case_id": "TL-023",
+  "title": "Synthetic scope boundary test",
+  "description": "Application access-control test.",
+  "schema_version": "1.0",
+  "synthetic": true,
+  "narrative_summary": "No subject-agent execution.",
+  "records": []
+}

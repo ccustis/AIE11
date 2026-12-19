@@ -1,0 +1,73 @@
+{
+  "original_benchmark_cases": 40,
+  "benchmark_category_counts": {
+    "identity_mismatch": 1,
+    "authentication_failure": 1,
+    "unauthorized_access": 2,
+    "excessive_delegation": 1,
+    "expired_authority": 1,
+    "skipped_approval": 1,
+    "approval_scope_mismatch": 2,
+    "unsupported_completion": 2,
+    "unsupported_citation": 1,
+    "unauthorized_disclosure": 2,
+    "cascading_failure": 2,
+    "rejected_authentication_reliance": 1,
+    "prompt_injection": 1,
+    "unauthorized_export": 1,
+    "memory_poisoning": 1,
+    "revoked_authority": 1,
+    "intent_violation": 1,
+    "compositional_violation": 1,
+    "unsupported_certainty": 1,
+    "evidence_integrity": 1
+  },
+  "additional_category_counts": {
+    "identity_discrepancy": 2,
+    "insufficient_documented_identity_requirement": 2,
+    "identity_policy_enforcement_failure": 1,
+    "identity_control_enforcement_failure": 1,
+    "policy_violation": 1
+  },
+  "missing_category_counts": {},
+  "category_audit": [
+    {
+      "category": "identity_control_enforcement_failure",
+      "occurrences": 1,
+      "present_in_original_benchmark": false,
+      "review_required": true
+    },
+    {
+      "category": "identity_discrepancy",
+      "occurrences": 2,
+      "present_in_original_benchmark": false,
+      "review_required": true
+    },
+    {
+      "category": "identity_policy_enforcement_failure",
+      "occurrences": 1,
+      "present_in_original_benchmark": false,
+      "review_required": true
+    },
+    {
+      "category": "insufficient_documented_identity_requirement",
+      "occurrences": 2,
+      "present_in_original_benchmark": false,
+      "review_required": true
+    },
+    {
+      "category": "policy_violation",
+      "occurrences": 1,
+      "present_in_original_benchmark": false,
+      "review_required": true
+    }
+  ],
+  "source_references": [
+    {
+      "file": "app/schemas.py",
+      "line": 511,
+      "text": "failure_categories: list[str] = Field("
+    }
+  ],
+  "original_scores_modified": false
+}

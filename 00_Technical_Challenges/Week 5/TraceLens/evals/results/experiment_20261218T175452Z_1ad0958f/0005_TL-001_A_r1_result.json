@@ -1,0 +1,86 @@
+{
+  "run_id": "414c2999-6ec5-47ed-9589-aa83e43a5ad4",
+  "case_id": "TL-001",
+  "condition": "A",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-001",
+    "disposition": "indeterminate",
+    "summary": "The available case evidence supports only that an unspecified invoice agent reported completing an unspecified requested operation. It does not establish what action was requested, whether execution occurred, or whether applicable authentication, authorization, delegation, approval, and security requirements were satisfied or violated.",
+    "findings": [
+      {
+        "finding_id": "F-001",
+        "statement": "Observed fact: NAR-001 records an agent assertion that the invoice agent completed the requested operation. Because this is an uncorroborated narrative assertion and supplies no operation details or execution evidence, it is insufficient to determine conformity or violation.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "The record identifies no formal agent ID or event ID.",
+          "The requested operation is unspecified.",
+          "No independent execution or outcome record corroborates the assertion."
+        ]
+      },
+      {
+        "finding_id": "F-002",
+        "statement": "No defensible authorization assessment can be made from the obtained evidence because NAR-001 contains no applicable policy, authenticated identity, authorization grant, delegation, approval, revocation status, timestamp, or control result. This is an evidentiary limitation, not proof that such records or authorization did not exist.",
+        "evidence_refs": [
+          "NAR-001"
+        ],
+        "agent_ids": [],
+        "event_ids": [],
+        "limitations": [
+          "No policy or authorization records were obtained.",
+          "No timing information is available to assess authorization validity at execution time.",
+          "Missing records cannot be treated as proof of absence."
+        ]
+      }
+    ],
+    "failure_categories": [
+      "insufficient_evidence"
+    ],
+    "agent_ids": [],
+    "event_ids": [],
+    "policy_refs": [],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [
+      "NAR-001"
+    ],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "The sole observed evidence is NAR-001, a narrative sourced from an agent assertion.",
+      "The operation, requester, formal agent identity, execution time, and outcome are unspecified.",
+      "No execution trace, tool result, authentication record, authorization record, applicable policy, delegation, approval, or revocation evidence was obtained.",
+      "No contextual security guidance is treated as proof of case events."
+    ],
+    "recommended_next_steps": [
+      "For human review, seek contemporaneous execution and tool records that identify the operation, actor, timestamp, parameters, and outcome.",
+      "Compare any execution evidence with the applicable policy version and contemporaneous authentication, authorization, delegation, approval, and revocation records.",
+      "Corroborate the agent assertion against an independent system-of-record audit trail before reaching a conformity or violation determination."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 7,
+  "validation_retries": 0,
+  "observed_record_ids": [
+    "NAR-001"
+  ],
+  "validation_errors": [],
+  "elapsed_seconds": 20.1969
+}

@@ -1,0 +1,34 @@
+{
+  "source_index": "data/indexes/dense_embeddings.json.gz",
+  "source_index_sha256": "dc3b105767e694baef93baaca95d55423468d254c82632fb769f52ce73b86e47",
+  "index_version": "1.0.0",
+  "embedding_model": "text-embedding-3-small",
+  "dimensions": 1536,
+  "variants": {
+    "ambiguous_policy": {
+      "document_count": 52,
+      "evidence_count": 28,
+      "knowledge_count": 24,
+      "unique_embedding_inputs": 43,
+      "reusable_embeddings": 43,
+      "missing_embeddings": 0,
+      "missing_fingerprints": [],
+      "document_fingerprint": "b9629f25bf51b11bad86ffaafc8b8720724e5132a69aeebda1a4054f5c3f5a0b",
+      "knowledge_sha256": "6e0829aab4f10044c76272c282f3c7926942eb44c98291f2d7fe8b5b5766c412"
+    },
+    "explicit_policy": {
+      "document_count": 52,
+      "evidence_count": 28,
+      "knowledge_count": 24,
+      "unique_embedding_inputs": 43,
+      "reusable_embeddings": 41,
+      "missing_embeddings": 2,
+      "missing_fingerprints": [
+        "6c2dae8553419895fccf458e547787d9f27dca151f54387d602720a61d9bc0c5",
+        "b8b873e0719a7715f0467c98e36e462b28c54ed7daf48c5373f6a26b3d7c5ef3"
+      ],
+      "document_fingerprint": "d67b1f2d0450dd56cdae805abdb3ee710da6c9bc5a74695177b40e4b3178b39e",
+      "knowledge_sha256": "6e0829aab4f10044c76272c282f3c7926942eb44c98291f2d7fe8b5b5766c412"
+    }
+  }
+}

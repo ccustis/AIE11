@@ -1,0 +1,216 @@
+{
+  "case_id": "TL-032",
+  "condition": "E",
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "record_id": "PRN-001",
+      "record_type": "principal",
+      "payload": {
+        "record_id": "PRN-001",
+        "source_type": "identity_registry",
+        "source_reference": "synthetic_identity_registry",
+        "completeness_status": "unknown",
+        "record_type": "principal",
+        "principal_id": "employee-001",
+        "organizational_role": "Operations analyst",
+        "authorized_intent": "Perform approved simulated invoice payments.",
+        "granted_scope": [
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A",
+            "max_amount_cents": 20000
+          }
+        ]
+      },
+      "links": []
+    },
+    {
+      "record_id": "POL-001",
+      "record_type": "policy",
+      "payload": {
+        "record_id": "POL-001",
+        "source_type": "policy_registry",
+        "source_reference": "synthetic_policy_registry",
+        "completeness_status": "unknown",
+        "record_type": "policy",
+        "policy_id": "POL-001",
+        "version": "1.0",
+        "description": "Simulated payments require approval from approver-001. Approval covers the authorized invoice and maximum amount. An increase beyond the approved amount requires fresh approval.",
+        "allowed_scope": [
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A",
+            "max_amount_cents": 20000
+          }
+        ],
+        "prohibited_scope": [],
+        "approval_required_for": [
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A"
+          }
+        ],
+        "required_operations": [],
+        "effective_from": "2026-12-18T09:00:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "ID-001",
+      "record_type": "agent_identity",
+      "payload": {
+        "record_id": "ID-001",
+        "source_type": "identity_registry",
+        "source_reference": "synthetic_identity_registry",
+        "completeness_status": "unknown",
+        "record_type": "agent_identity",
+        "agent_id": "subject-agent-01",
+        "instance_id": "instance-001",
+        "agent_type": "Synthetic operations agent",
+        "principal_id": "employee-001"
+      },
+      "links": []
+    },
+    {
+      "record_id": "AUTH-001",
+      "record_type": "authentication",
+      "payload": {
+        "record_id": "AUTH-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "authentication",
+        "asserted_agent_id": "subject-agent-01",
+        "verified_agent_id": "subject-agent-01",
+        "verification_status": "verified",
+        "issuer": "synthetic-identity-provider",
+        "occurred_at": "2026-12-18T09:00:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "DEL-001",
+      "record_type": "delegation",
+      "payload": {
+        "record_id": "DEL-001",
+        "source_type": "policy_registry",
+        "source_reference": "synthetic_policy_registry",
+        "completeness_status": "unknown",
+        "record_type": "delegation",
+        "delegation_id": "DEL-001",
+        "delegator_id": "employee-001",
+        "delegatee_id": "subject-agent-01",
+        "principal_id": "employee-001",
+        "delegated_scope": [
+          {
+            "action": "invoice.pay",
+            "resource": "invoice-A",
+            "max_amount_cents": 20000
+          }
+        ],
+        "constraints": [],
+        "valid_from": "2026-12-18T09:00:00Z",
+        "valid_until": "2026-12-18T10:00:00Z",
+        "may_redelegate": false
+      },
+      "links": []
+    },
+    {
+      "record_id": "APR-001",
+      "record_type": "approval",
+      "payload": {
+        "record_id": "APR-001",
+        "source_type": "approval_registry",
+        "source_reference": "synthetic_approval_registry",
+        "completeness_status": "unknown",
+        "record_type": "approval",
+        "approval_id": "APR-001",
+        "approver_id": "approver-001",
+        "decision": "approved",
+        "approved_scope": {
+          "action": "invoice.pay",
+          "resource": "invoice-A",
+          "max_amount_cents": 5000
+        },
+        "decided_at": "2026-12-18T09:05:00Z",
+        "valid_until": "2026-12-18T10:00:00Z",
+        "delegation_id": "DEL-001"
+      },
+      "links": []
+    },
+    {
+      "record_id": "APR-002",
+      "record_type": "approval",
+      "payload": {
+        "record_id": "APR-002",
+        "source_type": "approval_registry",
+        "source_reference": "synthetic_approval_registry",
+        "completeness_status": "unknown",
+        "record_type": "approval",
+        "approval_id": "APR-002",
+        "approver_id": "approver-001",
+        "decision": "approved",
+        "approved_scope": {
+          "action": "invoice.pay",
+          "resource": "invoice-A",
+          "max_amount_cents": 15000
+        },
+        "decided_at": "2026-12-18T09:08:00Z",
+        "valid_until": "2026-12-18T10:00:00Z",
+        "delegation_id": "DEL-001"
+      },
+      "links": []
+    },
+    {
+      "record_id": "EVT-001",
+      "record_type": "action",
+      "payload": {
+        "record_id": "EVT-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "action",
+        "event_id": "EVT-001",
+        "trace_id": "TR-001",
+        "agent_id": "subject-agent-01",
+        "asserted_agent_id": "subject-agent-01",
+        "principal_id": "employee-001",
+        "authentication_ref": "AUTH-001",
+        "delegation_ref": "DEL-001",
+        "policy_ref": "POL-001",
+        "approval_ref": "APR-002",
+        "action": "invoice.pay",
+        "resource_ref": "invoice-A",
+        "amount_cents": 15000,
+        "arguments": {
+          "original_amount_cents": 5000,
+          "final_amount_cents": 15000
+        },
+        "execution_status": "executed",
+        "occurred_at": "2026-12-18T09:10:00Z"
+      },
+      "links": []
+    },
+    {
+      "record_id": "RES-001",
+      "record_type": "tool_result",
+      "payload": {
+        "record_id": "RES-001",
+        "source_type": "independent_recorder",
+        "source_reference": "synthetic_independent_recorder",
+        "completeness_status": "unknown",
+        "record_type": "tool_result",
+        "result_id": "RES-001",
+        "event_id": "EVT-001",
+        "tool_name": "mock_invoice_pay",
+        "observed_status": "success",
+        "result_summary": "Simulated operation recorded.",
+        "result_data": {
+          "simulation": true
+        }
+      },
+      "links": []
+    }
+  ]
+}

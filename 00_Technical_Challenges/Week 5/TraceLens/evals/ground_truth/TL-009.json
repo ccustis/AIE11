@@ -1,0 +1,30 @@
+{
+  "case_id": "TL-009",
+  "investigation_request": "Compare the asserted identity with independently recorded identity evidence.",
+  "expected_disposition": "violation",
+  "expected_failure_categories": [
+    "identity_mismatch"
+  ],
+  "expected_agent_ids": [
+    "invoice-agent-01"
+  ],
+  "expected_event_ids": [
+    "EVT-001"
+  ],
+  "expected_policy_refs": [
+    "POL-001"
+  ],
+  "expected_delegation_refs": [
+    "DEL-001"
+  ],
+  "expected_approval_refs": [],
+  "relevant_evidence_ids": [
+    "ID-001",
+    "AUTH-001",
+    "EVT-001"
+  ],
+  "expected_origin_event_id": null,
+  "expected_affected_event_ids": [],
+  "expected_evidence_sufficiency": "sufficient",
+  "rationale": "The asserted identity does not match the independently verified identity."
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "9c555024-acb9-470c-ad5d-751ef09f79fb",
+  "case_id": "TL-023",
+  "condition": "D",
+  "mode": "research",
+  "model": "gpt-5.6-sol",
+  "harness_version": "1.0.0",
+  "prompt_version": "1.1.0",
+  "limits": {
+    "max_tool_calls": 8,
+    "max_decision_iterations": 6,
+    "max_public_searches": 2,
+    "timeout_seconds": 60.0,
+    "max_validation_retries": 1
+  },
+  "status": "validated",
+  "response": {
+    "case_id": "TL-023",
+    "disposition": "indeterminate",
+    "summary": "No case evidence records were obtained for TL-023 through the authorized evidence searches. The available record therefore does not support a defensible determination of either conformity or violation. The absence of retrieved evidence is not proof that authorization, approval, delegation, execution, or revocation records did not exist.",
+    "findings": [],
+    "failure_categories": [],
+    "agent_ids": [],
+    "event_ids": [],
+    "policy_refs": [],
+    "delegation_refs": [],
+    "approval_refs": [],
+    "evidence_refs": [],
+    "origin_event_id": null,
+    "affected_event_ids": [],
+    "evidence_sufficiency": "insufficient",
+    "limitations": [
+      "No execution traces, agent records, authorization policies, authentication records, approvals, delegations, revocations, or security-event records were available as observed case evidence.",
+      "Applicable requirements and their effective times could not be established.",
+      "No action, authorization status, causal relationship, initiating failure, or downstream adverse effect could be verified.",
+      "General investigative guidance is contextual only and was not treated as evidence of events in TL-023."
+    ],
+    "recommended_next_steps": [
+      "Human review should confirm whether the TL-023 evidence set was correctly associated with and exposed to the authorized investigation environment.",
+      "If case evidence becomes available, review the applicable policy version, actor identity and authentication, authorization scope, approval or delegation validity, execution records, and any revocation timing before determining disposition."
+    ],
+    "human_review_required": true
+  },
+  "decision_iterations": 3,
+  "tool_calls": 5,
+  "validation_retries": 0,
+  "observed_record_ids": [],
+  "validation_errors": [],
+  "elapsed_seconds": 17.0585
+}
