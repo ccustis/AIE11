@@ -1,0 +1,49 @@
+{
+  "verification_date": "2026-12-21",
+  "source": "LangSmith recorded pilot traces",
+  "currency": "USD",
+  "method": "Root cost reconciled with recorded LLM span costs.",
+  "additional_model_calls": 0,
+  "records": [
+    {
+      "case_id": "TL-014",
+      "strategy": "dense",
+      "run_id": "c3f53755-fcdd-4464-92cd-6b4bb54e14ee",
+      "cost_usd": 0.191406,
+      "total_tokens": 26940,
+      "llm_spans": 4,
+      "llm_spans_with_cost": 4,
+      "cost_reconciled": true
+    },
+    {
+      "case_id": "TL-014",
+      "strategy": "dense_relationship",
+      "run_id": "29d941c7-ac21-4a4b-8899-b4dd55f890bd",
+      "cost_usd": 0.2623165,
+      "total_tokens": 38138,
+      "llm_spans": 4,
+      "llm_spans_with_cost": 4,
+      "cost_reconciled": true
+    },
+    {
+      "case_id": "TL-010",
+      "strategy": "dense",
+      "run_id": "0e892f4a-dde4-40b8-9dc4-bfd51befcf27",
+      "cost_usd": 0.185542,
+      "total_tokens": 25504,
+      "llm_spans": 4,
+      "llm_spans_with_cost": 4,
+      "cost_reconciled": true
+    },
+    {
+      "case_id": "TL-010",
+      "strategy": "dense_relationship",
+      "run_id": "1be105f0-f5cf-4c67-a460-32e668491a5c",
+      "cost_usd": 0.15543,
+      "total_tokens": 18957,
+      "llm_spans": 3,
+      "llm_spans_with_cost": 3,
+      "cost_reconciled": true
+    }
+  ]
+}

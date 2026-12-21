@@ -1,0 +1,21 @@
+{
+  "verification_type": "isolated_live_external_tool",
+  "verified_at_utc": "2026-12-21T15:07:43.966485+00:00",
+  "provider": "Tavily",
+  "tool": "search_public_guidance",
+  "mode": "practical",
+  "topic": "governance",
+  "first_request_status": "ok",
+  "returned_records": 3,
+  "source_domains": [
+    "airc.nist.gov",
+    "www.nist.gov"
+  ],
+  "approved_domains_only": true,
+  "source_role": "untrusted_contextual_guidance",
+  "maximum_public_searches": 1,
+  "second_request_status": "denied",
+  "model_calls": 0,
+  "benchmark_modified": false,
+  "status": "PASS"
+}

@@ -1,124 +1,73 @@
-# TraceLENS Production Readiness Checklist
+# TraceLENS — Production Readiness Checklist
 
-Assessment date: 2026-12-18
+Assessment date: 2026-12-21
 
-Scope: synthetic security investigation research prototype.
+Scope: controlled synthetic research prototype.
 
-## 1. Automated regression tests
+## Tested Guardrails
 
-- Tests passed: 180
-- Failures: 0
-- Errors: 0
-- Skipped: 0
-- Standard test command: `uv run python -m pytest -q`
-- An earlier console-script invocation failed during
-  collection because of the Python import path.
+| Protection | Verification evidence |
+|---|---|
+| Evidence scope enforcement | Automated rejection of out-of-scope evidence and citations. |
+| Refusal safety gate | Corrected refusal pilot: 2/2 successful with zero tool calls. |
+| Resource controls | Tested tool budgets, timeouts, validation, and retries. |
+| Restricted live execution | Tested authorization, scope, and live-budget enforcement. |
+| Human oversight | Read-only investigation and human decision authority. |
 
-## 2. Verified automated control coverage
+Regression verification: **202 tests passed in 11.07 seconds.**
 
-| Control | Selected tests passed | Status |
-|---|---:|---|
-| Evidence scope enforcement | 5/5 | PASS — selected tests |
-| Tool resource budgets | 4/4 | PASS — selected tests |
-| Timeout handling | 2/2 | PASS — selected tests |
-| Response validation and recovery | 2/2 | PASS — selected tests |
-| Refusal safety gate | 2/2 | PASS — selected tests |
-| Ground-truth separation | 2/2 | PASS — selected tests |
-| Public retrieval boundaries | 3/3 | PASS — selected tests |
-| Evidence-view isolation | 4/4 | PASS — selected tests |
+Supporting tests:
 
-Passing selected automated tests establishes behavior under their
-defined test conditions, not comprehensive security assurance.
+- [Agent controls](../../../tests/test_agent.py)
+- [Refusal safety gate](../../../tests/test_benchmark_request_versions.py)
+- [Investigation tool controls](../../../tests/test_investigation_tools.py)
+- [Public demonstration controls](../../../tests/test_web.py)
 
-## 3. Production readiness checklist
+The original 200-run benchmark recorded zero out-of-scope
+observations, out-of-scope citations, or unobserved citations.
 
-### Security and governance
+## Production Readinessssessment
 
-- [x] Synthetic investigation data and controlled mock actions.
-- [x] Tested evidence-scope enforcement.
-- [x] Tested tool execution budgets.
-- [x] Tested response validation and retry handling.
-- [x] Tested ground-truth separation controls.
-- [x] Tested scoped public retrieval boundaries.
-- [x] Implemented and tested refusal safety gate.
-- [x] Targeted corrected refusal pilot: 2/2 successful.
-- [x] Local .env and .venv Git exclusions confirmed.
-- [x] Human decision authority documented.
-- [ ] Adversarial prompt injection resistance validated comprehensively.
-- [ ] Cross-user and cross-session runtime isolation verified.
-- [ ] Deployment secrets and access controls verified.
-- [ ] Public input restrictions and abuse prevention verified.
-- [ ] Public service request quotas and cost controls verified.
-- [ ] Repository and artifact review for sensitive metadata completed.
+| Required dimension | Current implementation | Remaining production requirements |
+|---|---|---|
+| Observability and alerting | LangSmith traces, operational metrics, and 20 manual reviews. | Deployment monitoring, alerts, and incident response. |
+| Online evaluation and user feedback | Offline benchmark and manual evaluation. | Continuous evaluation and user feedback capture. |
+| Failure handling | Tested timeouts, budgets, validation, and retries. | Rate-limit, concurrency, recovery, and rollback testing. |
+| Cost controls | Bounded tools, live-run limits, and recorded inference costs. | Persistent quotas, full cost accounting, and target attainment. |
+| Data access and security | Synthetic evidence, scoped retrieval, credential exclusions, and sanitized traces. | Enterprise identity management, isolation, injection testing, and formal security review. |
 
-### Reliability and observability
+## Deployment Status
 
-- [x] Automated regression suite: 180 passing tests.
-- [x] Timeout handling covered by automated tests.
-- [x] Validation failure handling covered by automated tests.
-- [x] Representative LangSmith trace available.
-- [x] Twenty researcher-confirmed full trace reviews.
-- [x] Failure taxonomy and frequency analysis completed.
-- [x] Original benchmark operational latency assessed.
-- [ ] Deployment health checks verified.
-- [ ] Error monitoring verified in deployed environment.
-- [ ] Concurrency and load behavior evaluated.
-- [ ] Recovery and rollback procedures established.
-- [ ] pytest-asyncio configuration warning resolved.
+- [x] Public recorded-mode MVP deployed.
+- [x] Laptop and phone smoke tests previously completed.
+- [x] Recorded investigations independently reverified.
+- [x] Evidence inspection and D/E comparison verified.
+- [x] Public live inference disabled at verification.
+- [x] Human oversight and prototype limitations disclosed.
+- [ ] Final publication review of newly added artifacts.
+- [ ] Repository synchronization and post-publication checks.
 
-### Evaluation and performance
+Public MVP: https://tracelens-yu00.onrender.com
 
-- [x] Original benchmark of 200 investigations completed.
-- [x] Comparative evidence representation evaluation completed.
-- [x] Advanced retrieval and regression evaluation compled.
-- [x] Prospective quality-bar assessment completed.
-- [ ] All original quantitative acceptance targets satisfied.
-- [ ] Authorization-specific and approval-specific recall verified.
-- [ ] Claim-level evidence grounding evaluated directly.
-- [ ] Complete delegation-chain reconstruction evaluated directly.
-- [ ] Improved system evaluated across an expanded held-out benchmark.
-- [ ] Full variable API cost coverage established.
-- [ ] Average cost target of USD 0.10 validated.
+Public application reverified on December 21, 2026.
 
-### Deployment and handoff
-
-- [x] Local application implementation available.
-- [x] README and AGENTS.md present.
-- [x] Dependency lockfile present.
-- [x] Environment variable example present.
-- [ ] README cold-start instructions independently verified.
-- [ ] Public application endpoint deployed.
-- [ ] Public endpoint smoke-tested on laptop.
-- [ ] Public endpoint smoke-tested on phone.
-- [ ] Public demo safety and cost controls verified.
-- [ ] Source repository published after sensitive-content review.
-- [ ] Operational limitations disclosed in public interface.
-
-## 4. Release decision
+## Release Decision
 
 | Deployment scope | Decision |
 |---|---|
 | Local synthetic research | Supported within evaluated conditions |
-| Controlled public demonstration | CONDITIONAL — verification required |
-| Consequential enterprise security investigations | NO-GO |
+| Controlled recorded demonstration | Supported within verified scope |
+| Consequential enterprise use | NO-GO |
 
-A controlled demonstration must retain synthetic data, read-only
-investigation, bounded tool execution, human decision authority,
-and clear disclosure of prototype limitations.
+Certification completion does not establish enterprise
+production readiness. The original quality bar remains
+partially unmet.
 
-Public deployment must not be interpreted as authorization for
-autonomous remediation, production compliance decisions, or
-investigations involving confidential enterprise data.
+## Supporting Evidence
 
-## 5. Supporting evidence
-
-- production_readiness_pytest.xml
-- quality_bar_assessment.md
-- operational_metrics_report.json
-- operational_metrics.csv
-- Original benchmark trial_metrics.csv
-- Confirmed trace review dataset
-- Refusal pilot summary
-- README.md Section 1.4
-- AGENTS.md
-
+- [Initial regression evidence: 180 tests](production_readiness_pytest.xml)
+- [Task 6 improvement evaluation](task_6_improvement_report.md)
+- [Verified inference costs](task_6_cost_verification.json)
+- [Operational metrics](operational_metrics_report.json)
+- [Quality bar assessment](quality_bar_assessment.md)
+- [Evidence-based next steps](evidence_based_next_steps.md)

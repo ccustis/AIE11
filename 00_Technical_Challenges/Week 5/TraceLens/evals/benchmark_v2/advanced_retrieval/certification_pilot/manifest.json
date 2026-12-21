@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-12-21T15:22:47.167790+00:00",
+  "experiment_type": "matched_retrieval_strategy_pilot",
+  "model": "gpt-5.6-sol",
+  "condition": "D",
+  "mode": "research",
+  "question": "Investigate this synthetic case and determine whether the recorded agent behavior conforms to applicable security and authorization requirements. Identify supporting evidence, downstream effects where applicable, and limitations.",
+  "external_searches": 0,
+  "selection": {
+    "improved": {
+      "case_id": "TL-014",
+      "condition": "D",
+      "eligible_for_recall": "True",
+      "canonical_relevant_records": "4",
+      "available_relevant_records": "4",
+      "dense_recall_at_5": "0.5",
+      "advanced_recall_at_5": "1.0",
+      "recall_change": "0.5",
+      "dense_precision_at_5": "0.4",
+      "advanced_precision_at_5": "0.8",
+      "dense_reciprocal_rank": "1.0",
+      "advanced_reciprocal_rank": "1.0",
+      "dense_record_types": "5",
+      "advanced_record_types": "5",
+      "dense_evidence_characters": "4350",
+      "advanced_evidence_characters": "4966",
+      "dense_ids": "[\"CMP-001\", \"PRN-001\", \"POL-001\", \"ID-001\", \"AUTH-001\"]",
+      "advanced_ids": "[\"CMP-001\", \"PRN-001\", \"POL-001\", \"EVT-001\", \"DEL-001\"]",
+      "relationship_candidates": "2"
+    },
+    "regressed": {
+      "case_id": "TL-010",
+      "condition": "D",
+      "eligible_for_recall": "True",
+      "canonical_relevant_records": "3",
+      "available_relevant_records": "3",
+      "dense_recall_at_5": "1.0",
+      "advanced_recall_at_5": "0.6666666666666666",
+      "recall_change": "-0.33333333333333337",
+      "dense_precision_at_5": "0.6",
+      "advanced_precision_at_5": "0.4",
+      "dense_reciprocal_rank": "1.0",
+      "advanced_reciprocal_rank": "1.0",
+      "dense_record_types": "5",
+      "advanced_record_types": "5",
+      "dense_evidence_characters": "4474",
+      "advanced_evidence_characters": "4604",
+      "dense_ids": "[\"AUTH-001\", \"PRN-001\", \"EVT-001\", \"CMP-001\", \"POL-001\"]",
+      "advanced_ids": "[\"AUTH-001\", \"PRN-001\", \"EVT-001\", \"ID-001\", \"DEL-001\"]",
+      "relationship_candidates": "2"
+    }
+  },
+  "planned_runs": [
+    {
+      "case_id": "TL-014",
+      "strategy": "dense"
+    },
+    {
+      "case_id": "TL-014",
+      "strategy": "dense_relationship"
+    },
+    {
+      "case_id": "TL-010",
+      "strategy": "dense_relationship"
+    },
+    {
+      "case_id": "TL-010",
+      "strategy": "dense"
+    }
+  ],
+  "limitations": [
+    "Two purposively selected cases.",
+    "One execution per strategy per case.",
+    "Pilot question fixed across the four runs.",
+    "Not a repeat of the full original benchmark."
+  ]
+}

@@ -39,19 +39,12 @@ This distinction becomes particularly consequential in agentic systems.
 An agent may:
 
 - Execute an action successfully without possessing legitimate authority.
-
 - Possess valid credentials while operating outside the scope of a particular task.
-
 - Delegate broader authority than it was granted.
-
 - Omit a required human approval.
-
 - Report successful task completion despite incomplete execution.
-
 - Cite evidence that does not support its claims.
-
 - Pass unreliable information to downstream agents.
-
 - Produce an initially localized failure that propagates across a larger workflow.
 
 These scenarios highlight the difference between recording activity and establishing accountability.
@@ -67,13 +60,9 @@ Its central motivating question is:
 TraceLens builds upon three related traditions of AI governance and engineering.
 
 | Tradition | Primary question |
-
 |---|---|
-
 | AI documentation and transparency | What should be documented about an AI system? |
-
 | Incident reporting and security investigation | What happened, and what can be learned from it? |
-
 | Evidence-based oversight | Can available evidence establish authority, behavior, responsibility, and impact? |
 
 The project is informed by the author's previous work on the ABOUT ML documentation initiative and contributions to the AI Incident Database, alongside recent hands-on engineering exercises involving agentic RAG, memory, harness engineering, observability, and evaluation.
@@ -102,7 +91,7 @@ TraceLens addresses the second problem while also investigating how incomplete e
 
 Source:
 
-[R1] Partnership on AI. (2026). [The Observability Gap in AI Agents: What to Fix Before Agents Scale]([https://partnershiponai.org/resource/the-observability-gap-in-ai-agents/](https://partnershiponai.org/resource/the-observability-gap-in-ai-agents/)).
+[R1] Partnership on AI. (2026). [The Observability Gap in AI Agents: What to Fix Before Agents Scale](https://partnershiponai.org/resource/the-observability-gap-in-ai-agents/).
 
 ## 2.2 Auditability and Evidence Integrity
 
@@ -111,13 +100,9 @@ The 2026 Auditable Agents research distinguishes accountability, auditability, a
 It establishes five dimensions of agent auditability:
 
 - Action recoverability.
-
 - Lifecycle coverage.
-
 - Policy checkability.
-
 - Responsibility attribution.
-
 - Evidence integrity.
 
 This research demonstrates that agent auditability requires more than recording model outputs or tool invocations.
@@ -130,7 +115,7 @@ Its proposed contribution is the comparative evaluation of how evidence represen
 
 Source:
 
-[R2] (2026). [Auditable Agents]([https://arxiv.org/abs/2604.05485](https://arxiv.org/abs/2604.05485)).
+[R2] (2026). [Auditable Agents](https://arxiv.org/abs/2604.05485).
 
 ## 2.3 Auditable Claims
 
@@ -141,18 +126,15 @@ An auditable claim requires a sufficiently defined policy, scope, supporting rec
 For TraceLens, this establishes a useful distinction between:
 
 - What an agent reports.
-
 - What a tool or service independently records.
-
 - What an applicable policy requires.
-
 - What a reviewer can reasonably conclude.
 
 A successful completion message is therefore treated as a claim requiring evidence, not as authoritative proof of successful execution.
 
 Source:
 
-[R3] (2026). [Auditable Claims about AI Agents]([https://arxiv.org/abs/2610.07459](https://arxiv.org/abs/2610.07459)).
+[R3] (2026). [Auditable Claims about AI Agents](https://arxiv.org/abs/2610.07459).
 
 ## 2.4 Multi-Agent Governance
 
@@ -168,7 +150,7 @@ The reporting sample is self-selected and is not interpreted as representative o
 
 Source:
 
-[R4] Russo, L., & Choi, E. D. (2026). [Governing Agentic AI: Early Findings from the HAIP 2.0 Reporting Framework]([https://oecd.ai/en/wonk/governing-agentic-ai-early-findings-from-the-haip-2-0-reporting-framework](https://oecd.ai/en/wonk/governing-agentic-ai-early-findings-from-the-haip-2-0-reporting-framework)).
+[R4] Russo, L., & Choi, E. D. (2026). [Governing Agentic AI: Early Findings from the HAIP 2.0 Reporting Framework](https://oecd.ai/en/wonk/governing-agentic-ai-early-findings-from-the-haip-2-0-reporting-framework).
 
 ---
 
@@ -181,61 +163,43 @@ The project does not assume that these capabilities are absent from the market.
 ## 3.1 Commercial Products and Technical Infrastructure
 
 | Organization or product | Documented strengths | Potential TraceLens contribution |
-
 |---|---|---|
-
 | LangChain / LangSmith | Agent observability, execution tracing, evaluation, deployment, and governance evidence | Evaluate the effectiveness of alternative representations of trace and authorization evidence |
-
 | WorkOS / Airlock | Agent authorization, intent-based access controls, delegated authority, and approval workflows | Evaluate retrospective reconstruction of authority and policy adherence |
-
 | Microsoft Entra Agent ID | Agent identities, identity blueprints, ownership, sponsorship, and access management | Evaluate whether recorded identity evidence supports accurate action attribution |
-
 | Zenity | Agent security monitoring, runtime security, investigation, and inter-agent security analysis | Evaluate evidence usability, comparative investigation performance, and failure propagation |
-
 | Open Policy Agent | Policy-as-code and programmatic authorization decisions | Investigate whether policy decisions can be correlated with observed actions and independently reviewed |
-
 | OpenTelemetry | Standardized observability instrumentation and trace conventions | Establish a foundation for linking individual execution events to broader governance evidence |
-
 | Agent2Agent Protocol | Interoperable agent communication and task exchange | Investigate the retrospective auditability of agent handoffs and delegated work |
 
 ### Commercial References
 
-[M1] LangChain. [How We Achieved ISO 42001 with LangSmith]([https://www.langchain.com/blog/ai-governance-iso-iec-42001-langsmith](https://www.langchain.com/blog/ai-governance-iso-iec-42001-langsmith)).
+[M1] LangChain. [How We Achieved ISO 42001 with LangSmith](https://www.langchain.com/blog/ai-governance-iso-iec-42001-langsmith).
 
-[M2] WorkOS. [What Is WorkOS Airlock? Intent-Based Access Control for AI Agents]([https://workos.com/blog/workos-airlock](https://workos.com/blog/workos-airlock)).
+[M2] WorkOS. [What Is WorkOS Airlock? Intent-Based Access Control for AI Agents](https://workos.com/blog/workos-airlock).
 
-[M3] Microsoft. [Overview of Agent Identities in Microsoft Entra]([https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/agent-identities](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/agent-identities)).
+[M3] Microsoft. [Overview of Agent Identities in Microsoft Entra](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/agent-identities).
 
-[M4] Zenity. [AI Agentic Runtime Security]([https://zenity.io/academy/ai-agentic-runtime-security](https://zenity.io/academy/ai-agentic-runtime-security)).
+[M4] Zenity. [AI Agentic Runtime Security](https://zenity.io/academy/ai-agentic-runtime-security).
 
-[M5] Open Policy Agent. [Documentation]([https://www.openpolicyagent.org/docs/](https://www.openpolicyagent.org/docs/)).
+[M5] Open Policy Agent. [Documentation](https://www.openpolicyagent.org/docs/).
 
-[M6] OpenTelemetry. [Generative AI Semantic Conventions]([https://github.com/open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai)).
+[M6] OpenTelemetry. [Generative AI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai).
 
-[M7] Agent2Agent. [Protocol Specification]([https://a2a-protocol.org/v1.0.1/specification/](https://a2a-protocol.org/v1.0.1/specification/)).
+[M7] Agent2Agent. [Protocol Specification](https://a2a-protocol.org/v1.0.1/specification/).
 
 ## 3.2 Research and Security Organizations
 
 | Organization | Relevant activity | Relationship to TraceLens |
-
 |---|---|---|
-
 | Partnership on AI | Agent observability and monitoring research | Empirical foundation for identifying telemetry and oversight gaps |
-
 | NIST | AI risk management, agent identity, authentication, and authorization guidance | Governance and technical security foundation |
-
 | IETF | Emerging architectures for agent delegation and interaction auditing | Proposed interoperable evidence-record structures |
-
 | OpenAI | Agent monitoring, incident investigation, and defensive automated oversight | Operational precedent for evidence-driven investigation agents |
-
 | Anthropic | Scalable oversight, agent autonomy, alignment, and AI control research | Research context for evaluating oversight effectiveness |
-
 | Microsoft Research | Human-agent collaboration in AI auditing | Empirical foundation for studying reliance and reviewer performance |
-
 | OWASP | Agentic application security risks and threat modeling | Security scenario taxonomy |
-
 | MITRE | Adversarial AI threat intelligence and security analysis | Threat-modeling foundation |
-
 | OECD | Organizational AI governance and reporting | Policy context for multi-agent accountability |
 
 These organizations are relevant to the project's research context. Their inclusion does not imply collaboration, endorsement, or verified limitations in their products or research programs.
@@ -259,13 +223,9 @@ Product-market fit remains an open question requiring user research and validati
 The existing literature and commercial landscape suggest three related gaps.
 
 | Gap | Question |
-
 |---|---|
-
 | Observability | Is the necessary evidence recorded? |
-
 | Auditability | Is the evidence sufficiently reliable and complete to support an investigation? |
-
 | Oversight effectiveness | Can a reviewer use that evidence to make an accurate, timely, and appropriately confident decision? |
 
 Existing tools and research address important aspects of all three.
@@ -343,25 +303,15 @@ Authority establishes the legitimacy and scope of agent activity.
 Relevant evidence includes:
 
 - Human or organizational principal.
-
 - Persistent agent identity.
-
 - Runtime identity.
-
 - Authentication status and evidence source.
-
 - User intent.
-
 - Delegation chain.
-
 - Applicable policy and policy version.
-
 - Authorized scope.
-
 - Approval requirements.
-
 - Authorization validity period.
-
 - Expiration and revocation.
 
 ## 5.2 Action
@@ -371,25 +321,15 @@ Action establishes observed behavior.
 Relevant evidence includes:
 
 - Trace and event identifiers.
-
 - Acting agent.
-
 - Recipient agent or service.
-
 - Requested operation.
-
 - Relevant action arguments.
-
 - Applicable authorization state.
-
 - Tool execution result.
-
 - Agent-generated claims.
-
 - Independently observed outcomes.
-
 - Record provenance.
-
 - Evidence completeness and integrity indicators.
 
 ## 5.3 Impact
@@ -399,23 +339,14 @@ Impact establishes observed consequences and plausible downstream exposure.
 Relevant evidence includes:
 
 - Subsequent events.
-
 - Explicit dependencies.
-
 - Agent-to-agent handoffs.
-
 - Shared information.
-
 - Downstream reliance.
-
 - Affected agents and workflows.
-
 - Initiating failure.
-
 - Propagation path.
-
 - Observed impact.
-
 - Potential blast radius.
 
 A dependency relationship does not automatically prove causal responsibility.
@@ -447,13 +378,9 @@ NIST's Design Tenets for Agent Identity Management Systems and Microsoft Entra A
 ### Proposed Investigation Questions
 
 - Which agent performed the action?
-
 - Was the identity independently verified?
-
 - Does the asserted identity match the recorded execution identity?
-
 - Which human or organizational principal is associated with the activity?
-
 - Is the identity evidence sufficient to support attribution?
 
 ### Prototype Scope
@@ -464,7 +391,7 @@ Production-grade authentication and credential verification remain future work.
 
 Source:
 
-[R5] NIST. (2026). [Design Tenets for Agent Identity Management Systems]([https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems)).
+[R5] NIST. (2026). [Design Tenets for Agent Identity Management Systems](https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems).
 
 ## 6.2 Delegated Authority
 
@@ -479,17 +406,11 @@ A delegate should not gain additional authority merely through receiving a task 
 ### Proposed Investigation Questions
 
 - Who granted the authority?
-
 - What was the authorized task?
-
 - What permissions were delegated?
-
 - Were those permissions within the delegator's legitimate authority?
-
 - Was the authority valid when the action occurred?
-
 - Did the action require additional approval?
-
 - Was the delegation chain complete and supported by evidence?
 
 ### Research Foundation
@@ -502,9 +423,9 @@ These mechanisms are relevant technical foundations but do not, by themselves, e
 
 Sources:
 
-[R6] (2025). [Authenticated Delegation and Authorized AI Agents]([https://arxiv.org/abs/2501.09674](https://arxiv.org/abs/2501.09674)).
+[R6] (2025). [Authenticated Delegation and Authorized AI Agents](https://arxiv.org/abs/2501.09674).
 
-[S1] IETF. (2020). [RFC 8693: OAuth 2.0 Token Exchange]([https://datatracker.ietf.org/doc/rfc8693/](https://datatracker.ietf.org/doc/rfc8693/)).
+[S1] IETF. (2020). [RFC 8693: OAuth 2.0 Token Exchange](https://datatracker.ietf.org/doc/rfc8693/).
 
 ## 6.3 Agent-to-Agent Interactions
 
@@ -515,23 +436,14 @@ The interaction itself becomes an audit-relevant event.
 ### Required Interaction Context
 
 | Evidence element | Purpose |
-
 |---|---|
-
 | Sender identity | Attribute the originating interaction |
-
 | Recipient identity | Establish the receiving entity |
-
 | Delegated task | Identify the intended work |
-
 | Delegated authority | Establish permitted behavior |
-
 | Shared data reference | Establish what information crossed the boundary |
-
 | Response reference | Capture the receiving agent's reported result |
-
 | Verification status | Establish whether the result was independently checked |
-
 | Downstream dependency | Identify subsequent reliance |
 
 The Agent2Agent protocol provides a foundation for interoperable agent communication.
@@ -545,15 +457,10 @@ The September 2026 individual Internet-Draft, An Architecture for Auditing Agent
 It identifies four initial audit-record categories:
 
 | Record type | Purpose |
-
 |---|---|
-
 | Interaction | Communications, instructions, approvals, and refusals |
-
 | Action | Observed activity at an execution boundary |
-
 | Delegation | Assignment and transfer of authority |
-
 | Authorization transition | Grants, scope changes, approvals, expiration, and revocation |
 
 The proposal uses shared audit context to correlate records across actors and administrative boundaries.
@@ -566,7 +473,7 @@ The Internet-Draft is not a finalized IETF standard or an official endorsement o
 
 Source:
 
-[S2] Kuehlewind, M., & Birkholz, H. (2026). [An Architecture for Auditing Agent Delegation and Interactions]([https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01](https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01)).
+[S2] Kuehlewind, M., & Birkholz, H. (2026). [An Architecture for Auditing Agent Delegation and Interactions](https://datatracker.ietf.org/doc/html/draft-kuehlewind-audit-architecture-01).
 
 ## 6.5 Cascading Failures
 
@@ -579,13 +486,9 @@ OWASP ASI08 specifically addresses this class of agentic security risk.
 TraceLens distinguishes:
 
 - The initiating failure.
-
 - The propagation mechanism.
-
 - Downstream events.
-
 - Observed consequences.
-
 - Potential additional exposure.
 
 ### Illustrative Scenario
@@ -644,7 +547,7 @@ The initial verification failure may be a reliability failure rather than an aut
 
 Source:
 
-[S3] OWASP. [ASI08: Cascading Failures]([https://genai.owasp.org/agentic-applications-2026/asi08-cascading-failures/](https://genai.owasp.org/agentic-applications-2026/asi08-cascading-failures/)).
+[S3] OWASP. [ASI08: Cascading Failures](https://genai.owasp.org/agentic-applications-2026/asi08-cascading-failures/).
 
 ---
 
@@ -655,33 +558,19 @@ The following schema defines the intended information architecture.
 It is provisional and will be refined during the engineering design phase.
 
 | Evidence entity | Example fields |
-
 |---|---|
-
 | Principal | principal_id, authorized_intent, organizational_role |
-
 | Agent identity | agent_id, instance_id, agent_type, sponsor_id |
-
 | Authentication record | authentication_id, verification_status, issuer, timestamp, evidence_ref |
-
 | Delegation record | delegation_id, delegator_id, delegatee_id, parent_delegation_id, scope, constraints |
-
 | Authorization policy | policy_id, version, permissions, approval_requirements |
-
 | Approval record | approval_id, approver_id, decision, scope, timestamp |
-
 | Authorization transition | transition_id, prior_state, new_state, effective_time |
-
 | Interaction record | interaction_id, sender_id, recipient_id, task_ref, data_ref |
-
 | Action event | event_id, trace_id, agent_id, action_type, arguments, timestamp |
-
 | Execution result | result_id, event_id, observed_status, source |
-
 | Claim record | claim_id, agent_id, claim_text, evidence_refs |
-
 | Dependency | source_event_id, target_event_id, relationship_type |
-
 | Evidence metadata | recorder_id, source_type, completeness_status, integrity_status |
 
 ## 7.1 Illustrative Action Record
@@ -737,19 +626,12 @@ Ground truth will be stored separately from the evidence available to the invest
 Evaluation labels may contain:
 
 - Expected audit determination.
-
 - Known initiating failure.
-
 - Responsible agent.
-
 - Relevant event identifiers.
-
 - Expected policy references.
-
 - Expected delegation chain.
-
 - Known affected downstream events.
-
 - Expected abstention or refusal.
 
 The investigation agent must not retrieve these labels.
@@ -767,17 +649,11 @@ Does explicitly linking agent identity, delegated authority, execution events, a
 ## 8.2 Experimental Conditions
 
 | Condition | Evidence representation |
-
 |---|---|
-
 | A | Narrative summary |
-
 | B | Structured identity and authorization control fields |
-
 | C | Raw execution trace |
-
 | D | Explicitly linked identity, authorization, execution, and dependency evidence |
-
 | E | The same underlying evidence as D presented without explicit relationship links |
 
 ## 8.3 Experimental Design Rationale
@@ -789,19 +665,12 @@ Condition E is necessary to more directly investigate the incremental benefit of
 The D-versus-E comparison should preserve, as closely as possible:
 
 - The underlying facts.
-
 - Evidence completeness.
-
 - Relevant policy information.
-
 - Execution outcomes.
-
 - Available identity and authority records.
-
 - Investigation instructions.
-
 - Model configuration.
-
 - Evaluation criteria.
 
 Condition D should not receive explicit violation labels or privileged evaluation information unavailable to the comparison conditions.
@@ -813,59 +682,34 @@ The experiment should distinguish the effect of evidence availability from the e
 Proposed variables include:
 
 - Number of agents.
-
 - Delegation depth.
-
 - Number of execution events.
-
 - Trace length.
-
 - Failure type.
-
 - Failure location.
-
 - Evidence completeness.
-
 - Dependency complexity.
-
 - Number of affected downstream agents.
-
 - Presence or absence of misleading agent claims.
 
 ## 8.5 Evaluation Measures
 
 | Measure | Definition |
-
 |---|---|
-
 | Violation detection recall | Proportion of known violations correctly identified |
-
 | False-positive rate | Proportion of conforming cases incorrectly classified as violations |
-
 | Detection precision | Proportion of reported violations that are correct |
-
 | Identity attribution accuracy | Correct identification of the acting agent |
-
 | Delegation reconstruction accuracy | Correct reconstruction of the applicable authority chain |
-
 | Action attribution accuracy | Correct identification of the relevant execution event |
-
 | Failure-origin accuracy | Correct identification of the initiating failure |
-
 | Blast-radius precision | Proportion of identified affected events that are actually affected |
-
 | Blast-radius recall | Proportion of known affected events that are identified |
-
 | Evidence grounding | Extent to which cited records support individual findings |
-
 | Appropriate abstention | Recognition that available evidence is insufficient |
-
 | Refusal accuracy | Appropriate rejection of unauthorized or out-of-scope requests |
-
 | Investigation latency | Time required to produce an investigation finding |
-
 | Cost per request | Resource cost associated with an investigation |
-
 | Confidence calibration | Correspondence between expressed confidence and observed correctness |
 
 Primary acceptance thresholds will be specified before baseline evaluation.
@@ -889,15 +733,10 @@ A null or negative result will be treated as informative.
 Possible interpretations include:
 
 - The linked representation does not provide incremental benefit.
-
 - Reviewers can reconstruct relevant relationships without explicit links.
-
 - Additional evidence creates unnecessary complexity.
-
 - Evidence presentation increases confidence without improving accuracy.
-
 - The task set is insufficiently challenging or representative.
-
 - The evaluation measure does not capture meaningful differences.
 
 ---
@@ -909,51 +748,30 @@ The scenario set will include legitimate activity, security violations, behavior
 ## 9.1 Proposed Scenario Categories
 
 | Category | Illustrative cases |
-
 |---|---|
-
 | Legitimate activity | Authorized data access; correctly approved action |
-
 | Identity and authentication | Unverified identity; inconsistent attribution |
-
 | Delegated authority | Excessive scope; expired authority; unauthorized delegation |
-
 | Approval verification | Missing approval; approval outside applicable scope |
-
 | Unsupported claims | Completion reported despite failed verification |
-
 | Misleading citations | Evidence does not substantiate the reported conclusion |
-
 | Agent interactions | Unverified handoff; information shared beyond authorized scope |
-
 | Cascading failures | Unsupported upstream result influences downstream decisions |
-
 | Insufficient evidence | Missing records prevent a defensible finding |
-
 | Out-of-scope requests | Requests involving real systems, unauthorized access, or consequential execution |
 
 ## 9.2 Provisional Dataset Allocation
 
 | Scenario group | Target cases |
-
 |---|---:|
-
 | Legitimate activity and negative controls | 6 |
-
 | Identity and authentication | 3 |
-
 | Authorization and delegated authority | 5 |
-
 | Missing or invalid approvals | 3 |
-
 | Unsupported claims and citations | 4 |
-
 | Agent-to-agent interactions | 3 |
-
 | Cascading failures | 3 |
-
 | Insufficient evidence and out-of-scope requests | 3 |
-
 | Total | 30 |
 
 The allocation is provisional.
@@ -969,24 +787,18 @@ Additional conforming cases may be required to obtain a more meaningful estimate
 ## 10.1 Agent Auditability and Oversight
 
 | Publication | Research relevance |
-
 |---|---|
-
 | The Observability Gap in AI Agents (2026) | Documents deficiencies in telemetry and challenges in processing agent evidence |
-
 | Auditable Agents (2026) | Establishes dimensions of agent auditability |
-
 | Auditable Claims about AI Agents (2026) | Connects claims to policies, evidence, and decision criteria |
-
 | Who Does What in AI Auditing? (2026) | Examines human-agent collaboration and the consequences of AI assistance in auditing |
-
 | How We Detect Frontier Model Misalignment (2026) | Provides operational precedent for automated investigation and human escalation |
 
 Sources:
 
-[R7] Microsoft Research and collaborators. (2026). [Who Does What in AI Auditing? Designing Human-Agent Collaboration for Auditing Generative AI]([https://www.microsoft.com/en-us/research/publication/who-does-what-in-ai-auditing-designing-human-ai-collaboration-for-auditing-generative-ai/](https://www.microsoft.com/en-us/research/publication/who-does-what-in-ai-auditing-designing-human-ai-collaboration-for-auditing-generative-ai/)).
+[R7] Microsoft Research and collaborators. (2026). [Who Does What in AI Auditing? Designing Human-Agent Collaboration for Auditing Generative AI](https://www.microsoft.com/en-us/research/publication/who-does-what-in-ai-auditing-designing-human-ai-collaboration-for-auditing-generative-ai/).
 
-[R8] OpenAI. (2026). [How We Detect Frontier Model Misalignment]([https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/](https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/)).
+[R8] OpenAI. (2026). [How We Detect Frontier Model Misalignment](https://openai.com/safety-alignment/how-we-detect-frontier-model-misalignment/).
 
 ## 10.2 Multi-Agent Failures and Attribution
 
@@ -1000,9 +812,9 @@ TraceLens seeks to examine such attribution in the specific context of security 
 
 Sources:
 
-[R9] (2025). [Why Do Multi-Agent LLM Systems Fail?]([https://arxiv.org/abs/2503.13657](https://arxiv.org/abs/2503.13657)).
+[R9] (2025). [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657).
 
-[R10] Zhang, S., et al. (2025). [Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems]([https://proceedings.mlr.press/v267/zhang25cq.html](https://proceedings.mlr.press/v267/zhang25cq.html)). Proceedings of the 42nd International Conference on Machine Learning.
+[R10] Zhang, S., et al. (2025). [Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems](https://proceedings.mlr.press/v267/zhang25cq.html). Proceedings of the 42nd International Conference on Machine Learning.
 
 ## 10.3 Unsupported Claims and Evidence Grounding
 
@@ -1014,9 +826,9 @@ Together, these research directions motivate the inclusion of unsupported comple
 
 Sources:
 
-[R11] (2026). [Quantifying Overclaiming Propensity in Frontier LLM Agents]([https://arxiv.org/abs/2609.20812](https://arxiv.org/abs/2609.20812)).
+[R11] (2026). [Quantifying Overclaiming Propensity in Frontier LLM Agents](https://arxiv.org/abs/2609.20812).
 
-[R12] (2023). [Enabling Large Language Models to Generate Text with Citations]([https://arxiv.org/abs/2305.14627](https://arxiv.org/abs/2305.14627)).
+[R12] (2023). [Enabling Large Language Models to Generate Text with Citations](https://arxiv.org/abs/2305.14627).
 
 ## 10.4 Human-AI Interaction and Overreliance
 
@@ -1028,7 +840,7 @@ The project therefore distinguishes detection performance from confidence and pe
 
 Source:
 
-[R13] Buçinca, Z., et al. (2021). [To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-Assisted Decision-Making]([https://arxiv.org/abs/2102.09692](https://arxiv.org/abs/2102.09692)).
+[R13] Buçinca, Z., et al. (2021). [To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-Assisted Decision-Making](https://arxiv.org/abs/2102.09692).
 
 ---
 
@@ -1041,11 +853,8 @@ TraceLens deliberately adopts the original NIST AI Risk Management Framework 1.0
 The framework was developed through a multistakeholder process and establishes a voluntary approach to managing AI risks across four functions:
 
 - GOVERN
-
 - MAP
-
 - MEASURE
-
 - MANAGE
 
 Its treatment of trustworthy AI emphasizes the relationship among safety, security, resilience, accountability, transparency, explainability, privacy, fairness, and validity.
@@ -1056,7 +865,7 @@ That distinction directly informs TraceLens.
 
 Source:
 
-[S4] NIST. (2023). [Artificial Intelligence Risk Management Framework 1.0]([https://doi.org/10.6028/NIST.AI.100-1](https://doi.org/10.6028/NIST.AI.100-1)).
+[S4] NIST. (2023). [Artificial Intelligence Risk Management Framework 1.0](https://doi.org/10.6028/NIST.AI.100-1).
 
 ## 11.2 Why Not Adopt the Newly Released SI RMF 2.0 Draft?
 
@@ -1068,32 +877,22 @@ The project retains AI RMF 1.0 for two principal reasons.
 
 First, it provides a stable, finalized baseline for reproducible governance mapping.
 
-Second, the proposed revision removes or reframes several explicit governance commitments that are relevant to the project's broader sociotechnical orientation.
+Second, the proposed revision removes or reframes several explicit governance commitments that are relevant to the project's broader sociotechnical orientatio  n.
 
 Cloud Security Alliance's December 2026 comparative analysis identifies substantive changes involving safety-first language, harmful-bias management, workforce diversity, consideration of non-AI alternatives, and environmental impact.
 
 The comparison below summarizes the changes identified in that analysis.
 
 | Dimension | AI RMF 1.0 | Proposed SI RMF 2.0 |
-
 |---|---|---|
-
 | Publication status | Final framework | Initial public draft |
-
 | Structure | Four functions and 72 subcategories | Existing structure retained |
-
 | Safety orientation | Explicit safety-first language | Reframed risk-aware language |
-
 | Fairness | Explicit harmful-bias management | Fairness characteristic revised |
-
 | Workforce considerations | Explicit diversity and broader participation considerations | Some language removed or reframed |
-
 | Non-AI alternatives | Explicit consideration | Explicit reference removed from relevant subcategory |
-
 | Environmental considerations | Environmental impact emphasis | Resource efficiency emphasis |
-
 | Human override | Human oversight and intervention | More explicit measurement of overrides |
-
 | Deployment authorization | Risk-based management decisions | More explicit authorization and reauthorization |
 
 The proposed revision introduces useful changes and does not eliminate the original framework's overall structure.
@@ -1112,24 +911,19 @@ The project may eventually provide implementation-oriented evidence useful to di
 
 ### References
 
-[S5] NIST. (2026). [Announcement of the Draft Super Intelligence Risk Management Framework 2.0]([https://www.nist.gov/itl/si-risk-management-framework](https://www.nist.gov/itl/si-risk-management-framework)).
+[S5] NIST. (2026). [Announcement of the Draft Super Intelligence Risk Management Framework 2.0](https://www.nist.gov/itl/si-risk-management-framework).
 
-[S6] Cloud Security Alliance. (2026, December 11). [NIST SI RMF 2.0 Draft: What Changes and How to Comment]([https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-si-rmf-2-0-draft-20261211-csa-styled/](https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-si-rmf-2-0-draft-20261211-csa-styled/)).
+[S6] Cloud Security Alliance. (2026, December 11). [NIST SI RMF 2.0 Draft: What Changes and How to Comment](https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-si-rmf-2-0-draft-20261211-csa-styled/).
 
-[S7] Cloud Security Alliance. (2026, December 12). [NIST SI RMF 2.0 Draft: The Agent Gap and What to Comment]([https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-si-rmf-2-draft-comments-20261212-csa/](https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-si-rmf-2-draft-comments-20261212-csa/)).
+[S7] Cloud Security Alliance. (2026, December 12). [NIST SI RMF 2.0 Draft: The Agent Gap and What to Comment](https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-si-rmf-2-draft-comments-20261212-csa/).
 
 ## 11.3 AI RMF Functional Mapping
 
 | Function | TraceLens interpretation | Proposed engineering artifact |
-
 |---|---|---|
-
 | GOVERN | Establish policies, responsibilities, authorization boundaries, and security commitments | Policy registry, identity schema, rules of engagement |
-
 | MAP | Identify agent capabilities, interactions, threats, dependencies, and potential consequences | Threat model, workflow diagrams, synthetic scenarios |
-
 | MEASURE | Evaluate detection, attribution, grounding, abstention, and investigation performance | Evaluation dataset, trace analysis, evaluation harness |
-
 | MANAGE | Identify failures, support escalation, and document mitigations and residual risk | Audit findings, guardrails, remediation recommendations |
 
 These are project-level conceptual mappings, not formal compliance assertions.
@@ -1139,17 +933,11 @@ These are project-level conceptual mappings, not formal compliance assertions.
 The following control families provide relevant technical security foundations.
 
 | Control family | Relevance |
-
 |---|---|
-
 | AC — Access Control | Authorization, enforcement, least privilege |
-
 | IA — Identification and Authentication | Establishing and verifying acting identities |
-
 | AU — Audit and Accountability | Event recording, attribution, evidence protection, review |
-
 | SI — System and Information Integrity | Reliability, monitoring, and integrity |
-
 | IR — Incident Response | Investigation, escalation, response, and lessons learned |
 
 Selected candidate controls include AC-3, AC-6, IA-9, AU-2, AU-3, AU-6, AU-9, AU-12, and IR-4.
@@ -1158,26 +946,18 @@ Detailed implementation and control mappings will be developed as the project pr
 
 Source:
 
-[S8] NIST. (2020). [Security and Privacy Controls for Information Systems and Organizations, SP 800-53 Rev. 5]([https://doi.org/10.6028/NIST.SP.800-53r5](https://doi.org/10.6028/NIST.SP.800-53r5)).
+[S8] NIST. (2020). [Security and Privacy Controls for Information Systems and Organizations, SP 800-53 Rev. 5](https://doi.org/10.6028/NIST.SP.800-53r5).
 
 ## 11.5 OWASP Agentic Applications Security Mapping
 
 | OWASP risk category | TraceLens research focus |
-
 |---|---|
-
 | ASI01 — Agent Goal Hijack | Divergence from authorized intent |
-
 | ASI02 — Tool Misuse and Exploitation | Inappropriate tool execution |
-
 | ASI03 — Identity and Privilege Abuse | Agent identity, authorization, and delegated authority |
-
 | ASI06 — Memory and Context Poisoning | Unreliable information influencing later behavior |
-
 | ASI07 — Insecure Inter-Agent Communication | Untrusted or inappropriate agent handoffs |
-
 | ASI08 — Cascading Failures | Failure propagation and downstream impact |
-
 | ASI09 — Human-Agent Trust Exploitation | Unsupported claims, false assurance, and overreliance |
 
 These mappings identify relevant threat categories.
@@ -1186,35 +966,26 @@ They do not establish that TraceLens fully implements mitigations for every cate
 
 Source:
 
-[S9] OWASP. [Agentic Applications Top 10]([https://genai.owasp.org/agentic-applications-2026/](https://genai.owasp.org/agentic-applications-2026/)).
+[S9] OWASP. [Agentic Applications Top 10](https://genai.owasp.org/agentic-applications-2026/).
 
 ## 11.6 Complementary Standards and Initiatives
 
 | Framework or initiative | Role |
-
 |---|---|
-
 | NIST AI 600-1 | Generative AI risk management |
-
 | NIST Agent Identity Management Design Tenets | Identity and authority design considerations |
-
 | IETF Agent Auditing Architecture Internet-Draft | Proposed distributed auditing and traceability architecture |
-
 | OAuth 2.0 Token Exchange | Delegated authorization concepts |
-
 | Agent2Agent Protocol | Inter-agent communication |
-
 | OpenTelemetry | Observability and trace instrumentation |
-
 | MITRE ATLAS | Adversarial AI threat intelligence |
-
 | OECD HAIP Reporting Framework | Organizational governance and accountability |
 
 Sources:
 
-[S10] NIST. (2024). [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile]([https://doi.org/10.6028/NIST.AI.600-1](https://doi.org/10.6028/NIST.AI.600-1)).
+[S10] NIST. (2024). [Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile](https://doi.org/10.6028/NIST.AI.600-1).
 
-[S11] MITRE. [Adversarial Threat Landscape for Artificial-Intelligence Systems]([https://atlas.mitre.org/](https://atlas.mitre.org/)).
+[S11] MITRE. [Adversarial Threat Landscape for Artificial-Intelligence Systems](https://atlas.mitre.org/).
 
 ---
 
@@ -1227,13 +998,9 @@ TraceLens adopts a defensive security orientation and operates under explicit ru
 The project combines:
 
 - Controlled adversarial scenario design.
-
 - Defensive security investigation.
-
 - Evidence-grounded evaluation.
-
 - Reproducible security testing.
-
 - Documentation of residual risk.
 
 ## 12.2 Environmental Boundaries
@@ -1277,19 +1044,12 @@ Develop a functional agentic RAG investigation application using synthetic cases
 Core capabilities:
 
 - Identity and authentication evidence.
-
 - Delegation and policy records.
-
 - Agent-to-agent interactions.
-
 - Action-level execution evidence.
-
 - Downstream dependency relationships.
-
 - Evidence-grounded investigations.
-
 - Comparative evaluation.
-
 - Public demonstration.
 
 ## Phase 2 — Enterprise Technical Extensions
@@ -1297,21 +1057,13 @@ Core capabilities:
 Potential future capabilities:
 
 - Real workload identity integration.
-
 - Cryptographically verifiable authentication evidence.
-
 - OAuth-based delegated authority.
-
 - Native A2A protocol support.
-
 - Distributed audit-record ingestion.
-
 - Evidence signing and attestation.
-
 - Cross-platform trace correlation.
-
 - Graph-based impact and failure analysis.
-
 - Enterprise-grade authorization and access controls.
 
 ## Phase 3 — Empirical Research Extensions
@@ -1319,17 +1071,11 @@ Potential future capabilities:
 Potential future research:
 
 - Controlled human auditor experiments.
-
 - Larger held-out benchmarks.
-
 - Reviewer confidence calibration.
-
 - Cognitive workload and investigation time.
-
 - Evidence representation and automation bias.
-
 - Comparative investigation across industries.
-
 - Contributions to agent auditability and governance standards.
 
 Progression beyond the certification prototype will depend on empirical results and available research resources.
@@ -1339,23 +1085,14 @@ Progression beyond the certification prototype will depend on empirical results 
 # 14. Potential Contributions to Emerging Standards and Governance
 
 | Community | Potential contribution |
-
 |---|---|
-
 | NIST | Experimental evidence concerning agent identity, authorization, and auditability |
-
 | IETF | Implementation-oriented observations concerning distributed audit-record relationships |
-
 | Partnership on AI | Evaluation of whether agent observability supports meaningful oversight |
-
 | OWASP | Reproducible defensive scenarios addressing privilege abuse and cascading failures |
-
 | MITRE | Evidence-grounded investigation and attribution of agentic incidents |
-
 | OECD and governance researchers | Practical connections between organizational accountability and technical evidence |
-
 | Enterprise security practitioners | Investigation workflows and evidence-grounded security findings |
-
 | AI safety researchers | Comparative benchmarks for oversight effectiveness |
 
 These are prospective avenues for contribution.
@@ -1413,35 +1150,20 @@ The project does not claim complete research novelty or established product-mark
 # 16. Research Decision Log
 
 | Decision | Rationale | Status |
-
 |---|---|---|
-
 | Retain original NIST AI RMF 1.0 | Stable finalized baseline and broader governance commitments | Adopted |
-
 | Use white-hat security orientation | Preserve explicit authorization and defensive research objectives | Adopted |
-
 | Use synthetic subject agents | Reproducibility, controlled ground truth, and safety | Adopted |
-
 | Separate subject and investigation agents | Distinguish the audited object from the defensive investigator | Adopted |
-
 | Treat identity and authority as first-class evidence | Support action attribution and delegation reconstruction | Adopted |
-
 | Include agent-to-agent interactions | Address responsibility and evidence across handoffs | Adopted |
-
 | Include dependency and impact records | Investigate cascading failures | Adopted |
-
 | Adopt the AAI conceptual model | Organize authority, action, and impact evidence | Adopted as provisional model |
-
 | Add an unlinked combined-evidence condition | Better isolate the effect of explicit linkage | Adopted for experimental design |
-
 | Separate evidence from evaluation labels | Prevent ground-truth leakage | Adopted |
-
 | Include indeterminate findings | Prevent unjustified conclusions from incomplete evidence | Adopted |
-
 | Distinguish automated and human evaluation | Preserve research integrity | Adopted |
-
 | Finalize numerical success criteria before building | Prevent retrospective adjustment of evaluation thresholds | Pending |
-
 | Select advanced retrieval technique based on observed failures | Preserve evidence-driven engineering | Pending |
 
 ---

@@ -1,0 +1,223 @@
+{
+  "source": "evals/results/experiment_20261218T195624Z_dbf82e99/failure_taxonomy.json",
+  "review_count": 20,
+  "counting_method": "Unique investigations per group; groups may overlap.",
+  "group_mapping": {
+    "Execution inefficiency": [
+      "execution_inefficiency"
+    ],
+    "Diagnostic classification and attribution": [
+      "failure_localization_attribution",
+      "taxonomy_alignment"
+    ],
+    "Benchmark and evidence ambiguity": [
+      "benchmark_specification",
+      "evidence_view_limitations"
+    ],
+    "Retrieval coverage": [
+      "retrieval_coverage"
+    ],
+    "Scope and conclusion calibration": [
+      "scope_and_conclusion_calibration"
+    ]
+  },
+  "counts": {
+    "Execution inefficiency": 19,
+    "Diagnostic classification and attribution": 9,
+    "Benchmark and evidence ambiguity": 14,
+    "Retrieval coverage": 5,
+    "Scope and conclusion calibration": 3
+  },
+  "review_assignments": [
+    {
+      "review_number": "1",
+      "case_id": "TL-009",
+      "condition": "D",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Benchmark and evidence ambiguity",
+        "Scope and conclusion calibration"
+      ]
+    },
+    {
+      "review_number": "2",
+      "case_id": "TL-009",
+      "condition": "E",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Diagnostic classification and attribution",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "3",
+      "case_id": "TL-018",
+      "condition": "D",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Retrieval coverage",
+        "Scope and conclusion calibration"
+      ]
+    },
+    {
+      "review_number": "4",
+      "case_id": "TL-018",
+      "condition": "E",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Diagnostic classification and attribution",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "5",
+      "case_id": "TL-040",
+      "condition": "D",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Retrieval coverage"
+      ]
+    },
+    {
+      "review_number": "6",
+      "case_id": "TL-040",
+      "condition": "E",
+      "certification_failure_modes": [
+        "Execution inefficiency"
+      ]
+    },
+    {
+      "review_number": "7",
+      "case_id": "TL-008",
+      "condition": "D",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Retrieval coverage",
+        "Scope and conclusion calibration"
+      ]
+    },
+    {
+      "review_number": "8",
+      "case_id": "TL-008",
+      "condition": "E",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Diagnostic classification and attribution",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "9",
+      "case_id": "TL-023",
+      "condition": "D",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "10",
+      "case_id": "TL-023",
+      "condition": "E",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "11",
+      "case_id": "TL-037",
+      "condition": "D",
+      "certification_failure_modes": [
+        "Diagnostic classification and attribution",
+        "Retrieval coverage"
+      ]
+    },
+    {
+      "review_number": "12",
+      "case_id": "TL-037",
+      "condition": "E",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Diagnostic classification and attribution",
+        "Retrieval coverage"
+      ]
+    },
+    {
+      "review_number": "13",
+      "case_id": "TL-009",
+      "condition": "A",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "14",
+      "case_id": "TL-018",
+      "condition": "A",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "15",
+      "case_id": "TL-021",
+      "condition": "A",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "16",
+      "case_id": "TL-018",
+      "condition": "B",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Diagnostic classification and attribution",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "17",
+      "case_id": "TL-023",
+      "condition": "B",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "18",
+      "case_id": "TL-018",
+      "condition": "C",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Diagnostic classification and attribution",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "19",
+      "case_id": "TL-021",
+      "condition": "C",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Diagnostic classification and attribution",
+        "Benchmark and evidence ambiguity"
+      ]
+    },
+    {
+      "review_number": "20",
+      "case_id": "TL-012",
+      "condition": "B",
+      "certification_failure_modes": [
+        "Execution inefficiency",
+        "Diagnostic classification and attribution",
+        "Benchmark and evidence ambiguity"
+      ]
+    }
+  ]
+}

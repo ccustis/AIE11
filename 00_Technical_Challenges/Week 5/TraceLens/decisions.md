@@ -406,6 +406,29 @@ workspace, original unannotated desktop and mobile screenshots,
 and an illustrated workflow that explicitly distinguishes recorded
 agent findings from verified ground truth.
 
+## Decision 20 — Retain Configurable Retrieval Strategies
+
+**Decision:** Retain dense and relationship-aware retrieval
+as configurable alternatives rather than treating
+relationship-aware retrieval as universally superior.
+
+**Evidence:** Relationship-aware retrieval improved
+aggregate fixed-budget recall but introduced individual
+case regressions. The matched certification pilot retained
+100% disposition accuracy under both strategies and
+reduced mean latency by 22.9%, while increasing mean
+recorded inference cost by 10.8%.
+
+**Trade-off:** Retrieval selection, operational efficiency,
+evidence quality, and inference cost must be evaluated
+together. Failure-category alignment remains a limitation.
+
+**Verification:** All 202 automated tests passed. The
+original benchmark and recorded-mode public MVP were
+preserved.
+
+[Task 6 improvement and certification evidence](evals/benchmark_v2/handoff/task_6_improvement_report.md)
+
 ## Release Commitment
 
 TraceLENS will distinguish implemented capabilities, measured results,

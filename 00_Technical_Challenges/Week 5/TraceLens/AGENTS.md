@@ -1,4 +1,4 @@
-# [AGENTS.md](http://AGENTS.md) — TraceLens
+# AGENTS.md — TraceLens
 
 ## Project Identity
 
@@ -57,19 +57,12 @@ It is not an autonomous remediation system, production identity provider, or for
 Consult the following documents before making architectural changes.
 
 | Document | Purpose |
-
 |---|---|
-
-| [README.md](http://README.md) | Certification requirements, architecture, acceptance criteria, and implementation documentation |
-
-| RESEARCH_[FOUNDATION.md](http://FOUNDATION.md) | Research motivation, literature, methodology, standards alignment, and limitations |
-
-| [AGENTS.md](http://AGENTS.md) | Development instructions and coding-agent boundaries |
-
+| [README.md](README.md) | Certification requirements, architecture, acceptance criteria, and implementation documentation |
+| RESEARCH_FOUNDATION.md | Research motivation, literature, methodology, standards alignment, and limitations |
+| [AGENTS.md](AGENTS.md) | Development instructions and coding-agent boundaries |
 | pyproject.toml | Application and development dependencies |
-
 | uv.lock | Resolved dependency versions |
-
 | .env.example | Non-secret environment configuration template |
 
 Do not silently change established acceptance criteria, research hypotheses, experimental conditions, or security requirements.
@@ -159,13 +152,9 @@ Do not claim formal compliance, certification, institutional endorsement, or pro
 The application organizes security evidence according to three dimensions.
 
 | Dimension | Responsibility |
-
 |---|---|
-
 | Authority | Identity, authentication, intent, delegation, authorization, and approval |
-
 | Action | Observed behavior, interactions, tool execution, claims, and supporting evidence |
-
 | Impact | Outcomes, downstream dependencies, failure propagation, and potential exposure |
 
 Every relevant implementation decision should preserve the ability to investigate these relationships.
@@ -233,39 +222,22 @@ The investigation agent must not have access to evaluation answers or scoring fu
 Use the existing project configuration unless a change is justified and documented.
 
 | Component | Technology |
-
 |---|---|
-
 | Python | 3.12.16 |
-
 | Environment management | uv |
-
 | Investigation harness | LangGraph |
-
 | Model integration | LangChain and OpenAI |
-
 | Embeddings | Configurable OpenAI embedding model |
-
 | Vector retrieval | Qdrant local mode |
-
 | Evidence validation | Pydantic |
-
 | Structured evidence | JSON |
-
 | Dependency traversal | NetworkX |
-
 | External search | Tavily |
-
 | Observability | LangSmith |
-
 | Backend | FastAPI |
-
 | Frontend | HTML, CSS, JavaScript |
-
 | Testing | pytest |
-
 | Research analysis | Jupyter, pandas, matplotlib |
-
 | Deployment target | Render |
 
 Model identifiers must remain configurable.
@@ -279,29 +251,17 @@ Avoid introducing additional dependencies without a demonstrated engineering req
 ## 8. Repository Boundaries
 
 | Directory | Responsibility |
-
 |---|---|
-
 | app/ | Runtime backend, agent harness, tools, schemas, retrieval, and security controls |
-
 | frontend/ | Responsive browser application |
-
 | data/cases/ | Canonical synthetic evidence |
-
 | data/knowledge/ | Approved public security knowledge |
-
 | data/representations/ | Experimental evidence views |
-
 | data/indexes/ | Authorized retrieval artifacts |
-
 | evals/ | Offline evaluation code |
-
 | evals/ground_truth/ | Protected evaluation labels |
-
 | evals/results/ | Recorded evaluation outcomes |
-
 | notebooks/ | Exploratory engineering and research analysis |
-
 | tests/ | Automated functionality and security tests |
 
 Do not provide the runtime investigation agent with arbitrary filesystem access.
@@ -347,17 +307,11 @@ Semantic grounding must be evaluated separately.
 TraceLens evaluates five evidence representations.
 
 | Condition | Representation |
-
 |---|---|
-
 | A | Narrative summary |
-
 | B | Structured identity and authorization controls |
-
 | C | Raw execution trace |
-
 | D | Explicitly linked evidence |
-
 | E | Equivalent combined evidence without additional explicit links |
 
 Conditions D and E should preserve equivalent underlying facts.
@@ -560,7 +514,7 @@ Never report a test as passing unless it has actually been executed and passed.
 
 ## 16. Evaluation and Reporting
 
-Use the acceptance criteria established in [README.md](http://README.md).
+Use the acceptance criteria established in [README.md](README.md).
 
 Evaluate:
 

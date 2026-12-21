@@ -11,6 +11,20 @@
 
 ---
 
+## Quick Navigation
+
+- [Try the public application](#try-tracelens)
+- [Illustrated user guide](#illustrated-user-guide)
+- [Application architecture](#application-architecture)
+- [Technical quick start](#technical-quick-start)
+- [Certification tasks and deliverables](#certification-tasks-and-deliverables)
+- [Evaluation results](#evaluation-results)
+- [Task 6 improvement report](evals/benchmark_v2/handoff/task_6_improvement_report.md)
+- [Task 7 production readiness](evals/benchmark_v2/handoff/production_readiness_checklist.md)
+- [Evidence-based next steps](evals/benchmark_v2/handoff/evidence_based_next_steps.md)
+
+---
+
 ## Overview
 
 TraceLENS is a defensive agentic AI governance and security assurance
@@ -418,15 +432,23 @@ may require API credentials and incur costs.
 
 ## Certification Tasks and Deliverables
 
+**Task 6 — Improve:** [Completed improvement evaluation
+and regression evidence](evals/benchmark_v2/handoff/task_6_improvement_report.md).
+
+The matched retrieval pilot documents observed quality,
+latency, cost, and safety trade-offs.
+
+
+
 | Task | Implementation and supporting evidence |
 |---|---|
 | 1. Discover | Problem definition, user persona, workflow, quality bar, evaluation seed cases |
 | 2. Design | Eight-component harness, agent workflow, infrastructure, memory and responsive browser design |
 | 3. Data | Synthetic benchmark, knowledge corpus, evidence representations, indexing and governance |
-| 4. Build | FastAPI browser application, LangGraph investigation agent, retrieval tools and observability |
-| 5. Evaluate | 200 primary benchmark investigations, 20 trace reviews, systematic scoring and error taxonomy |
-| 6. Improve | Relationship-aware retrieval, policy checkability study, before/after evaluation and regression analysis |
-| 7. Hand Off | Guardrails, readiness assessment, operational metrics and evidence-based next steps |
+| 4. Build | [Architecture](#application-architecture), [quick start](#technical-quick-start), and [public application](#try-tracelens) |
+| 5. Evaluate | [Benchmark results](#evaluation-results), [manual trace review](#manual-trace-review), and [failure taxonomy](evals/benchmark_v2/handoff/certification_failure_taxonomy.json) |
+| 6. Improve | [Before/after evaluation, cost, latency, and regression evidence](evals/benchmark_v2/handoff/task_6_improvement_report.md) |
+| 7. Hand Off | [Tested guardrails and production readiness](evals/benchmark_v2/handoff/production_readiness_checklist.md), [evidence-based next steps](evals/benchmark_v2/handoff/evidence_based_next_steps.md) |
 
 Detailed original planning and methodology:
 
