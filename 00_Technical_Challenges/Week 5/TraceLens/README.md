@@ -250,7 +250,7 @@ not a functional failure.
 
 ### Video Demonstration
 
-Loom walkthrough: Pending recording and final release.
+Loom walkthrough: [Trace Lens for Agent Security Evidence](https://www.loom.com/share/6576315f35494361bb758578d345d16c)
 
 ## Research Framework
 
